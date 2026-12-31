@@ -1,0 +1,11 @@
+wait 500
+press Start
+wait 200
+shot a-settings
+tap 470 308
+wait 200
+tap 30 30
+tap 90 90
+drag 30 30 400 400
+shot a-aim
+quit

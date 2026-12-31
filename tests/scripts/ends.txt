@@ -1,0 +1,34 @@
+# the ends of a game, and what's asked on the way (SEED: tests/seeds/<name>.game is the game that's kept)
+wait 700
+tap 470 300
+wait 300
+shot e-start
+tap 30 90
+tap 30 30
+wait 100
+shot e-promotion
+tap 30 150
+wait 200
+shot e-promoted
+press Y
+wait 200
+shot e-nodraw
+wait 6200
+tap 600 280
+wait 500
+shot e-resign
+tap 520 360
+wait 500
+press Start
+wait 100
+press Right
+press Down
+press A
+wait 500
+press A
+wait 500
+shot e-resigned
+tap 600 280
+wait 500
+shot e-new
+quit

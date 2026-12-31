@@ -1,0 +1,25 @@
+# double taps: the second one presses nothing that has just come up
+wait 700
+tap 470 300
+wait 600
+tap 522 120
+wait 100
+tap 600 200
+tap 600 200
+wait 600
+shot d-menu
+press B
+wait 600
+tap 270 390
+tap 270 270
+wait 600
+tap 600 360
+wait 600
+tap 600 200
+wait 600
+tap 520 118
+wait 60
+tap 520 118
+wait 600
+shot d-back
+quit

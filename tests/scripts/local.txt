@@ -1,0 +1,70 @@
+# two players at one board, by finger and by button: tests/shots.sh
+wait 700
+tap 470 300
+wait 300
+shot l-start
+tap 270 390
+wait 100
+shot l-picked
+tap 270 270
+wait 600
+shot l-asked
+tap 600 360
+wait 600
+# Black: e5 by the d-pad (e8, three down, A, two down... ), then yes with A
+press Up
+press Down
+press A
+press Down
+press Down
+shot l-cursor
+press A
+wait 600
+press A
+wait 600
+# the menu: no asking, the board turns
+press Start
+wait 100
+shot l-menu
+press Right
+press Down
+press Down
+press A
+press Left
+press A
+press B
+wait 100
+# White: Bc4 dragged. The board turns to Black: b8-c6
+drag 330 450 150 270
+wait 200
+shot l-turned
+drag 390 450 330 330
+wait 200
+drag 210 450 450 210
+wait 200
+press L
+press L
+wait 100
+shot l-back
+press R
+press R
+press Start
+press Right
+press Down
+press Down
+press Left
+press A
+press B
+wait 600
+shot l-many
+# check, dragged: the queen takes f7, held over it first; then mate is looked at, and a drag that goes nowhere
+drag 390 30 330 150
+wait 200
+down 450 210
+move 400 150
+move 330 100
+shot l-drag
+up 330 90
+wait 600
+shot l-mate
+quit

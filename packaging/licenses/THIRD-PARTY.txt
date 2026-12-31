@@ -1,0 +1,33 @@
+This is an unofficial app. It is not made by, or affiliated with, Lichess.
+
+The app: Copyright (C) 2026 Noctil Patchworks (ievy3). It is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version. It comes WITHOUT ANY WARRANTY, not even that it works or is fit for a purpose. The license is in
+GPL-3.0.txt. The logo, the icons and the sounds are the app's own, drawn and computed by its source (tools/make-logo.py,
+tools/make-icons.py, src/sound.cpp).
+
+What is not the app's own keeps its own license. The files named here are beside this one in the app (share/<app>/licenses).
+
+Chess
+  chess-library 0.9.13 (the rules): MIT, Copyright (c) 2023 disservin, CHESS-LIBRARY.txt
+    https://github.com/Disservin/chess-library
+  cburnett (the pieces: pieces/*.png, made from the drawings in pieces/cburnett): GPL 2.0 or later, used here under 3.0,
+    Colin M.L. Burnett, https://en.wikipedia.org/wiki/User:Cburnett , as Lichess has them: https://github.com/lichess-org/lila
+
+The handheld
+  Twinana (the shell, drawing, text and updates this app began with): GPL 3.0 or later, Copyright (C) 2026 Noctil Patchworks
+    (ievy3), https://github.com/ievy3/Twinana
+  Banana Air (the page a phone opens to sign in: net/httpd, net/phone_server): MIT, Copyright (c) 2026 Noctil Patchworks
+    (ievy3), LICENSE-banana-air.txt, https://github.com/ievy3/Banana-Air
+  banana-os-app-dev-guide (input, touch, sleep, levels, log): MIT, Copyright (c) 2026 tonywei92,
+    LICENSE-banana-os-app-dev-guide.txt, https://github.com/tonywei92/banana-os-app-dev-guide
+
+Pictures and codes
+  QR Code generator: MIT, Copyright (c) Project Nayuki, QRCODEGEN.txt, https://www.nayuki.io/page/qr-code-generator-library
+  stb_image (reads the pictures): public domain / MIT, Sean Barrett, https://github.com/nothings/stb
+
+Fonts
+  Noto Sans CJK, and the letters picked from its bold face (fonts/bold-*.otf): SIL Open Font License 1.1, Adobe and Google,
+    Noto-OFL.txt and NotoSansCJK.txt, https://github.com/notofonts/noto-cjk
+  DejaVu Sans (signs the Noto font lacks): Bitstream Vera and Arev licenses, changes in the public domain, DejaVu.txt
+    https://dejavu-fonts.github.io

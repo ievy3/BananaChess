@@ -1,0 +1,273 @@
+# The app's text: the English line, a tab, the translation. {1}, {2} and the buttons' names stay (tools/check-lang.py)
+#: language = Русский
+Quick game	Быстрая партия
+Against the computer	Против компьютера
+Watch top games	Смотреть лучшие партии
+Two players	Два игрока
+Settings	Настройки
+No Wi-Fi	Нет Wi-Fi
+Watch the best games being played on Lichess right now.	Смотрите лучшие партии, которые прямо сейчас играют на Lichess.
+An unofficial app, not made by Lichess	Неофициальное приложение, не от Lichess
+F + Start  Quit	F + Start  Выход
+Made by {1}	Автор: {1}
+Made with	Создано с помощью
+The licenses are in {1}	Лицензии находятся в {1}
+The handheld's	Как на консоли
+Language	Язык
+Colors	Тема
+Light	Светлая
+Dark	Тёмная
+Back	Назад
+Top rated	Топ рейтинга
+Bullet	Пуля
+Blitz	Блиц
+Rapid	Рапид
+Classical	Классика
+Bots	Боты
+Computer	Компьютер
+B  Back	B  Назад
+Waiting for a game	Ожидание партии
+This channel can't be found. A: try again	Канал не найден. A: ещё раз
+Lichess refused ({1}). A: try again	Lichess отказал ({1}). A: ещё раз
+Lichess asks for a pause: {1} s	Lichess просит подождать: {1} с
+Waiting for the clock to be set	Ожидание точного времени
+Connection lost. Again in {1} s	Связь потеряна. Повтор через {1} с
+Connecting	Подключение
+Anonymous	Аноним
+Level {1}	Уровень {1}
+Lichess can't be reached. Check the Wi-Fi.	Lichess недоступен. Проверьте Wi-Fi.
+The handheld's clock isn't set yet. Try again in a moment.	Время на консоли ещё не установлено. Попробуйте чуть позже.
+Lichess can't do this right now ({1}). Try again in a while.	Lichess сейчас не может этого сделать ({1}). Попробуйте позже.
+Lichess doesn't accept the token in token.txt.	Lichess не принимает токен из token.txt.
+Lichess didn't accept the sign-in. Scan the new code.	Lichess не принял вход. Отсканируйте новый код.
+The token in token.txt must allow {1} and nothing else.	Токен в token.txt должен разрешать {1} и ничего больше.
+There is no token in token.txt.	В token.txt нет токена.
+Make a token at {1} that allows only {2}, and save it on the card:	Создайте на {1} токен, который разрешает только {2}, и сохраните его на карте:
+Signed in as {1}	Вы вошли как {1}
+Signed in, but the card can't be written to: only until the app is closed.	Вы вошли, но запись на карту невозможна: вход действует, пока приложение не закрыто.
+Signed out	Вы вышли из аккаунта
+Signed out here, but Lichess couldn't be told. Take the access back at {1}	Здесь вы вышли, но сообщить об этом Lichess не удалось. Отзовите доступ на {1}
+The sign-in has ended. Sign in again in the settings.	Вход больше не действует. Войдите снова в настройках.
+Not signed in	Вход не выполнен
+Scan the new code on the handheld to try again.	Чтобы попробовать ещё раз, отсканируйте новый код на консоли.
+Look at the handheld	Посмотрите на консоль
+You can close this page.	Эту страницу можно закрыть.
+Rapid {1}, classical {2}	Рапид {1}, классика {2}
+Lichess account	Аккаунт Lichess
+Sign in again within {1} days	Войдите снова, осталось дней: {1}
+Whoever has this card can play games with this account. Sign out before you lend or sell it.	Тот, у кого эта карта, может играть с вашего аккаунта. Выйдите из него, прежде чем одолжить или продать её.
+Removing the app doesn't sign you out.	Если удалить приложение, вход в аккаунт останется в силе.
+Signing out	Выход из аккаунта
+Press again to sign out	Нажмите ещё раз, чтобы выйти
+Sign out	Выйти из аккаунта
+New code	Новый код
+Use token.txt	Вход по token.txt
+Cancel	Отмена
+Lichess didn't allow it ({1}). Scan the new code.	Lichess не разрешил ({1}). Отсканируйте новый код.
+Signing in	Выполняется вход
+Waiting for the Wi-Fi	Ожидание Wi-Fi
+This code has run out	Срок действия кода истёк
+The phone is here. Go on there.	Телефон подключён. Продолжайте на нём.
+Nothing yet. Is the phone on the same Wi-Fi as this handheld?	Пока ничего. Телефон в той же сети Wi-Fi, что и консоль?
+Scan this with your phone's camera	Отсканируйте камерой телефона
+Sign in to Lichess	Вход в Lichess
+Connect the phone to the same Wi-Fi and scan the code above.	Подключите телефон к той же сети Wi-Fi и отсканируйте код выше.
+Come back here. The app may play games for you, and can't see your password or e-mail.	Вернитесь сюда. Приложение может играть партии за вас, но не видит ваш пароль и e-mail.
+Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	Войдите на странице Lichess и нажмите Authorize. Появится предупреждение 'Does not use a secure connection': так и должно быть, ведь ссылка ведёт обратно на эту консоль.
+Sign in again	Войти снова
+The sign-in ends today	Вход действует до конца дня
+Just a moment	Минутку
+Touch check	Проверка касаний
+Tap the pawn on the bottom screen, as you would in a game. It moves on 100 times.	Нажимайте на пешку на нижнем экране, как в партии. Она переместится 100 раз.
+{1} of 100	{1} из 100
+Missed: {1}	Промахи: {1}
+You can do without being asked before each move.	Можно обойтись без подтверждения ходов.
+Better be asked before each move. It's in the settings.	Подтверждение ходов лучше оставить. Оно есть в настройках.
+Again	Ещё раз
+Go on with the game	Продолжить партию
+On this handheld	На этой консоли
+White	Белые
+Black	Чёрные
+White to move	Ход белых
+Black to move	Ход чёрных
+Flip	Поворот
+Menu	Меню
+No	Нет
+Yes	Да
+Home	Домой
+New	Новая
+Draw	Ничья
+Resign	Сдаться
+To the present	Текущий ход
+One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Ничью можно оформить, когда позиция повторилась в третий раз или после 50 ходов каждой стороны без взятий и ходов пешками.
+The game can't be saved on the card.	Не удалось сохранить партию на карту.
+Back to the board	Вернуться к доске
+Take back the last move	Вернуть последний ход
+End as a draw	Завершить вничью
+Turn it each move	Поворот после хода
+On	Вкл.
+Off	Выкл.
+Ask before each move	Подтверждать ходы
+New game	Новая партия
+Leave	Выйти
+The game is kept	Партия сохранится
+{1}?	{1}?
+End as a draw?	Завершить вничью?
+White resigns?	Белые сдаются?
+Black resigns?	Чёрные сдаются?
+Drop this game?	Удалить эту партию?
+White has won	Белые победили
+Black has won	Чёрные победили
+Drawn	Ничья
+Checkmate	Мат
+Stalemate: no move is left, and the king isn't in check	Пат: ходов нет, но король не под шахом
+Neither side has enough pieces to win	Ни у одной стороны не хватает фигур для победы
+75 moves each without a capture or a pawn's move	75 ходов каждой стороны без взятий и ходов пешками
+Ended as a draw	Завершена вничью
+Black resigned	Чёрные сдались
+White resigned	Белые сдались
+Won	Победа
+In check	Шах
+To move	Ход
+White begins	Белые начинают
+Half-move {1} of {2}	Полуход {1} из {2}
+White is ahead by {1}	Перевес белых: {1}
+Black is ahead by {1}	Перевес чёрных: {1}
+Pieces are even	Равный материал
+Draw possible	Возможна ничья
+L/R  Look back	L/R  Листать ходы
+Start  Menu	Start  Меню
+The game's clock runs on. Once more: quit	Часы партии продолжают идти. Нажмите ещё раз, чтобы выйти
+Another device uses this sign-in too. Games begun there aren't seen here.	Этот вход используется и на другом устройстве. Начатые там партии здесь не видны.
+No clock	Без часов
+Either	Случайный
+Lichess's computer plays. The game doesn't count for your rating, and moves can be taken back.	Вы играете с компьютером Lichess. Партия не влияет на ваш рейтинг, а ходы можно возвращать.
+The clock runs on while the handheld sleeps or its lid is shut.	Часы идут, даже когда консоль спит или её крышка закрыта.
+Starting the game	Партия начинается
+Level	Уровень
+Time	Время
+Your side	Ваш цвет
+Begin	Начать
+You can begin in {1} s	Начать можно через {1} с
+Lichess didn't answer. If the game has begun after all, it will be here in a moment.	Lichess не ответил. Если партия всё же началась, она скоро появится здесь.
+Lichess refused ({1}).	Lichess отказал ({1}).
+Go on with a game	Продолжить партию
+Your move	Ваш ход
+With a clock	С часами
+Levels 1 to 8	Уровни от 1 до 8
+Sign in first	Сначала войдите
+{1} games	Партий: {1}
+Go on	Продолжить
+Lichess refused that.	Lichess отклонил это действие.
+That didn't get through. Try again.	Не удалось отправить. Попробуйте ещё раз.
+This app can't show this game.	Приложение не может показать эту партию.
+Take back	Вернуть ход
+Call off	Отменить
+Play again	Сыграть ещё
+Look at the game	Посмотреть партию
+On the phone	На телефоне
+Scan the code above	Отсканируйте код выше
+Show a code to scan	Показать QR-код
+Your last move and the answer to it	Ваш последний ход и ответ на него
+Connect anew	Подключиться снова
+Connected	Подключено
+Connecting again	Переподключение
+Big clocks	Крупные часы
+The clock runs on	Часы продолжают идти
+It can be gone on with later	Можно продолжить позже
+Take the move back?	Вернуть ход?
+Leave? The clock runs on.	Выйти? Часы продолжат идти.
+Call the game off?	Отменить партию?
+Resign?	Сдаться?
+Called off	Партия отменена
+You have won	Вы победили
+You have lost	Вы проиграли
+The other side resigned	Соперник сдался
+You resigned	Вы сдались
+The other side's time has run out	У соперника закончилось время
+Your time has run out	У вас закончилось время
+Time has run out, but the other side has too few pieces to win	Время закончилось, но сопернику не хватает фигур для победы
+The other side has left	Соперник покинул партию
+You were away for too long	Вас не было слишком долго
+By agreement, by repeated moves or because nobody can win any more	По соглашению, из-за повторения ходов или потому, что никто уже не может победить
+It counts for nothing	Партия не засчитывается
+Computer, level {1}	Компьютер, уровень {1}
+You	Вы
+Game	Партия
+Something is wrong	Что-то пошло не так
+The code above leads to the game on Lichess.	Код выше ведёт к партии на Lichess.
+Opponent	Соперник
+Sending	Отправка
+The computer is thinking	Компьютер думает
+The game on Lichess	Партия на Lichess
+{1} moves	Ходов: {1}
+Undo	Вернуть
+Against somebody	Против человека
+The draw offer was sent.	Предложение ничьей отправлено.
+Claim the win	Забрать победу
+Offered	Ждём
+Against somebody else	Другой соперник
+Refuse to take back	Отклонить возврат
+Let them take back	Разрешить возврат
+Refuse the draw	Отклонить ничью
+Accept the draw	Принять ничью
+The opponent has left	Соперник вышел
+Offer a draw	Предложить ничью
+At most once in 10 moves	Не чаще раза в 10 ходов
+The opponent has left. The win can be claimed in {1} s	Соперник вышел. Забрать победу можно через {1} с
+Make your first move within {1} s	Сделайте первый ход за {1} с
+The opponent's first move: {1} s	Первый ход соперника: {1} с
+They ask to take a move back	Соперник просит вернуть ход
+They offer a draw	Соперник предлагает ничью
+Offer a draw?	Предложить ничью?
+Lichess has ended the game	Lichess завершил партию
+Nobody can win any more	Никто уже не может победить
+The opponent's move	Ход соперника
+Rating {1}	Рейтинг {1}
+Rated	Рейтинговая
+Casual	Товарищеская
+The search was ended because the lid was shut.	Поиск остановлен, потому что крышка была закрыта.
+No opponent was found. Try again, or another kind of game.	Соперник не найден. Попробуйте ещё раз или выберите другой тип партии.
+Looking for an opponent	Поиск соперника
+You are paired with somebody of about your strength. The result changes your rating.	Вам подберут соперника примерно вашей силы. Результат изменит ваш рейтинг.
+It begins once somebody looks for the same kind of game. That can take long.	Партия начнётся, когда кто-нибудь будет искать такую же. Это может занять много времени.
+B  Stop	B  Стоп
+The board comes up by itself.	Доска появится сама.
+Kind	Тип партии
+Stop looking	Остановить поиск
+Without a rating	Без рейтинга
+Found sooner	Соперник найдётся быстрее
+About and updates	Версия и обновления
+This copy can't update itself. New versions come from where it was installed.	Эта копия не может обновляться сама. Новые версии берите там, откуда она установлена.
+There's no place for new versions yet.	Пока не указано, откуда скачивать новые версии.
+{1} MB. Your settings and your sign-in stay as they are.	{1} МБ. Настройки и вход останутся как есть.
+The update is ready and is put in at the next start.	Обновление готово и установится при следующем запуске.
+There isn't enough space on the card.	На карте недостаточно места.
+The download was damaged. Nothing was changed.	Загруженный файл повреждён. Ничего не изменилось.
+GitHub can't be reached. Check the Wi-Fi.	GitHub недоступен. Проверьте Wi-Fi.
+Updates	Обновления
+Not available	Недоступны
+Looking for a new version	Поиск новой версии
+This is the newest version	У вас последняя версия
+Nothing has been released yet	Пока не вышло ни одной версии
+Download {1}	Скачать {1}
+Downloading {1}	Загрузка {1}
+Restart now	Перезапустить сейчас
+Try again	Попробовать ещё раз
+Look for a new version	Проверить обновления
+Update by itself	Автообновление
+New versions are fetched, and put in at the next start	Новые версии скачиваются и ставятся при следующем запуске
+Quiet	Тихо
+With your Lichess account you play people and the computer. The app can do nothing else with it.	С аккаунтом Lichess вы играете с людьми и с компьютером. Ни для чего другого приложение использовать его не может.
+The language of the app. Until you choose one it's the handheld's.	Язык приложения. Пока вы его не выбрали, используется язык консоли.
+Dark for the evening, light for the day.	Тёмная для вечера, светлая для дня.
+Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Ход делается только после нажатия «Да». Удобно, если вы иногда попадаете не на ту клетку.
+Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	Щелчки в меню, стук фигур и сигнал, когда партия начинается или заканчивается.
+Tap a pawn 100 times and see how often you hit it.	Нажмите на пешку 100 раз и узнайте, как часто вы попадаете.
+New versions, who made the app and what it's made with.	Новые версии, кто сделал приложение и что в нём использовано.
+To the first page.	На первую страницу.
+Sounds	Звуки
+{1} is out	Вышла версия {1}
+Restart to update	Перезапустите для обновления
+Version {1} is ready. It's put in at the next start.	Версия {1} готова. Она установится при следующем запуске.
+The update couldn't be downloaded	Не удалось скачать обновление

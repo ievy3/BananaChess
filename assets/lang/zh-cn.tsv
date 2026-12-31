@@ -1,0 +1,273 @@
+# The app's text: the English line, a tab, the translation. {1}, {2} and the buttons' names stay (tools/check-lang.py)
+#: language = 简体中文
+Quick game	快速对局
+Against the computer	和电脑对局
+Watch top games	观看高手对局
+Two players	双人对局
+Settings	设置
+No Wi-Fi	没有 Wi-Fi
+Watch the best games being played on Lichess right now.	观看 Lichess 上正在进行的最精彩对局。
+An unofficial app, not made by Lichess	非官方应用，并非 Lichess 出品
+F + Start  Quit	F + Start  退出
+Made by {1}	制作：{1}
+Made with	使用的组件
+The licenses are in {1}	许可证在 {1} 中
+The handheld's	跟随掌机
+Language	语言
+Colors	颜色
+Light	浅色
+Dark	深色
+Back	返回
+Top rated	最高等级分
+Bullet	子弹棋
+Blitz	超快棋
+Rapid	快棋
+Classical	慢棋
+Bots	机器人
+Computer	电脑
+B  Back	B  返回
+Waiting for a game	正在等待对局
+This channel can't be found. A: try again	找不到这个频道。A：重试
+Lichess refused ({1}). A: try again	Lichess 拒绝了请求（{1}）。A：重试
+Lichess asks for a pause: {1} s	Lichess 要求稍等：{1} 秒
+Waiting for the clock to be set	正在等待时钟校准
+Connection lost. Again in {1} s	连接已断开，{1} 秒后重试
+Connecting	正在连接
+Anonymous	匿名
+Level {1}	级别 {1}
+Lichess can't be reached. Check the Wi-Fi.	无法连接 Lichess。请检查 Wi-Fi。
+The handheld's clock isn't set yet. Try again in a moment.	掌机的时钟还没校准。请稍后再试。
+Lichess can't do this right now ({1}). Try again in a while.	Lichess 暂时无法处理（{1}）。请过一会儿再试。
+Lichess doesn't accept the token in token.txt.	Lichess 不接受 token.txt 中的令牌。
+Lichess didn't accept the sign-in. Scan the new code.	Lichess 没有接受登录。请扫描新的二维码。
+The token in token.txt must allow {1} and nothing else.	token.txt 中的令牌必须只有 {1} 这一项权限。
+There is no token in token.txt.	token.txt 中没有令牌。
+Make a token at {1} that allows only {2}, and save it on the card:	请在 {1} 创建一个只允许 {2} 的令牌，并保存到存储卡上的：
+Signed in as {1}	已登录：{1}
+Signed in, but the card can't be written to: only until the app is closed.	已登录，但无法写入存储卡：关闭应用后就会失效。
+Signed out	已退出登录
+Signed out here, but Lichess couldn't be told. Take the access back at {1}	这里已退出登录，但没能通知 Lichess。请到 {1} 撤销访问权限
+The sign-in has ended. Sign in again in the settings.	登录已失效。请在设置中重新登录。
+Not signed in	未登录
+Scan the new code on the handheld to try again.	请扫描掌机上的新二维码重试。
+Look at the handheld	请看掌机
+You can close this page.	可以关闭此页面了。
+Rapid {1}, classical {2}	快棋 {1}，慢棋 {2}
+Lichess account	Lichess 账号
+Sign in again within {1} days	请在 {1} 天内重新登录
+Whoever has this card can play games with this account. Sign out before you lend or sell it.	拿到这张存储卡的人都能用这个账号下棋。借出或卖掉之前，请先退出登录。
+Removing the app doesn't sign you out.	删除应用并不会退出登录。
+Signing out	正在退出登录
+Press again to sign out	再按一次退出登录
+Sign out	退出登录
+New code	新二维码
+Use token.txt	使用 token.txt
+Cancel	取消
+Lichess didn't allow it ({1}). Scan the new code.	Lichess 没有允许（{1}）。请扫描新的二维码。
+Signing in	正在登录
+Waiting for the Wi-Fi	正在等待 Wi-Fi
+This code has run out	这个二维码已过期
+The phone is here. Go on there.	手机已连上。请在手机上继续。
+Nothing yet. Is the phone on the same Wi-Fi as this handheld?	还没有连接。手机和掌机连的是同一个 Wi-Fi 吗？
+Scan this with your phone's camera	用手机相机扫描
+Sign in to Lichess	登录 Lichess
+Connect the phone to the same Wi-Fi and scan the code above.	把手机连到同一个 Wi-Fi，然后扫描上方的二维码。
+Come back here. The app may play games for you, and can't see your password or e-mail.	回到掌机。应用可以用你的账号下棋，但看不到你的密码和邮箱地址。
+Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	在 Lichess 页面上登录，然后按 Authorize。页面会警告 'Does not use a secure connection'：这是因为它要跳转回这台掌机，属于正常现象。
+Sign in again	重新登录
+The sign-in ends today	登录今天到期
+Just a moment	请稍等
+Touch check	触摸测试
+Tap the pawn on the bottom screen, as you would in a game. It moves on 100 times.	像下棋时那样点下屏的兵。它会换 100 次位置。
+{1} of 100	{1} / 100
+Missed: {1}	未点中：{1}
+You can do without being asked before each move.	你不必开启走棋前确认。
+Better be asked before each move. It's in the settings.	建议开启走棋前确认，可在设置中更改。
+Again	再测一次
+Go on with the game	继续上次的对局
+On this handheld	在这台掌机上
+White	白方
+Black	黑方
+White to move	轮到白方
+Black to move	轮到黑方
+Flip	翻转
+Menu	菜单
+No	否
+Yes	是
+Home	首页
+New	新局
+Draw	和棋
+Resign	认输
+To the present	回到当前局面
+One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	同一局面第三次出现，或双方连续 50 回合没有吃子也没有走兵时，可以要求和棋。
+The game can't be saved on the card.	无法把对局保存到存储卡。
+Back to the board	回到棋盘
+Take back the last move	悔一步棋
+End as a draw	以和棋结束
+Turn it each move	每步翻转棋盘
+On	开
+Off	关
+Ask before each move	走棋前确认
+New game	新对局
+Leave	离开
+The game is kept	对局会保留
+{1}?	走 {1}？
+End as a draw?	以和棋结束？
+White resigns?	白方认输？
+Black resigns?	黑方认输？
+Drop this game?	放弃这盘对局？
+White has won	白方获胜
+Black has won	黑方获胜
+Drawn	和棋
+Checkmate	将死
+Stalemate: no move is left, and the king isn't in check	逼和：无棋可走，但王没有被将军
+Neither side has enough pieces to win	双方都没有足够的子力取胜
+75 moves each without a capture or a pawn's move	双方连续 75 回合没有吃子也没有走兵
+Ended as a draw	以和棋结束
+Black resigned	黑方认输
+White resigned	白方认输
+Won	获胜
+In check	被将军
+To move	轮到走棋
+White begins	白方先走
+Half-move {1} of {2}	第 {1} 步，共 {2} 步
+White is ahead by {1}	白方领先 {1} 分
+Black is ahead by {1}	黑方领先 {1} 分
+Pieces are even	子力相当
+Draw possible	可以和棋
+L/R  Look back	L/R  回看
+Start  Menu	Start  菜单
+The game's clock runs on. Once more: quit	对局仍在计时。再按一次：退出应用
+Another device uses this sign-in too. Games begun there aren't seen here.	另一台设备也在使用同一登录信息。在那里开始的对局不会显示在这里。
+No clock	不计时
+Either	随机
+Lichess's computer plays. The game doesn't count for your rating, and moves can be taken back.	对手是 Lichess 的电脑。对局不计等级分，可以悔棋。
+The clock runs on while the handheld sleeps or its lid is shut.	掌机休眠或合上盖子时，棋钟仍会继续走。
+Starting the game	正在开始对局
+Level	级别
+Time	时间
+Your side	执棋颜色
+Begin	开始
+You can begin in {1} s	{1} 秒后可以开始
+Lichess didn't answer. If the game has begun after all, it will be here in a moment.	Lichess 没有回应。如果对局其实已经开始，稍后就会出现在这里。
+Lichess refused ({1}).	Lichess 拒绝了请求（{1}）。
+Go on with a game	继续对局
+Your move	轮到你走
+With a clock	计时
+Levels 1 to 8	1 到 8 级
+Sign in first	请先登录
+{1} games	{1} 盘对局
+Go on	继续
+Lichess refused that.	Lichess 拒绝了这个操作。
+That didn't get through. Try again.	没有发送成功。请重试。
+This app can't show this game.	本应用无法显示这盘对局。
+Take back	悔棋
+Call off	中止
+Play again	再来一局
+Look at the game	回顾对局
+On the phone	在手机上看
+Scan the code above	扫描上方的二维码
+Show a code to scan	显示二维码
+Your last move and the answer to it	撤回你的上一步和对方的应着
+Connect anew	重新连接
+Connected	已连接
+Connecting again	正在重新连接
+Big clocks	大棋钟
+The clock runs on	棋钟会继续走
+It can be gone on with later	以后可以接着下
+Take the move back?	要悔棋吗？
+Leave? The clock runs on.	离开？棋钟会继续走。
+Call the game off?	中止对局？
+Resign?	认输？
+Called off	对局已中止
+You have won	你赢了
+You have lost	你输了
+The other side resigned	对方认输
+You resigned	你认输了
+The other side's time has run out	对方超时
+Your time has run out	你超时了
+Time has run out, but the other side has too few pieces to win	一方超时，但另一方子力不足以取胜
+The other side has left	对方已离开
+You were away for too long	你离开太久了
+By agreement, by repeated moves or because nobody can win any more	双方同意、局面重复，或双方都无法取胜
+It counts for nothing	不计入成绩
+Computer, level {1}	电脑，级别 {1}
+You	你
+Game	对局
+Something is wrong	出了点问题
+The code above leads to the game on Lichess.	上方的二维码可打开 Lichess 上的这盘对局。
+Opponent	对手
+Sending	正在发送
+The computer is thinking	电脑正在思考
+The game on Lichess	Lichess 上的对局
+{1} moves	{1} 回合
+Undo	悔棋
+Against somebody	和真人对局
+The draw offer was sent.	已提议和棋。
+Claim the win	宣布获胜
+Offered	已提和
+Against somebody else	换个对手
+Refuse to take back	拒绝悔棋
+Let them take back	同意悔棋
+Refuse the draw	拒绝和棋
+Accept the draw	接受和棋
+The opponent has left	对手已离开
+Offer a draw	提议和棋
+At most once in 10 moves	每 10 回合最多一次
+The opponent has left. The win can be claimed in {1} s	对手已离开。{1} 秒后可宣布获胜
+Make your first move within {1} s	请在 {1} 秒内走第一步
+The opponent's first move: {1} s	等对手走第一步：{1} 秒
+They ask to take a move back	对方请求悔棋
+They offer a draw	对方提议和棋
+Offer a draw?	提议和棋？
+Lichess has ended the game	Lichess 结束了对局
+Nobody can win any more	双方都无法取胜
+The opponent's move	轮到对手走
+Rating {1}	等级分 {1}
+Rated	排位
+Casual	休闲
+The search was ended because the lid was shut.	盖子合上了，已停止寻找对手。
+No opponent was found. Try again, or another kind of game.	没有找到对手。请重试，或换一种对局。
+Looking for an opponent	正在寻找对手
+You are paired with somebody of about your strength. The result changes your rating.	系统会为你匹配实力相近的对手。结果会影响你的等级分。
+It begins once somebody looks for the same kind of game. That can take long.	有人寻找同类对局时就会开始。可能要等很久。
+B  Stop	B  停止
+The board comes up by itself.	找到后棋盘会自动出现。
+Kind	类型
+Stop looking	停止寻找
+Without a rating	不计等级分
+Found sooner	更快找到对手
+About and updates	关于与更新
+This copy can't update itself. New versions come from where it was installed.	这个版本无法自行更新。请从安装来源获取新版本。
+There's no place for new versions yet.	目前还没有发布新版本的地方。
+{1} MB. Your settings and your sign-in stay as they are.	{1} MB。你的设置和登录状态都会保留。
+The update is ready and is put in at the next start.	更新已准备好，下次启动时安装。
+There isn't enough space on the card.	存储卡空间不足。
+The download was damaged. Nothing was changed.	下载的文件已损坏。没有做任何更改。
+GitHub can't be reached. Check the Wi-Fi.	无法连接 GitHub。请检查 Wi-Fi。
+Updates	更新
+Not available	不可用
+Looking for a new version	正在检查新版本
+This is the newest version	已是最新版本
+Nothing has been released yet	还没有发布任何版本
+Download {1}	下载 {1}
+Downloading {1}	正在下载 {1}
+Restart now	立即重启应用
+Try again	重试
+Look for a new version	检查新版本
+Update by itself	自动更新
+New versions are fetched, and put in at the next start	自动下载新版本，下次启动时安装
+Quiet	轻声
+With your Lichess account you play people and the computer. The app can do nothing else with it.	用你的 Lichess 账号和真人或电脑下棋。应用不能用它做别的事。
+The language of the app. Until you choose one it's the handheld's.	应用的语言。未选择时跟随掌机。
+Dark for the evening, light for the day.	晚上用深色，白天用浅色。
+Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	按“是”之后才会走棋。适合偶尔点错格子的人。
+Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	菜单按键声、落子声，以及对局开始和结束时的提示音。
+Tap a pawn 100 times and see how often you hit it.	点 100 次兵，看看能点中多少次。
+New versions, who made the app and what it's made with.	新版本、应用的作者，以及所用的组件。
+To the first page.	回到首页。
+Sounds	音效
+{1} is out	{1} 已发布
+Restart to update	重启应用即可更新
+Version {1} is ready. It's put in at the next start.	版本 {1} 已准备好，下次启动时安装。
+The update couldn't be downloaded	无法下载更新

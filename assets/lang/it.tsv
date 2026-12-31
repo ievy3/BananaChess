@@ -1,0 +1,273 @@
+# The app's text: the English line, a tab, the translation. {1}, {2} and the buttons' names stay (tools/check-lang.py)
+#: language = Italiano
+Quick game	Partita veloce
+Against the computer	Contro il computer
+Watch top games	Guarda le partite migliori
+Two players	Due giocatori
+Settings	Impostazioni
+No Wi-Fi	Niente Wi-Fi
+Watch the best games being played on Lichess right now.	Guarda le migliori partite in corso adesso su Lichess.
+An unofficial app, not made by Lichess	App non ufficiale, non di Lichess
+F + Start  Quit	F + Start  Esci
+Made by {1}	Creata da {1}
+Made with	Realizzata con
+The licenses are in {1}	Le licenze sono in {1}
+The handheld's	Come la console
+Language	Lingua
+Colors	Tema
+Light	Chiaro
+Dark	Scuro
+Back	Indietro
+Top rated	Rating più alto
+Bullet	Bullet
+Blitz	Blitz
+Rapid	Rapid
+Classical	Classica
+Bots	Bot
+Computer	Computer
+B  Back	B  Indietro
+Waiting for a game	In attesa di una partita
+This channel can't be found. A: try again	Canale non trovato. A: riprova
+Lichess refused ({1}). A: try again	Lichess ha rifiutato ({1}). A: riprova
+Lichess asks for a pause: {1} s	Lichess chiede una pausa: {1} s
+Waiting for the clock to be set	In attesa che l'ora sia impostata
+Connection lost. Again in {1} s	Connessione persa. Riprovo tra {1} s
+Connecting	Connessione
+Anonymous	Anonimo
+Level {1}	Livello {1}
+Lichess can't be reached. Check the Wi-Fi.	Lichess non è raggiungibile. Controlla il Wi-Fi.
+The handheld's clock isn't set yet. Try again in a moment.	L'ora della console non è ancora impostata. Riprova tra un momento.
+Lichess can't do this right now ({1}). Try again in a while.	Lichess non può farlo in questo momento ({1}). Riprova tra un po'.
+Lichess doesn't accept the token in token.txt.	Lichess non accetta il token in token.txt.
+Lichess didn't accept the sign-in. Scan the new code.	Lichess non ha accettato l'accesso. Scansiona il nuovo codice.
+The token in token.txt must allow {1} and nothing else.	Il token in token.txt deve consentire {1} e nient'altro.
+There is no token in token.txt.	Non c'è nessun token in token.txt.
+Make a token at {1} that allows only {2}, and save it on the card:	Crea su {1} un token che consenta solo {2} e salvalo sulla scheda:
+Signed in as {1}	Accesso eseguito come {1}
+Signed in, but the card can't be written to: only until the app is closed.	Accesso eseguito, ma non si può scrivere sulla scheda: vale solo finché non chiudi l'app.
+Signed out	Account disconnesso
+Signed out here, but Lichess couldn't be told. Take the access back at {1}	Account disconnesso qui, ma non è stato possibile avvisare Lichess. Revoca l'accesso su {1}
+The sign-in has ended. Sign in again in the settings.	L'accesso è scaduto. Accedi di nuovo dalle impostazioni.
+Not signed in	Accesso non eseguito
+Scan the new code on the handheld to try again.	Per riprovare, scansiona il nuovo codice sulla console.
+Look at the handheld	Guarda la console
+You can close this page.	Puoi chiudere questa pagina.
+Rapid {1}, classical {2}	Rapid {1}, Classica {2}
+Lichess account	Account Lichess
+Sign in again within {1} days	Accedi di nuovo entro {1} giorni
+Whoever has this card can play games with this account. Sign out before you lend or sell it.	Chi ha questa scheda può giocare con questo account. Disconnettilo prima di prestarla o venderla.
+Removing the app doesn't sign you out.	Rimuovere l'app non disconnette l'account.
+Signing out	Disconnessione in corso
+Press again to sign out	Premi ancora per disconnetterti
+Sign out	Disconnetti
+New code	Nuovo codice
+Use token.txt	Usa token.txt
+Cancel	Annulla
+Lichess didn't allow it ({1}). Scan the new code.	Lichess non l'ha consentito ({1}). Scansiona il nuovo codice.
+Signing in	Accesso in corso
+Waiting for the Wi-Fi	In attesa del Wi-Fi
+This code has run out	Questo codice è scaduto
+The phone is here. Go on there.	Il telefono è collegato. Continua da lì.
+Nothing yet. Is the phone on the same Wi-Fi as this handheld?	Ancora niente. Il telefono è sulla stessa rete Wi-Fi della console?
+Scan this with your phone's camera	Scansiona con la fotocamera del telefono
+Sign in to Lichess	Accedi a Lichess
+Connect the phone to the same Wi-Fi and scan the code above.	Collega il telefono alla stessa rete Wi-Fi e scansiona il codice qui sopra.
+Come back here. The app may play games for you, and can't see your password or e-mail.	Torna qui. L'app può giocare partite per te, ma non può vedere la tua password o la tua e-mail.
+Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	Accedi sulla pagina di Lichess e premi Authorize. Compare l'avviso 'Does not use a secure connection': è normale, perché il collegamento riporta a questa console.
+Sign in again	Accedi di nuovo
+The sign-in ends today	L'accesso scade oggi
+Just a moment	Un momento
+Touch check	Prova del tocco
+Tap the pawn on the bottom screen, as you would in a game. It moves on 100 times.	Tocca il pedone sullo schermo in basso, come faresti in partita. Si sposterà 100 volte.
+{1} of 100	{1} su 100
+Missed: {1}	Mancati: {1}
+You can do without being asked before each move.	Puoi fare a meno della conferma prima di ogni mossa.
+Better be asked before each move. It's in the settings.	Meglio tenere la conferma prima di ogni mossa. È nelle impostazioni.
+Again	Ancora
+Go on with the game	Continua la partita
+On this handheld	Su questa console
+White	Bianco
+Black	Nero
+White to move	Muove il Bianco
+Black to move	Muove il Nero
+Flip	Gira
+Menu	Menu
+No	No
+Yes	Sì
+Home	Home
+New	Nuova
+Draw	Patta
+Resign	Resa
+To the present	Ultima mossa
+One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Si può chiudere in patta quando una posizione si presenta per la terza volta, o dopo 50 mosse per parte senza catture né mosse di pedone.
+The game can't be saved on the card.	Non è possibile salvare la partita sulla scheda.
+Back to the board	Torna alla scacchiera
+Take back the last move	Ritira l'ultima mossa
+End as a draw	Chiudi in patta
+Turn it each move	Gira a ogni mossa
+On	Attivi
+Off	Disattivati
+Ask before each move	Conferma ogni mossa
+New game	Nuova partita
+Leave	Esci
+The game is kept	La partita resta salvata
+{1}?	{1}?
+End as a draw?	Chiudere in patta?
+White resigns?	Il Bianco abbandona?
+Black resigns?	Il Nero abbandona?
+Drop this game?	Eliminare questa partita?
+White has won	Il Bianco ha vinto
+Black has won	Il Nero ha vinto
+Drawn	Patta
+Checkmate	Scacco matto
+Stalemate: no move is left, and the king isn't in check	Stallo: non ci sono mosse possibili e il re non è sotto scacco
+Neither side has enough pieces to win	Nessuno dei due ha abbastanza pezzi per vincere
+75 moves each without a capture or a pawn's move	75 mosse per parte senza catture né mosse di pedone
+Ended as a draw	Chiusa in patta
+Black resigned	Il Nero ha abbandonato
+White resigned	Il Bianco ha abbandonato
+Won	Vittoria
+In check	Sotto scacco
+To move	Al tratto
+White begins	Inizia il Bianco
+Half-move {1} of {2}	Semimossa {1} di {2}
+White is ahead by {1}	Bianco in vantaggio di {1}
+Black is ahead by {1}	Nero in vantaggio di {1}
+Pieces are even	Materiale pari
+Draw possible	Patta possibile
+L/R  Look back	L/R  Rivedi le mosse
+Start  Menu	Start  Menu
+The game's clock runs on. Once more: quit	L'orologio della partita continua a correre. Premi ancora per uscire
+Another device uses this sign-in too. Games begun there aren't seen here.	Anche un altro dispositivo usa questo accesso. Le partite iniziate lì non si vedono qui.
+No clock	Senza orologio
+Either	Casuale
+Lichess's computer plays. The game doesn't count for your rating, and moves can be taken back.	Gioca il computer di Lichess. La partita non conta per il tuo rating e le mosse si possono ritirare.
+The clock runs on while the handheld sleeps or its lid is shut.	L'orologio continua a correre anche con la console in standby o chiusa.
+Starting the game	Avvio della partita
+Level	Livello
+Time	Tempo
+Your side	Il tuo colore
+Begin	Inizia
+You can begin in {1} s	Puoi iniziare tra {1} s
+Lichess didn't answer. If the game has begun after all, it will be here in a moment.	Lichess non ha risposto. Se la partita è comunque iniziata, comparirà qui tra un momento.
+Lichess refused ({1}).	Lichess ha rifiutato ({1}).
+Go on with a game	Continua una partita
+Your move	Tocca a te
+With a clock	Con orologio
+Levels 1 to 8	Livelli da 1 a 8
+Sign in first	Prima accedi
+{1} games	{1} partite
+Go on	Continua
+Lichess refused that.	Lichess ha rifiutato la richiesta.
+That didn't get through. Try again.	Invio non riuscito. Riprova.
+This app can't show this game.	Questa app non può mostrare questa partita.
+Take back	Ritira la mossa
+Call off	Annulla
+Play again	Gioca ancora
+Look at the game	Rivedi la partita
+On the phone	Sul telefono
+Scan the code above	Scansiona il codice qui sopra
+Show a code to scan	Mostra un codice QR
+Your last move and the answer to it	La tua ultima mossa e la risposta
+Connect anew	Riconnetti
+Connected	Connesso
+Connecting again	Riconnessione
+Big clocks	Orologi grandi
+The clock runs on	L'orologio continua a correre
+It can be gone on with later	Potrai continuarla più tardi
+Take the move back?	Ritirare la mossa?
+Leave? The clock runs on.	Uscire? Il tempo continua a scorrere.
+Call the game off?	Annullare la partita?
+Resign?	Abbandonare?
+Called off	Partita annullata
+You have won	Hai vinto
+You have lost	Hai perso
+The other side resigned	L'avversario ha abbandonato
+You resigned	Hai abbandonato
+The other side's time has run out	L'avversario ha esaurito il tempo
+Your time has run out	Hai esaurito il tempo
+Time has run out, but the other side has too few pieces to win	Tempo esaurito, ma l'avversario ha troppo pochi pezzi per vincere
+The other side has left	L'avversario ha lasciato la partita
+You were away for too long	La tua assenza è durata troppo
+By agreement, by repeated moves or because nobody can win any more	Per accordo, per ripetizione di mosse o perché nessuno può più vincere
+It counts for nothing	Non conta per nulla
+Computer, level {1}	Computer, livello {1}
+You	Tu
+Game	Partita
+Something is wrong	Qualcosa non va
+The code above leads to the game on Lichess.	Il codice qui sopra porta alla partita su Lichess.
+Opponent	Avversario
+Sending	Invio in corso
+The computer is thinking	Il computer sta pensando
+The game on Lichess	La partita su Lichess
+{1} moves	{1} mosse
+Undo	Ritira
+Against somebody	Contro una persona
+The draw offer was sent.	Proposta di patta inviata.
+Claim the win	Reclama vittoria
+Offered	Offerta
+Against somebody else	Altro avversario
+Refuse to take back	Rifiuta il ritiro
+Let them take back	Consenti il ritiro
+Refuse the draw	Rifiuta la patta
+Accept the draw	Accetta la patta
+The opponent has left	L'avversario è uscito
+Offer a draw	Offri patta
+At most once in 10 moves	Max una volta ogni 10 mosse
+The opponent has left. The win can be claimed in {1} s	L'avversario è uscito. Potrai reclamare la vittoria tra {1} s
+Make your first move within {1} s	Fai la tua prima mossa entro {1} s
+The opponent's first move: {1} s	Prima mossa dell'avversario: {1} s
+They ask to take a move back	L'avversario chiede di ritirare una mossa
+They offer a draw	L'avversario offre patta
+Offer a draw?	Offrire patta?
+Lichess has ended the game	Lichess ha chiuso la partita
+Nobody can win any more	Nessuno può più vincere
+The opponent's move	Tocca all'avversario
+Rating {1}	Rating {1}
+Rated	Classificata
+Casual	Amichevole
+The search was ended because the lid was shut.	La ricerca è terminata perché la console è stata chiusa.
+No opponent was found. Try again, or another kind of game.	Nessun avversario trovato. Riprova o scegli un altro tipo di partita.
+Looking for an opponent	Ricerca di un avversario
+You are paired with somebody of about your strength. The result changes your rating.	Giocherai con qualcuno più o meno della tua forza. Il risultato cambia il tuo rating.
+It begins once somebody looks for the same kind of game. That can take long.	Si inizia appena qualcuno cerca lo stesso tipo di partita. Può volerci molto.
+B  Stop	B  Ferma
+The board comes up by itself.	La scacchiera comparirà da sola.
+Kind	Tipo
+Stop looking	Ferma la ricerca
+Without a rating	Il rating non cambia
+Found sooner	Attesa più breve
+About and updates	Info e aggiornamenti
+This copy can't update itself. New versions come from where it was installed.	Questa copia non può aggiornarsi da sola. Le nuove versioni si trovano dove l'hai installata.
+There's no place for new versions yet.	Non è ancora stabilito da dove scaricare le nuove versioni.
+{1} MB. Your settings and your sign-in stay as they are.	{1} MB. Le impostazioni e l'accesso restano come sono.
+The update is ready and is put in at the next start.	L'aggiornamento è pronto e sarà installato al prossimo avvio.
+There isn't enough space on the card.	Non c'è abbastanza spazio sulla scheda.
+The download was damaged. Nothing was changed.	Il file scaricato era danneggiato. Non è cambiato nulla.
+GitHub can't be reached. Check the Wi-Fi.	GitHub non è raggiungibile. Controlla il Wi-Fi.
+Updates	Aggiornamenti
+Not available	Non disponibili
+Looking for a new version	Ricerca di una nuova versione
+This is the newest version	Questa è la versione più recente
+Nothing has been released yet	Non è ancora uscita nessuna versione
+Download {1}	Scarica {1}
+Downloading {1}	Download di {1}
+Restart now	Riavvia ora
+Try again	Riprova
+Look for a new version	Cerca una nuova versione
+Update by itself	Aggiornamento automatico
+New versions are fetched, and put in at the next start	Le nuove versioni vengono scaricate e installate al prossimo avvio
+Quiet	Bassi
+With your Lichess account you play people and the computer. The app can do nothing else with it.	Con il tuo account Lichess giochi contro persone e contro il computer. L'app non può usarlo per nient'altro.
+The language of the app. Until you choose one it's the handheld's.	La lingua dell'app. Finché non ne scegli una, è quella della console.
+Dark for the evening, light for the day.	Scuro per la sera, chiaro per il giorno.
+Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Le mosse valgono solo dopo che hai premuto Sì. Utile se ogni tanto tocchi la casa sbagliata.
+Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	Ticchettii nei menu, il colpo dei pezzi e un suono quando una partita inizia o finisce.
+Tap a pawn 100 times and see how often you hit it.	Tocca un pedone 100 volte e scopri quante volte lo centri.
+New versions, who made the app and what it's made with.	Le nuove versioni, chi ha creato l'app e con che cosa è fatta.
+To the first page.	Alla prima pagina.
+Sounds	Suoni
+{1} is out	È uscita la {1}
+Restart to update	Riavvia per aggiornare
+Version {1} is ready. It's put in at the next start.	La versione {1} è pronta. Sarà installata al prossimo avvio.
+The update couldn't be downloaded	Non è stato possibile scaricare l'aggiornamento

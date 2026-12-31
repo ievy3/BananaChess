@@ -1,0 +1,51 @@
+# every page, for a look at it: tests/shots.sh
+wait 1200
+shot home
+press Right
+press Up
+press A
+wait 300
+shot sign-in
+press B
+wait 300
+tap 160 350
+wait 4300
+shot tv
+press R
+press R
+press R
+wait 2200
+shot tv-rapid
+drag 160 110 160 400
+wait 300
+shot tv-dragged
+press B
+wait 300
+press Start
+wait 300
+shot settings
+tap 160 190
+wait 300
+shot language
+tap 580 28
+wait 300
+tap 470 360
+wait 300
+shot about
+press B
+wait 300
+tap 160 360
+wait 300
+shot aim
+press B
+wait 300
+tap 470 220
+wait 300
+shot settings-light
+tap 300 420
+wait 300
+shot home-light
+tap 160 350
+wait 2500
+shot tv-light
+quit

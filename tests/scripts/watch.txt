@@ -1,0 +1,4 @@
+# TV till it's ended from outside (tests/reconnect.py, a long run)
+wait 500
+press A
+wait 86400000
