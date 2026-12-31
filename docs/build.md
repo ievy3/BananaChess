@@ -19,6 +19,8 @@ bash packaging/build-bundle.sh     # 기기용 묶음: dist/<앱>-<버전>-aarch
 
 말 그림(`assets/pieces/60.png`, `96.png`)은 원본 SVG를 바꿨을 때만 Windows에서 `python tools/make-pieces.py`로 다시 만들어요. 번역을 고치면 `python -X utf8 tools/make-fonts.py <NotoSansCJK-Bold.ttc>`로 굵은 글꼴도 다시 만들어요(`check-lang.py`가 빠진 글자를 알려 줘요). 아이콘은 `python tools/make-icons.py`, 로고는 `python tools/make-logo.py`예요.
 
+프로젝트 링크를 붙여넣은 곳에 나오는 그림은 `python tools/make-social.py`로 만들어요(`packaging/social.png`, 로고와 `docs/img/game.png`로 그림). GitHub에는 저장소의 Settings → General → Social preview에서 손으로 올려야 해요.
+
 앱 이름은 `packaging/names.sh` 한 곳에만 있어요. 저장소 주소(`REPOSITORY`)도 거기에 있어요.
 
 ## 릴리스
