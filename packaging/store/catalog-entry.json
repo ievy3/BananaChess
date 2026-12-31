@@ -1,0 +1,54 @@
+{
+ "id": "bananachess",
+ "name": "BananaChess",
+ "tile": "BananaChess",
+ "kind": "app",
+ "developer": "Noctil Patchworks (ievy3)",
+ "genre": "Board game",
+ "players": "1-2",
+ "releasedate": "20261231T000000",
+ "accent": "#1b543e",
+ "summary": "[Community] [Chinese option] Lichess on both screens: clocks and moves on top, the board to touch below.",
+ "description": "[Community] [Chinese option] An unofficial Lichess app for the RG DS and the RG DS Plus. The top screen has the clocks, the moves and the pieces taken; the bottom one has the board, and pieces are moved by tapping, dragging or with the d-pad. Play people on Lichess at 10+0, 10+5, 15+10 or 30+0, casual or rated, or Lichess's computer at levels 1 to 8, with or without a clock. Lichess TV shows the top games being played, and needs no account. Two players can share one handheld without a network or an account, and that game is kept when you quit. To play online, sign in with your phone: scan a QR code and allow the app on lichess.org; no password on the handheld. The clock of an online game runs on while the handheld sleeps or its lid is shut. The app speaks BananaOS's languages and Korean, and starts in the one the handheld is set to. Light and dark colors, and sounds. It is an early version, tried on an RG DS and not yet on a real RG DS Plus; a whole online game played to its end, long use and sleep are still to be checked on the handheld. It asks GitHub for new versions while it is open and can update itself (this can be turned off in Settings), and the Store then shows that version. Settings, the game for two and the sign-in stay in home/.config/bananachess on the card when it is removed: if someone else will have the card, sign out and delete that folder. Needs Wi-Fi, except for the game for two. Not affiliated with Lichess. GPL-3.0-or-later.",
+ "icon": "apps/bananachess/icon.png",
+ "screenshots": [
+  "apps/bananachess/screen-top.png",
+  "apps/bananachess/screen-bottom.png",
+  "apps/bananachess/screen-home.png"
+ ],
+ "devices": [
+  "rgds",
+  "rgds-plus"
+ ],
+ "requires": {
+  "bananaos": "0.8.1"
+ },
+ "release": {
+  "github": "ievy3/BananaChess",
+  "tag_prefix": "v",
+  "asset": "BananaChess-{version}-aarch64.zip"
+ },
+ "package": {
+  "root": "BananaChess",
+  "dest": "/storage/.config/rocknixds/bananachess",
+  "check": "bin/bananachess",
+  "executable": [
+   "launch.sh",
+   "run.sh",
+   "put.sh",
+   "bin/bananachess"
+  ],
+  "version_file": "VERSION",
+  "version_match": "([0-9]+[.][0-9]+[.][0-9]+)"
+ },
+ "menu": {
+  "system": "bananachess",
+  "folder": "/storage/.config/rocknixds/apps/bananachess",
+  "entry": "BananaChess.sh",
+  "launch": "launch.sh",
+  "ports": false,
+  "media": {
+   "image": "share/bananachess/tile.png"
+  }
+ }
+}
