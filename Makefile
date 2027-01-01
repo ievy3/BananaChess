@@ -22,7 +22,7 @@ LDFLAGS = -L$(OUT) -L$(ROOT)/usr/lib/$(TRIPLET) -Wl,--allow-shlib-undefined $(SA
 LIBS = -lSDL2_ttf -lSDL2 -lcurl
 
 # what the tests link: no window
-LOGIC = applog json lang store touch sha256 net/httpd net/phone_server lichess/api lichess/auth lichess/login lichess/games lichess/seek chess/fen chess/rules chess/puzzle update game/local game/session ui/board_input theme lichess/events lichess/stream net/http net/address
+LOGIC = applog json lang store solves touch sha256 net/httpd net/phone_server lichess/api lichess/auth lichess/login lichess/games lichess/seek chess/fen chess/rules chess/puzzle update game/local game/session ui/board_input theme lichess/events lichess/stream net/http net/address
 SRC = $(wildcard src/*.cpp src/*/*.cpp)
 OBJS = $(SRC:src/%.cpp=$(OUT)/%.o) $(OUT)/qrcodegen.o $(OUT)/version.o
 

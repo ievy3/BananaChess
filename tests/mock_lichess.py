@@ -9,7 +9,7 @@ Signing in: /oauth allows it at once and sends the phone back; /api/token, /api/
 Lichess answers them. Games against the computer: /api/challenge/ai, /api/board/game/..., /api/stream/event, by class Game below; /games tells what became of
 them, /do?kick=1 closes their streams, /do?end=resign&winner=black ends them. /set?exchange=400&account=500&slow=3&oauth=access_denied makes them go wrong; /state tells what they hold."""
 import re, base64, collections, hashlib, http.server, json, queue, random, sys, threading, time, urllib.parse
-SIGN = {'codes': {}, 'tokens': {'lip_goodtoken': {'scopes': 'board:play', 'expires': None}, 'lip_widetoken': {'scopes': 'board:play,email:read', 'expires': None}}, 'taken': [], 'seen': []}
+SIGN = {'codes': {}, 'tokens': {'lip_goodtoken': {'scopes': 'board:play', 'expires': None}, 'lip_puzzletoken': {'scopes': 'board:play,puzzle:read,puzzle:write', 'expires': None}, 'lip_widetoken': {'scopes': 'board:play,email:read', 'expires': None}}, 'taken': [], 'seen': []}
 MODE = {}
 DRIPS = []
 
@@ -32,6 +32,9 @@ def moves():
 
 SEEK = {'open': [], 'made': [], 'withdrawn': 0, 'twice': 0}
 BATCHES = []
+# (the account's puzzle rating; what was told of which puzzle: the first time counts, 8 up or down. MODE told=<status>: refused; told=lost: taken, but no answer)
+RATING = {'now': 1500, 'rounds': {}, 'posts': []}
+glicko = lambda: {'rating': RATING['now'] + .2, 'deviation': 80.1, 'provisional': True}
 def another(i):    # (by turns a long one, one for White and one for Black, both mates; ?puzzle=same: the same ones again)
     if MODE.get('puzzle') != 'same': i = count['made']; count['made'] += 1
     pgn, ply, line = (PUZZLE['game']['pgn'], 9, PUZZLE['puzzle']['solution']) if i % 3 == 0 else ('e4 e5 Bc4 Nc6 Qh5 Nf6', 5, ['h5f7']) if i % 3 == 1 else ('f3 e5 g4', 2, ['d8h4'])
@@ -108,6 +111,11 @@ class H(http.server.BaseHTTPRequestHandler):
         self.end_headers(); self.wfile.write(b)
     def chunk(self, b): self.wfile.write(b'%x\r\n%s\r\n' % (len(b), b)); self.wfile.flush()
     def say(self, o): self.chunk(json.dumps(o, separators=(',', ':')).encode() + b'\n')
+    def puzzles(self, what):    # (a token that doesn't allow them gets nothing, where none at all would)
+        t = self.bearer()
+        if not t: self.answer(401, '{"error":"No such token"}')
+        elif f'puzzle:{what}' not in t['scopes']: self.answer(403, '{"error":"Missing scope: puzzle:%s"}' % what)
+        else: return True
     def bearer(self): return SIGN['tokens'].get((self.headers.get('Authorization') or '').replace('Bearer ', ''))
     def stream(self, first, listeners, beat=1):
         q = queue.Queue()
@@ -204,7 +212,7 @@ class H(http.server.BaseHTTPRequestHandler):
             digest = base64.urlsafe_b64encode(hashlib.sha256(f.get('code_verifier', '').encode()).digest()).rstrip(b'=').decode()
             if not c or f['grant_type'] != 'authorization_code' or len(f['code_verifier']) < 43 or (digest, f['redirect_uri'], f['client_id']) != c:
                 return self.answer(400, '{"error":"invalid_grant","error_description":"authorization code invalid, expired or consumed"}')
-            t = f"lio_token{len(SIGN['tokens'])}"; SIGN['tokens'][t] = {'scopes': 'board:play', 'expires': None}
+            t = f"lio_token{len(SIGN['tokens'])}"; SIGN['tokens'][t] = {'scopes': 'board:play,puzzle:read,puzzle:write', 'expires': None}
             return self.answer(200, json.dumps({'token_type': 'Bearer', 'access_token': t, 'refresh_token': 'invalid_for_bc', 'expires_in': int(MODE.get('expires', 31536000))}))
         if self.path == '/api/token/test':
             assert self.headers['Content-Type'] == 'text/plain'; SIGN['seen'].append('test'); time.sleep(float(MODE.get('slowtest', 0)))
@@ -222,6 +230,19 @@ class H(http.server.BaseHTTPRequestHandler):
         if w[:3] == ['api', 'board', 'game']:
             if not self.bearer(): return self.answer(401, '{"error":"No such token"}')
             return self.game(w, body)
+        if w[:3] == ['api', 'puzzle', 'batch']:
+            if not self.puzzles('write'): return
+            assert self.headers['Content-Type'] == 'application/json' and w[3].endswith('?nb=0')
+            said = json.loads(body)['solutions']; RATING['posts'].append([w[3][:-5], said]); how = MODE.get('told', '')
+            if 'slowtold' in MODE: time.sleep(float(MODE['slowtold']))
+            if how.isdigit(): return self.answer(int(how), '{"error":"on purpose"}')
+            rounds = []
+            for s in said:
+                assert set(s) == {'id', 'win', 'rated'}
+                by = (8 if s['win'] else -8) if s['rated'] and s['id'] not in RATING['rounds'] else 0
+                RATING['rounds'].setdefault(s['id'], [s['win'], s['rated']]); RATING['now'] += by; rounds.append({'id': s['id'], 'win': s['win'], 'ratingDiff': by})
+            if how == 'lost': self.close_connection = True; return self.connection.shutdown(2)
+            return self.answer(200, json.dumps({'puzzles': [], 'glicko': glicko(), 'rounds': rounds}))
         self.answer(200, json.dumps({'method': 'POST', 'body': body, 'agent': self.headers.get('User-Agent'), 'type': self.headers.get('Content-Type')}))
     def do_GET(self):
         w = self.path.strip('/').split('/')
@@ -282,12 +303,14 @@ class H(http.server.BaseHTTPRequestHandler):
         if w[:3] == ['api', 'puzzle', 'batch']:
             count['batch'] += 1; count['puzzle with a token'] += 'Authorization' in self.headers; BATCHES.append(self.path)
             if 'slow' in MODE: time.sleep(float(MODE['slow']))
+            if 'Authorization' in self.headers and not self.puzzles('read'): return
             how = MODE.get('puzzle', '')
             if how.isdigit(): return self.answer(int(how), '{"error":"on purpose"}')
-            return self.answer(200, '{"puzzles":[{}]}' if how == 'odd' else json.dumps({'puzzles': [another(i) for i in range(int(q['nb']))]}))
+            return self.answer(200, '{"puzzles":[{}]}' if how == 'odd' else json.dumps({'puzzles': [another(i) for i in range(int(q['nb']))], **({'glicko': glicko()} if 'Authorization' in self.headers else {})}))
+        if u.path == '/rating': return self.answer(200, json.dumps(RATING))
         if u.path == '/batches': return self.answer(200, json.dumps(BATCHES))
         if u.path == '/oauth':
-            if q.get('response_type') != 'code' or q.get('scope') != 'board:play' or q.get('code_challenge_method') != 'S256' or not q.get('state'): return self.answer(400, 'bad request', 'text/html')
+            if q.get('response_type') != 'code' or q.get('scope') != 'board:play puzzle:read puzzle:write' or q.get('code_challenge_method') != 'S256' or not q.get('state'): return self.answer(400, 'bad request', 'text/html')
             if 'oauth' in MODE: r = {'error': MODE['oauth'], 'error_description': 'on purpose', 'state': q['state']}
             else:
                 c = f"liu_code{len(SIGN['seen'])}{len(SIGN['codes'])}"; SIGN['codes'][c] = (q['code_challenge'], q['redirect_uri'], q['client_id']); r = {'code': c, 'state': q['state']}
@@ -296,7 +319,7 @@ class H(http.server.BaseHTTPRequestHandler):
             SIGN['seen'].append('account')
             if 'account' in MODE: return self.answer(int(MODE['account']), '{"error":"on purpose"}')
             if not self.bearer(): return self.answer(401, '{"error":"No such token"}')
-            return self.answer(200, json.dumps({'id': 'somebody', 'username': 'SomeBody', 'perfs': {'rapid': {'games': 3, 'rating': 1512, 'rd': 150, 'prov': True}, 'classical': {'games': 0, 'rating': 1500}}}))
+            return self.answer(200, json.dumps({'id': 'somebody', 'username': 'SomeBody', 'perfs': {'rapid': {'games': 3, 'rating': 1512, 'rd': 150, 'prov': True}, 'classical': {'games': 0, 'rating': 1500}, 'puzzle': {'games': 9, 'rating': RATING['now'], 'rd': 80, 'prov': True}}}))
         if self.path == '/count': return self.answer(200, json.dumps(count))
         if w[:2] == ['slow', 'answer']: time.sleep(4); return self.answer(200, 'late')
         if len(w) != 4 or w[:2] != ['api', 'tv']: return self.answer(404, '{"error":"Not found"}')

@@ -140,6 +140,7 @@ namespace app
 				p.round(tx, ty, 50, 28, 14, t.toggle ? theme.accent : fade(theme.ink, 50));
 				p.disc(tx + (t.toggle ? 36 : 14), ty + 14, 10, t.toggle ? theme.onAccent : theme.ink);
 				w -= 62;
+				if (t.icon == Icon::None && !aside) { x += 6; w -= 6; }
 			}
 			const int side = aside || t.toggle >= 0 ? -1 : 0, lines = t.size * 3 / 2 + (t.sub.empty() ? 0 : 24), y = r.y + (r.h - lines) / 2;
 			p.label(x, y, t.title, t.size, w, ink, true, side);

@@ -94,7 +94,7 @@ def whole(h):
     h.until('signed in', lambda: 'name=SomeBody' in h.file('account.conf'))
     h.go(); time.sleep(.2)
     a = dict(l.split('=', 1) for l in h.file('account.conf').splitlines())
-    h.check('what is kept', a['token'] in h.state()['tokens'] and a['id'] == 'somebody' and abs(int(a['expires']) - time.time() - 31536000) < 30)
+    h.check('what is kept', a['token'] in h.state()['tokens'] and a['id'] == 'somebody' and a['puzzles'] == 'yes' and abs(int(a['expires']) - time.time() - 31536000) < 30)
     h.check('one exchange', h.state()['seen'].count('exchange') == 1)
     h.until('the server closes', lambda: closed(u), 5)
     time.sleep(.3); h.go(); time.sleep(.5); h.stop()
@@ -105,7 +105,7 @@ def whole(h):
     h.until('signed out', lambda: not h.file('account.conf')); h.check('taken back', h.state()['taken'] == [a['token']])
 def refused(h):
     h.go(); u = h.url(); way, s, body = phone(u); h.check('the way', s == 200 and len(way) == 4)
-    n = h.url(u); h.check('nothing kept', not h.file('account.conf') and h.state()['tokens'].keys() == {'lip_goodtoken', 'lip_widetoken'})
+    n = h.url(u); h.check('nothing kept', not h.file('account.conf') and h.state()['tokens'].keys() == {'lip_goodtoken', 'lip_puzzletoken', 'lip_widetoken'})
     h.go(); h.lichess('/set?oauth=access_denied'); way, s, body = phone(n); h.check('told so', s == 200 and (os.environ.get('TEXT') or 'Not signed in' in body or '로그인 안 함' in body))
     m = h.url(n); h.lichess('/set?'); phone(m); h.until('then it works', lambda: h.file('account.conf'))
 def nameless(h):    # a token, but no name to it: taken back
@@ -131,7 +131,7 @@ def by_file(h):
         open(h.dir + '/token.txt', 'w').write(token + '\r\n'); h.go(); h.until('shown', lambda: h.log().count('script: shot') > shots); shots += 1; h.check(token, not h.file('account.conf') and h.file('token.txt')); h.go(); time.sleep(.3)
     open(h.dir + '/token.txt', 'w').write('\ufefflip_goodtoken\r\n'); h.go()
     h.until('signed in', lambda: 'token=lip_goodtoken\n' in h.file('account.conf')); h.until('the file is gone', lambda: not os.path.exists(h.dir + '/token.txt'))
-    h.check('no end', 'expires=\n' in h.file('account.conf')); h.secrets = ['lip_goodtoken']
+    h.check('no end, and no puzzles', 'expires=\npuzzles=no\n' in h.file('account.conf')); h.secrets = ['lip_goodtoken']
 def at_start(h):    # the file is read by itself, and takes the old account's place
     h.until('signed in', lambda: 'token=lip_goodtoken\n' in h.file('account.conf')); h.until('the old one is taken back', lambda: 'revoke' in h.state()['seen'])
     h.until('the file is gone', lambda: not os.path.exists(h.dir + '/token.txt'))

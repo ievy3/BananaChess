@@ -72,7 +72,7 @@ Nothing yet. Is the phone on the same Wi-Fi as this handheld?	Ancora niente. Il 
 Scan this with your phone's camera	Scansiona con la fotocamera del telefono
 Sign in to Lichess	Accedi a Lichess
 Connect the phone to the same Wi-Fi and scan the code above.	Collega il telefono alla stessa rete Wi-Fi e scansiona il codice qui sopra.
-Come back here. The app may play games for you, and can't see your password or e-mail.	Torna qui. L'app può giocare partite per te, ma non può vedere la tua password o la tua e-mail.
+Come back here. The app may play games and solve puzzles for you, and can't see your password or e-mail.	Torna qui. L'app può giocare partite e risolvere problemi per te, ma non può vedere la tua password o la tua e-mail.
 Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	Accedi sulla pagina di Lichess e premi Authorize. Compare l'avviso 'Does not use a secure connection': è normale, perché il collegamento riporta a questa console.
 Sign in again	Accedi di nuovo
 The sign-in ends today	L'accesso scade oggi
@@ -258,7 +258,7 @@ Look for a new version	Cerca una nuova versione
 Update by itself	Aggiornamento automatico
 New versions are fetched, and put in at the next start	Le nuove versioni vengono scaricate e installate al prossimo avvio
 Quiet	Bassi
-With your Lichess account you play people and the computer. The app can do nothing else with it.	Con il tuo account Lichess giochi contro persone e contro il computer. L'app non può usarlo per nient'altro.
+With your Lichess account you play people and the computer, and puzzles count for your rating. The app can do nothing else with it.	Con il tuo account Lichess giochi contro persone e contro il computer, e i problemi contano per il tuo rating. L'app non può usarlo per nient'altro.
 The language of the app. Until you choose one it's the handheld's.	La lingua dell'app. Finché non ne scegli una, è quella della console.
 Dark for the evening, light for the day.	Scuro per la sera, chiaro per il giorno.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Le mosse valgono solo dopo che hai premuto Sì. Utile se ogni tanto tocchi la casa sbagliata.
@@ -301,7 +301,15 @@ Easy	Facile
 Normal	Normale
 Hard	Difficile
 Very hard	Molto difficile
-You need no account for it, and your puzzle rating on Lichess stays as it is.	Non serve un account, e il tuo punteggio nei problemi su Lichess resta com'è.
+You need no account for it. With one, puzzles count for your puzzle rating on Lichess.	Non serve un account. Se ne hai uno, i problemi contano per il tuo rating su Lichess.
+For your puzzle rating on Lichess to count, sign in again once. The sign-in so far only allows games.	Perché i problemi contino per il tuo rating su Lichess, accedi di nuovo una volta. L'accesso attuale permette solo le partite.
+For the rating	Per il rating
+Your puzzle rating: {1}	Il tuo rating nei problemi: {1}
+It goes up when you solve one at the first try, and down after a wrong move. With a hint a puzzle doesn't count.	Sale se risolvi un problema al primo tentativo e scende dopo una mossa sbagliata. Con un aiuto il problema non conta.
+It stays as it is: puzzles don't count now.	Resta com'è: ora i problemi non contano.
+Your rating: {1}	Il tuo rating: {1}
+With a hint it doesn't count	Con un aiuto non conta
+Lichess will be told when there's Wi-Fi	Lichess lo saprà quando ci sarà il Wi-Fi
 How hard	Difficoltà
 What kind	Tema
 Once more	Ripeti

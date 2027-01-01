@@ -47,7 +47,7 @@ namespace app
 		case AuthResult::Clock: return tr("The handheld's clock isn't set yet. Try again in a moment.");
 		case AuthResult::Busy: return tr("Lichess can't do this right now ({1}). Try again in a while.", r.detail);
 		case AuthResult::Refused: return how == WithFile ? tr("Lichess doesn't accept the token in token.txt.") : tr("Lichess didn't accept the sign-in. Scan the new code.");
-		case AuthResult::Scope: return tr("The token in token.txt must allow {1} and nothing else.", SCOPE);
+		case AuthResult::Scope: return tr("The token in token.txt must allow {1} and nothing else.", scopeWords());
 		case AuthResult::NoToken: return tr("There is no token in token.txt.");
 		case AuthResult::Ok: break;
 		}
@@ -78,7 +78,7 @@ namespace app
 	void Accounts::readFile(bool asked)
 	{
 		std::ifstream in(dir + "/token.txt");
-		if (!in) { if (asked) say(tr("Make a token at {1} that allows only {2}, and save it on the card:", "lichess.org/account/oauth/token/create", SCOPE) + " " + filePlace()); return; }
+		if (!in) { if (asked) say(tr("Make a token at {1} that allows only {2}, and save it on the card:", "lichess.org/account/oauth/token/create", scopeWords()) + " " + filePlace()); return; }
 		std::string token;
 		in >> token;
 		if (token.compare(0, 3, "\xEF\xBB\xBF") == 0) token.erase(0, 3);	// (what some editors begin a file with)
@@ -118,6 +118,23 @@ namespace app
 		if (how == WithFile && kept) removeWhole(dir + "/token.txt");
 		if (!old.empty() && old != account.token) takeBack(old);
 		say(kept ? tr("Signed in as {1}", account.name) : tr("Signed in, but the card can't be written to: only until the app is closed."));
+		changed();
+	}
+
+	void Accounts::puzzleRating(int rating, bool guess)
+	{
+		if (!account || (rates.puzzle == rating && rates.puzzleGuess == guess)) return;
+		rates.puzzle = rating;
+		rates.puzzleGuess = guess;
+		changed();
+	}
+
+	void Accounts::noPuzzles()
+	{
+		if (!account || !account.puzzles) return;
+		logf("account: puzzles aren't allowed");
+		account.puzzles = false;
+		save(account);
 		changed();
 	}
 

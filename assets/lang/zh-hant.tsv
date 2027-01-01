@@ -40,7 +40,7 @@ The handheld's clock isn't set yet. Try again in a moment.	掌機的時鐘還沒
 Lichess can't do this right now ({1}). Try again in a while.	Lichess 暫時無法處理（{1}）。請過一會兒再試。
 Lichess doesn't accept the token in token.txt.	Lichess 不接受 token.txt 中的權杖。
 Lichess didn't accept the sign-in. Scan the new code.	Lichess 沒有接受登入。請掃描新的 QR 碼。
-The token in token.txt must allow {1} and nothing else.	token.txt 中的權杖必須只有 {1} 這一項權限。
+The token in token.txt must allow {1} and nothing else.	token.txt 中的權杖必須只有 {1} 權限。
 There is no token in token.txt.	token.txt 中沒有權杖。
 Make a token at {1} that allows only {2}, and save it on the card:	請在 {1} 建立一個只允許 {2} 的權杖，並儲存到記憶卡上的：
 Signed in as {1}	已登入：{1}
@@ -72,7 +72,7 @@ Nothing yet. Is the phone on the same Wi-Fi as this handheld?	還沒有連線。
 Scan this with your phone's camera	用手機相機掃描
 Sign in to Lichess	登入 Lichess
 Connect the phone to the same Wi-Fi and scan the code above.	把手機連到同一個 Wi-Fi，然後掃描上方的 QR 碼。
-Come back here. The app may play games for you, and can't see your password or e-mail.	回到掌機。應用程式可以用你的帳號下棋，但看不到你的密碼和電子郵件地址。
+Come back here. The app may play games and solve puzzles for you, and can't see your password or e-mail.	回到掌機。應用程式可以用你的帳號下棋和解謎題，但看不到你的密碼和電子郵件地址。
 Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	在 Lichess 頁面上登入，然後按 Authorize。頁面會警告 'Does not use a secure connection'：這是因為它要跳轉回這台掌機，屬於正常現象。
 Sign in again	重新登入
 The sign-in ends today	登入今天到期
@@ -258,7 +258,7 @@ Look for a new version	檢查新版本
 Update by itself	自動更新
 New versions are fetched, and put in at the next start	自動下載新版本，下次啟動時安裝
 Quiet	小聲
-With your Lichess account you play people and the computer. The app can do nothing else with it.	用你的 Lichess 帳號與真人或電腦下棋。應用程式不能用它做別的事。
+With your Lichess account you play people and the computer, and puzzles count for your rating. The app can do nothing else with it.	用你的 Lichess 帳號與真人或電腦下棋，謎題也會計入積分。應用程式不能用它做別的事。
 The language of the app. Until you choose one it's the handheld's.	應用程式的語言。未選擇時跟隨掌機。
 Dark for the evening, light for the day.	晚上用深色，白天用淺色。
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	按「是」之後才會走棋。適合偶爾點錯格子的人。
@@ -301,7 +301,15 @@ Easy	簡單
 Normal	普通
 Hard	困難
 Very hard	很困難
-You need no account for it, and your puzzle rating on Lichess stays as it is.	不需要帳號，也不會改變你在 Lichess 上的謎題積分。
+You need no account for it. With one, puzzles count for your puzzle rating on Lichess.	不需要帳號。登入後，謎題會計入你在 Lichess 上的謎題積分。
+For your puzzle rating on Lichess to count, sign in again once. The sign-in so far only allows games.	要讓謎題計入 Lichess 積分，請重新登入一次。目前的登入只允許下棋。
+For the rating	計入積分
+Your puzzle rating: {1}	你的謎題積分：{1}
+It goes up when you solve one at the first try, and down after a wrong move. With a hint a puzzle doesn't count.	一次就解開會上升，走錯會下降。看過提示的謎題不計分。
+It stays as it is: puzzles don't count now.	積分保持不變：現在謎題不計分。
+Your rating: {1}	你的積分：{1}
+With a hint it doesn't count	看過提示，不計分
+Lichess will be told when there's Wi-Fi	有 Wi-Fi 時會告訴 Lichess
 How hard	難度
 What kind	主題
 Once more	重做

@@ -1,5 +1,5 @@
 // Puzzles of Lichess's, today's or one after another: the best moves are to be found on the bottom panel's board; about it, and the game it's from, on the
-// top one. Needs no account.
+// top one. Needs no account; with one, what becomes of them counts for its puzzle rating.
 #include "app.h"
 #include "applog.h"
 #include "chess/puzzle.h"
@@ -111,8 +111,25 @@ namespace app
 				loading = app.online();
 				problem = loading ? "" : tr("No Wi-Fi");
 				shownLeft = restS(bootMs());
-				if (loading) app.fetch(today ? "/api/puzzle/daily" : std::string("/api/puzzle/batch/") + PUZZLE_THEMES[set.puzzleTheme].key + "?nb=" + std::to_string(AT_ONCE) + "&difficulty=" + PUZZLE_LEVELS[set.puzzleLevel].key,
-					mine([this, mine_](const HttpResult& r) { if (mine_ == asked) answer(r); }));
+				// (asked for with the account they're as hard as its rating says, and new to it)
+				const bool known = !today && !anyone && app.accounts.now().puzzles;
+				const std::string path = today ? "/api/puzzle/daily" : std::string("/api/puzzle/batch/") + PUZZLE_THEMES[set.puzzleTheme].key + "?nb=" + std::to_string(AT_ONCE) + "&difficulty=" + PUZZLE_LEVELS[set.puzzleLevel].key;
+				auto then = mine([this, mine_, known](const HttpResult& r) {
+					if (mine_ != asked) return;
+					if (known && (r.status == 401 || r.status == 403))
+					{
+						// (they're to be had without it too)
+						logf("puzzle: not with the account: %ld", r.status);
+						anyone = true;
+						if (r.status == 403) app.accounts.noPuzzles();
+						load();
+						return;
+					}
+					if (const auto g = known && r.ok() ? readGlicko(r.body) : std::nullopt) app.accounts.puzzleRating(g->rating, g->guess);
+					answer(r);
+				});
+				if (loading && known) app.lichess("GET", path, "", std::move(then));
+				else if (loading) app.fetch(path, std::move(then));
 				if (!puzzle) follow();
 			}
 
@@ -145,7 +162,7 @@ namespace app
 				puzzle = std::move(waiting.front());
 				waiting.pop_front();
 				logf("puzzle: %s, %d", puzzle->id.c_str(), puzzle->rating);
-				counted = false;
+				counted = told = toldRated = false;
 				open();
 				if (!today && waiting.size() < 2 && !loading) load();
 			}
@@ -190,10 +207,20 @@ namespace app
 				if (puzzle->solved()) return;
 				ply = shown().plies();
 				helped = true;
-				if (hinted) { given = true; board.cancel(); later(Due::Show, 100); follow(); return; }
+				if (hinted) { given = true; tell(false); board.cancel(); later(Due::Show, 100); follow(); return; }
 				hinted = true;
 				follow();
 				board.point(puzzle->piece());
+			}
+			// Lichess is told once of each, as its own page does it: at the first wrong move, or when it's solved. With a hint it doesn't count
+			void tell(bool win)
+			{
+				const Account& who = app.accounts.now();
+				if (told || !who.puzzles) return;
+				const bool rated = app.store.set.rated && !helped;
+				if (!app.solves.add(who.id, {puzzle->id, today ? PUZZLE_THEMES[0].key : PUZZLE_THEMES[app.store.set.puzzleTheme].key, win, rated})) return;
+				told = true;
+				toldRated = rated;
 			}
 			void count(bool alone) { if (!counted) { counted = true; all++; own += alone; } }
 
@@ -206,9 +233,9 @@ namespace app
 				tried.play(m);
 				switch (puzzle->play(m))
 				{
-				case Puzzle::Wrong: later(Due::Back, 900); app.sound(Sounds::Wrong); break;
+				case Puzzle::Wrong: tell(false); later(Due::Back, 900); app.sound(Sounds::Wrong); break;
 				case Puzzle::Right: later(Due::Answer, 600); app.sound(Sounds::Right); break;
-				case Puzzle::Solved: logf("puzzle: solved, %d wrong", puzzle->wrong); count(!puzzle->wrong && !helped); app.sound(Sounds::Solved); break;
+				case Puzzle::Solved: logf("puzzle: solved, %d wrong", puzzle->wrong); if (!puzzle->wrong) tell(true); count(!puzzle->wrong && !helped); app.sound(Sounds::Solved); break;
 				}
 				ply = shown().plies();
 				follow();
@@ -290,6 +317,8 @@ namespace app
 			std::deque<Puzzle> waiting, again_;	// the next ones; and those that were there before
 			std::set<std::string> seen;
 			int own = 0, all = 0;	// solved without a wrong move or help, of how many
+			bool anyone = false;	// Lichess doesn't give them to this account
+			bool told = false, toldRated = false;	// Lichess of this one; and it counts there
 			bool counted = false, hinted = false, given = false, helped = false;	// of this one: it's in those; which piece it is was told for this move; the solution was shown; either
 			Position tried;	// with a wrong move
 			Slide slide;
@@ -328,14 +357,27 @@ namespace app
 			}
 			drawMoves(p, g.san(), ply);
 			int y = 94;
-			auto say = [&](const std::string& s, int size, SDL_Color c, bool bold) { app::say(p, y, s, size, c, bold); };
+			// (what matters most comes first: the rest is left out where there's no room above the buttons' names)
+			auto say = [&](const std::string& s, int size, SDL_Color c, bool bold) {
+				if (y + (int)p.wrap(s, size, 202, 5, bold).size() * (size * 3 / 2) <= 308) app::say(p, y, s, size, c, bold);
+			};
 			say(title(), 20, theme.accent, true);
 			say(tr("Rating {1}", std::to_string(puzzle->rating)), 17, theme.ink, true);
-			if (puzzle->plays) say(tr("Played {1} times", std::to_string(puzzle->plays)), 17, theme.dim, false);
+			const Account& who = app.accounts.now();
+			if (who.puzzles)
+			{
+				const auto by = toldRated ? app.solves.change(puzzle->id) : std::nullopt;
+				const std::string now = puzzleRatingText(app.accounts.ratings());
+				if (by) say(tr("Your rating: {1}", now + (*by < 0 ? " (\u2212" : " (+") + std::to_string(std::abs(*by)) + ")"), 17, *by < 0 ? theme.warn : theme.accent, true);
+				else say(tr("Your rating: {1}", now), 17, theme.ink, true);
+				if (app.store.set.rated && helped && !toldRated) say(tr("With a hint it doesn't count"), 17, theme.dim, false);
+				else if (told && app.solves.waiting(puzzle->id) && !app.online()) say(tr("Lichess will be told when there's Wi-Fi"), 17, theme.dim, false);
+			}
+			else if (puzzle->plays) say(tr("Played {1} times", std::to_string(puzzle->plays)), 17, theme.dim, false);
+			if (back()) say(tr("Half-move {1} of {2}", std::to_string(ply), std::to_string(g.plies())), 17, theme.warn, true);
 			if (puzzle->solved() && !puzzle->wrong && !helped) say(tr("Solved at the first try"), 17, theme.accent, true);
 			else if (puzzle->wrong) say(tr("Wrong tries: {1}", std::to_string(puzzle->wrong)), 17, theme.ink, false);
 			if (all) say(tr("Solved alone: {1} of {2}", std::to_string(own), std::to_string(all)), 17, theme.ink, false);
-			if (back()) say(tr("Half-move {1} of {2}", std::to_string(ply), std::to_string(g.plies())), 17, theme.warn, true);
 			drawHint(p, 418, 309, tr("Y  Hint"), 15, 202);
 			drawHint(p, 418, 338, tr("L/R  Look back"), 15, 202);
 			drawHint(p, 418, 367, tr("B  Back"), 15, 202);

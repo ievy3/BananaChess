@@ -40,7 +40,7 @@ The handheld's clock isn't set yet. Try again in a moment.	기기 시계가 아�
 Lichess can't do this right now ({1}). Try again in a while.	지금은 Lichess가 처리하지 못했어요 ({1}). 잠시 뒤 다시 하세요.
 Lichess doesn't accept the token in token.txt.	token.txt의 토큰을 Lichess가 받아 주지 않아요.
 Lichess didn't accept the sign-in. Scan the new code.	Lichess가 로그인을 받아 주지 않았어요. 새 QR을 찍으세요.
-The token in token.txt must allow {1} and nothing else.	token.txt의 토큰은 {1} 권한 하나만 있어야 해요.
+The token in token.txt must allow {1} and nothing else.	token.txt의 토큰은 {1} 권한만 있어야 해요.
 There is no token in token.txt.	token.txt에 토큰이 없어요.
 Make a token at {1} that allows only {2}, and save it on the card:	{1} 에서 {2} 권한만 켠 토큰을 만들어 카드의 이 파일에 저장하세요:
 Signed in as {1}	{1} 님으로 로그인했어요
@@ -72,7 +72,7 @@ Nothing yet. Is the phone on the same Wi-Fi as this handheld?	아직 접속이 �
 Scan this with your phone's camera	휴대폰 카메라로 찍으세요
 Sign in to Lichess	Lichess 로그인
 Connect the phone to the same Wi-Fi and scan the code above.	휴대폰을 이 기기와 같은 와이파이에 연결하고 위의 QR을 찍어요.
-Come back here. The app may play games for you, and can't see your password or e-mail.	이 기기로 돌아오면 끝이에요. 앱은 대국만 둘 수 있고 비밀번호와 이메일은 볼 수 없어요.
+Come back here. The app may play games and solve puzzles for you, and can't see your password or e-mail.	이 기기로 돌아오면 끝이에요. 앱은 대국과 퍼즐만 할 수 있고 비밀번호와 이메일은 볼 수 없어요.
 Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	Lichess 페이지에서 로그인하고 초록색 Authorize를 눌러요. 'Does not use a secure connection' 경고는 이 기기로 돌아오는 주소라서 나오는 것이니 괜찮아요.
 Sign in again	다시 로그인
 The sign-in ends today	오늘 로그인이 끝나요
@@ -258,7 +258,7 @@ Look for a new version	새 버전 찾기
 Update by itself	자동 업데이트
 New versions are fetched, and put in at the next start	새 버전을 받아 두고 다음에 켤 때 적용해요
 Quiet	작게
-With your Lichess account you play people and the computer. The app can do nothing else with it.	Lichess 계정으로 사람이나 컴퓨터와 둬요. 앱은 이 계정으로 대국만 할 수 있어요.
+With your Lichess account you play people and the computer, and puzzles count for your rating. The app can do nothing else with it.	Lichess 계정으로 사람이나 컴퓨터와 두고, 퍼즐도 레이팅에 반영돼요. 앱은 이 계정으로 다른 일은 할 수 없어요.
 The language of the app. Until you choose one it's the handheld's.	앱에 나오는 언어예요. 고르지 않으면 기기 언어를 따라요.
 Dark for the evening, light for the day.	저녁에는 어둡게, 낮에는 밝게 쓰세요.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	'예'를 눌러야 수가 두어져요. 가끔 칸을 잘못 누른다면 켜 두세요.
@@ -301,7 +301,15 @@ Easy	쉬움
 Normal	보통
 Hard	어려움
 Very hard	매우 어려움
-You need no account for it, and your puzzle rating on Lichess stays as it is.	로그인하지 않아도 되고, Lichess의 퍼즐 레이팅은 바뀌지 않아요.
+You need no account for it. With one, puzzles count for your puzzle rating on Lichess.	로그인하지 않아도 돼요. 로그인하면 푼 결과가 Lichess 퍼즐 레이팅에 반영돼요.
+For your puzzle rating on Lichess to count, sign in again once. The sign-in so far only allows games.	퍼즐 레이팅에 반영하려면 한 번만 다시 로그인하세요. 지금 로그인은 대국만 할 수 있어요.
+For the rating	레이팅 반영
+Your puzzle rating: {1}	내 퍼즐 레이팅: {1}
+It goes up when you solve one at the first try, and down after a wrong move. With a hint a puzzle doesn't count.	한 번에 풀면 오르고, 틀린 수를 두면 내려가요. 힌트를 본 퍼즐은 반영하지 않아요.
+It stays as it is: puzzles don't count now.	지금은 퍼즐이 레이팅에 반영되지 않아요.
+Your rating: {1}	내 레이팅: {1}
+With a hint it doesn't count	힌트를 봐서 반영하지 않아요
+Lichess will be told when there's Wi-Fi	와이파이가 연결되면 Lichess에 보내요
 How hard	난이도
 What kind	주제
 Once more	다시

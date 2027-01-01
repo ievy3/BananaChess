@@ -19,6 +19,7 @@ namespace app
 		int seekTime = 0;	// the last game against a person: 10+0, 10+5, 15+10, 30+0
 		bool seekRated = false;
 		int puzzleLevel = 2, puzzleTheme = 0;	// the puzzles solved last: 0..4, from very easy on; 0..11, app.h's kinds
+		bool rated = true;	// puzzles count for the rating on Lichess, where the sign-in allows it
 	};
 	class Store
 	{

@@ -7,6 +7,7 @@
 #include "lichess/seek.h"
 #include "lichess/stream.h"
 #include "screen.h"
+#include "solves.h"
 #include "sound.h"
 #include "store.h"
 #include "ui/pieces.h"
@@ -30,6 +31,7 @@ namespace app
 	struct PuzzleKind { const char *key, *name, *about = nullptr; };	// as Lichess writes it, and in words
 	constexpr int PUZZLE_THEME_COUNT = 12, PUZZLE_LEVEL_COUNT = 5;
 	extern const PuzzleKind PUZZLE_THEMES[PUZZLE_THEME_COUNT], PUZZLE_LEVELS[PUZZLE_LEVEL_COUNT];
+	std::string puzzleRatingText(const Ratings& r);	// "1512?", or a dash
 	std::string untilText(int days);	// till the sign-in ends
 
 	class App
@@ -65,6 +67,7 @@ namespace app
 		const Pieces &topPieces, &bottomPieces;
 		Store store;
 		Accounts accounts;
+		Solves solves;
 		// Lichess, as the account that's signed in
 		Request request(const std::string& method, const std::string& path) const;
 		void lichess(const std::string& method, const std::string& path, const std::string& body, std::function<void(const HttpResult&)> then);	// (then: through Screen::mine)

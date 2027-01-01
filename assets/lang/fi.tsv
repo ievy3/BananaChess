@@ -72,7 +72,7 @@ Nothing yet. Is the phone on the same Wi-Fi as this handheld?	Ei vielä mitään
 Scan this with your phone's camera	Skannaa tämä puhelimesi kameralla
 Sign in to Lichess	Kirjaudu Lichessiin
 Connect the phone to the same Wi-Fi and scan the code above.	Yhdistä puhelin samaan Wi-Fi-verkkoon ja skannaa yllä oleva koodi.
-Come back here. The app may play games for you, and can't see your password or e-mail.	Palaa tänne. Sovellus voi pelata pelejä puolestasi, mutta ei näe salasanaasi eikä sähköpostiosoitettasi.
+Come back here. The app may play games and solve puzzles for you, and can't see your password or e-mail.	Palaa tänne. Sovellus voi pelata pelejä ja ratkaista tehtäviä puolestasi, mutta ei näe salasanaasi eikä sähköpostiosoitettasi.
 Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	Kirjaudu Lichessin sivulla ja paina Authorize. Sivu varoittaa 'Does not use a secure connection': se johtuu siitä, että sivu ohjaa takaisin tähän laitteeseen, ja kuuluu asiaan.
 Sign in again	Kirjaudu uudelleen
 The sign-in ends today	Kirjautuminen päättyy tänään
@@ -258,7 +258,7 @@ Look for a new version	Etsi uutta versiota
 Update by itself	Automaattinen päivitys
 New versions are fetched, and put in at the next start	Uudet versiot ladataan ja asennetaan seuraavassa käynnistyksessä
 Quiet	Vaimea
-With your Lichess account you play people and the computer. The app can do nothing else with it.	Lichess-tililläsi pelaat ihmisiä ja tietokonetta vastaan. Muuta sovellus ei voi sillä tehdä.
+With your Lichess account you play people and the computer, and puzzles count for your rating. The app can do nothing else with it.	Lichess-tililläsi pelaat ihmisiä ja tietokonetta vastaan, ja tehtävät vaikuttavat vahvuuslukuusi. Muuta sovellus ei voi sillä tehdä.
 The language of the app. Until you choose one it's the handheld's.	Sovelluksen kieli. Kunnes valitset jonkin, käytössä on laitteen kieli.
 Dark for the evening, light for the day.	Tumma iltaan, vaalea päivään.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Siirto tehdään vasta, kun olet painanut Kyllä. Hyödyllinen, jos napautat joskus väärää ruutua.
@@ -301,7 +301,15 @@ Easy	Helppo
 Normal	Tavallinen
 Hard	Vaikea
 Very hard	Hyvin vaikea
-You need no account for it, and your puzzle rating on Lichess stays as it is.	Et tarvitse tiliä, eikä tehtävien vahvuuslukusi Lichessissä muutu.
+You need no account for it. With one, puzzles count for your puzzle rating on Lichess.	Et tarvitse tiliä. Tilin kanssa tehtävät vaikuttavat vahvuuslukuusi Lichessissä.
+For your puzzle rating on Lichess to count, sign in again once. The sign-in so far only allows games.	Jotta tehtävät vaikuttaisivat vahvuuslukuusi Lichessissä, kirjaudu kerran uudelleen. Nykyinen kirjautuminen sallii vain pelit.
+For the rating	Lasketaan
+Your puzzle rating: {1}	Tehtävien vahvuuslukusi: {1}
+It goes up when you solve one at the first try, and down after a wrong move. With a hint a puzzle doesn't count.	Se nousee, kun ratkaiset tehtävän ensi yrittämällä, ja laskee väärän siirron jälkeen. Vihjeen kanssa tehtävää ei lasketa.
+It stays as it is: puzzles don't count now.	Se ei muutu: tehtäviä ei nyt lasketa.
+Your rating: {1}	Vahvuuslukusi: {1}
+With a hint it doesn't count	Vihjeen kanssa ei lasketa
+Lichess will be told when there's Wi-Fi	Lichess saa tiedon, kun Wi-Fi toimii
 How hard	Vaikeus
 What kind	Aihe
 Once more	Uudestaan

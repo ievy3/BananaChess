@@ -38,6 +38,7 @@ namespace app
 				else tiles.press(b);
 			}
 			bool pointer(Pointer::Kind k, int x, int y) override { return tiles.pointer(k, x, y); }
+			void tick(int64_t) override { if (state() != drawn) { fill(); app.refresh(); } }	// (the account may have come or gone)
 			void drawTop(Panel& p) override
 			{
 				const auto& set = app.store.set;
@@ -55,7 +56,14 @@ namespace app
 					y += 12;
 				};
 				say(tr(PUZZLE_THEMES[set.puzzleTheme].about), theme.ink, Icon::Eye);
-				say(tr("You need no account for it, and your puzzle rating on Lichess stays as it is."), theme.dim, Icon::Info);
+				const Account& who = app.accounts.now();
+				if (!who) say(tr("You need no account for it. With one, puzzles count for your puzzle rating on Lichess."), theme.dim, Icon::Info);
+				else if (!who.puzzles) say(tr("For your puzzle rating on Lichess to count, sign in again once. The sign-in so far only allows games."), theme.warn, Icon::Info);
+				else
+				{
+					say(tr("Your puzzle rating: {1}", puzzleRatingText(app.accounts.ratings())), theme.ink, Icon::User);
+					say(set.rated ? tr("It goes up when you solve one at the first try, and down after a wrong move. With a hint a puzzle doesn't count.") : tr("It stays as it is: puzzles don't count now."), theme.dim, Icon::Info);
+				}
 			}
 			void drawBottom(Panel& p) override
 			{
@@ -74,13 +82,22 @@ namespace app
 				auto set = [this](int& what, int to) { return [this, &what, to] { if (what != to) { what = to; app.store.save(); } fill(); app.refresh(); }; };
 				for (int i = 0; i < PUZZLE_LEVEL_COUNT; i++) all.push_back({{16 + i * 123, 80, 116, 58}, tr(PUZZLE_LEVELS[i].name), "", set(s.puzzleLevel, i), 17, s.puzzleLevel == i});
 				for (int i = 0; i < PUZZLE_THEME_COUNT; i++) all.push_back({{16 + i % 4 * 154, 168 + i / 4 * 66, 146, 58}, tr(PUZZLE_THEMES[i].name), "", set(s.puzzleTheme, i), 17, s.puzzleTheme == i});
-				all.push_back({{16, 378, 300, 88}, tr("Today's puzzle"), "", [this] { app.go(puzzleScreen(app, true)); }, 20});
+				all.push_back({{16, 378, 212, 88}, tr("Today's puzzle"), "", [this] { app.go(puzzleScreen(app, true)); }, 18});
 				all.back().with(Icon::Star);
-				all.push_back({{324, 378, 300, 88}, tr("Begin"), "", [this] { app.go(puzzleScreen(app, false)); }, 24});
+				all.push_back({{424, 378, 200, 88}, tr("Begin"), "", [this] { app.go(puzzleScreen(app, false)); }, 24});
 				all.back().with(Icon::Play).first();
+				drawn = state();
+				if (drawn == 2)
+				{
+					all.push_back({{236, 378, 180, 88}, tr("For the rating"), "", [this] { auto& s = app.store.set; s.rated = !s.rated; app.store.save(); fill(); app.refresh(); }, 18});
+					all.back().toggle = s.rated;
+				}
+				else all.push_back({{236, 378, 180, 88}, drawn ? tr("Sign in again") : tr("Sign in to Lichess"), "", [this] { if (!app.accounts.busy()) app.go(loginScreen(app)); }, 18});
 				tiles.all = std::move(all);
 				tiles.chosen = chosen;
 			}
+			int state() const { return !app.accounts.now() ? 0 : app.accounts.now().puzzles ? 2 : 1; }
+			int drawn = -1;
 			Tiles tiles;
 		};
 	}

@@ -63,6 +63,7 @@ namespace app
 			else if (k == "turns") set.turns = v == "on";
 			else if (k == "tv") set.tv = v;
 			else if (k == "seek" && v.size() == 3 && v[0] >= '0' && v[0] <= '3' && v[1] == ',') { set.seekTime = v[0] - '0'; set.seekRated = v[2] == '1'; }
+			else if (k == "rated") set.rated = v != "off";
 			else if (k == "puzzle" && (v.size() == 3 || v.size() == 4) && v[1] == ',')
 			{
 				const int level = v[0] - '0', theme = v.size() == 3 ? v[2] - '0' : v[2] == '1' ? 10 + v[3] - '0' : -1;
@@ -81,6 +82,6 @@ namespace app
 		writeWhole(dir + "/settings.conf", "text=" + set.text + "\ntheme=" + (set.light ? "light" : "dark") + "\nboard=" + std::to_string(set.board) + "\npieces=" + std::to_string(set.pieces) + "\nconfirm=" + (set.confirm ? "on" : "off") + "\nturns=" + (set.turns ? "on" : "off") + "\nsounds=" + set.sounds + "\nupdates=" + (set.updates ? "on" : "off") + "\ntv=" + set.tv
 			+ "\nai=" + std::to_string(set.aiLevel) + "," + std::to_string(set.aiTime) + "," + std::to_string(set.aiColor)
 			+ "\nseek=" + std::to_string(set.seekTime) + "," + (set.seekRated ? "1" : "0")
-			+ "\npuzzle=" + std::to_string(set.puzzleLevel) + "," + std::to_string(set.puzzleTheme) + "\n");
+			+ "\npuzzle=" + std::to_string(set.puzzleLevel) + "," + std::to_string(set.puzzleTheme) + "\nrated=" + (set.rated ? "on" : "off") + "\n");
 	}
 }

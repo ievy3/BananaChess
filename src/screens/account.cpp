@@ -13,6 +13,8 @@ namespace app
 		return tr("Rapid {1}, classical {2}", one(r.rapid, r.rapidGuess), one(r.classical, r.classicalGuess));
 	}
 
+	std::string puzzleRatingText(const Ratings& r) { return r.puzzle ? std::to_string(r.puzzle) + (r.puzzleGuess ? "?" : "") : "\u2013"; }
+
 	std::string untilText(int days) { return days ? tr("Sign in again within {1} days", std::to_string(days)) : std::string(tr("The sign-in ends today")); }
 
 	namespace
@@ -31,13 +33,14 @@ namespace app
 			void drawTop(Panel& p) override
 			{
 				drawHead(p, tr("Lichess account"), "");
-				drawCard(p, 100, 84, 440, 300);
+				drawCard(p, 100, 84, 440, 320);
 				p.disc(320, 148, 42, theme.accent);
 				p.icon(Icon::User, 298, 126, 44, theme.onAccent);
 				p.label(120, 208, app.accounts.now().name, 28, 400, theme.ink, true, 0);
 				p.label(120, 264, ratingsText(app.accounts.ratings()), 18, 400, theme.dim, false, 0);
+				p.label(120, 296, tr("Your puzzle rating: {1}", puzzleRatingText(app.accounts.ratings())), 18, 400, theme.dim, false, 0);
 				if (const int days = daysLeft(app.accounts.now(), time(nullptr)); days >= 0)
-					p.label(120, 300, untilText(days), 17, 400, days <= 14 ? theme.warn : theme.dim, false, 0);
+					p.label(120, 328, untilText(days), 17, 400, days <= 14 ? theme.warn : theme.dim, false, 0);
 			}
 			void drawBottom(Panel& p) override
 			{

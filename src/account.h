@@ -24,6 +24,8 @@ namespace app
 		void fromFile();	// token.txt, made by hand on Lichess's page
 		void signOut();
 		void look(int64_t now);	// now and then, while there's Wi-Fi: a token file put there, and whether the account still is one
+		void puzzleRating(int rating, bool guess);	// what it is now
+		void noPuzzles();	// Lichess says the sign-in doesn't allow them after all
 		void refused(const std::string& token, const std::string& why);	// a 401 to a request made with it: signed out, if Lichess doesn't know it any more
 		std::string filePlace() const;	// where the file goes, as seen on the card
 

@@ -15,7 +15,30 @@
 
 namespace app
 {
-	const char* const SCOPE = "board:play";
+	const char* const SCOPE = "board:play puzzle:read puzzle:write";
+
+	std::string scopeWords()
+	{
+		std::string s;
+		for (const char* p = SCOPE; *p; p++) s += *p == ' ' ? std::string(", ") : std::string(1, *p);
+		return s;
+	}
+
+	Allows allows(const std::string& scopes)
+	{
+		bool play = false, read = false, write = false;
+		for (size_t i = 0; i < scopes.size();)
+		{
+			const size_t end = std::min(scopes.find_first_of(", ", i), scopes.size());
+			const std::string one = scopes.substr(i, end - i);
+			i = end + 1;
+			if (one == "board:play") play = true;
+			else if (one == "puzzle:read") read = true;
+			else if (one == "puzzle:write") write = true;
+			else if (!one.empty()) return Allows::Wrong;
+		}
+		return !play ? Allows::Wrong : read && write ? Allows::All : Allows::Play;
+	}
 
 	std::string base64url(std::string_view b)
 	{
@@ -60,7 +83,7 @@ namespace app
 
 	std::string writeAccount(const Account& a)
 	{
-		return "token=" + a.token + "\nid=" + a.id + "\nname=" + a.name + "\nexpires=" + (a.expires ? std::to_string(a.expires) : "") + "\n";
+		return "token=" + a.token + "\nid=" + a.id + "\nname=" + a.name + "\nexpires=" + (a.expires ? std::to_string(a.expires) : "") + "\npuzzles=" + (a.puzzles ? "yes" : "no") + "\n";
 	}
 	Account readAccount(const std::string& text)
 	{
@@ -76,6 +99,7 @@ namespace app
 			else if (k == "id") a.id = v;
 			else if (k == "name") a.name = v;
 			else if (k == "expires") a.expires = atoll(v.c_str());
+			else if (k == "puzzles") a.puzzles = v == "yes";
 		}
 		if (!goodToken(a.token) || a.id.empty()) return {};
 		if (a.name.empty()) a.name = a.id;
@@ -108,9 +132,10 @@ namespace app
 			a.account.id = j["id"].str();
 			a.account.name = j["username"].str();
 			if (a.account.id.empty() || a.account.name.empty()) { a.what = AuthResult::Busy; a.detail = "no name in the answer"; return a; }
-			const Json &rapid = j["perfs"]["rapid"], &classical = j["perfs"]["classical"];
+			const Json &rapid = j["perfs"]["rapid"], &classical = j["perfs"]["classical"], &puzzle = j["perfs"]["puzzle"];
 			if (rapid["games"].integer() > 0) { a.ratings.rapid = (int)rapid["rating"].integer(); a.ratings.rapidGuess = rapid["prov"].boolean; }
 			if (classical["games"].integer() > 0) { a.ratings.classical = (int)classical["rating"].integer(); a.ratings.classicalGuess = classical["prov"].boolean; }
+			if (puzzle["games"].integer() > 0) { a.ratings.puzzle = (int)puzzle["rating"].integer(); a.ratings.puzzleGuess = puzzle["prov"].boolean; }
 			a.what = AuthResult::Ok;
 			return a;
 		}
@@ -156,6 +181,7 @@ namespace app
 		if (a.what != AuthResult::Ok) { revoke(h, token); return a; }
 		// (its refresh_token is a dummy: a token can't be made longer)
 		if (const long long s = j["expires_in"].integer(); s > 0) a.account.expires = time(nullptr) + s;
+		a.account.puzzles = true;	// (as it was asked for: Lichess's page allows all of it or nothing)
 		return a;
 	}
 
@@ -173,9 +199,11 @@ namespace app
 		const Json j = Json::parse(r.body);
 		const Json& t = j[token.c_str()];
 		if (t.type != Json::Object) { a.what = AuthResult::Refused; a.detail = "not a token Lichess knows"; return a; }
-		if (t["scopes"].str() != SCOPE) { a.what = AuthResult::Scope; return a; }
+		const Allows may = allows(t["scopes"].str());
+		if (may == Allows::Wrong) { a.what = AuthResult::Scope; return a; }
 		a = whoseSurely(h, token);
 		if (a.what == AuthResult::Ok) a.account.expires = t["expires"].integer() / 1000;	// (null: it never ends)
+		a.account.puzzles = may == Allows::All;
 		return a;
 	}
 
@@ -185,6 +213,7 @@ namespace app
 		// (a 401 for another reason, such as an e-mail address to be confirmed, says nothing against the token)
 		if (r.what == AuthResult::Refused && r.detail != "401 No such token") r.what = AuthResult::Busy;
 		r.account.expires = a.expires;
+		r.account.puzzles = a.puzzles;
 		return r;
 	}
 }

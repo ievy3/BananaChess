@@ -30,7 +30,7 @@ namespace app
 			void drawTop(Panel& p) override
 			{
 				static const char* const WHAT[] = {
-					N_("With your Lichess account you play people and the computer. The app can do nothing else with it."),
+					N_("With your Lichess account you play people and the computer, and puzzles count for your rating. The app can do nothing else with it."),
 					N_("The language of the app. Until you choose one it's the handheld's."),
 					N_("Dark for the evening, light for the day."),
 					N_("Games, puzzles and Lichess TV all have this board and these pieces."),

@@ -18,6 +18,8 @@
 #include "lichess/stream.h"
 #include "net/httpd.h"
 #include "net/lines.h"
+#include "clock.h"
+#include "solves.h"
 #include "store.h"
 #include "theme.h"
 #include "touch.h"
@@ -29,6 +31,7 @@
 #include <cstring>
 #include <fstream>
 #include <linux/input.h>
+#include <memory>
 #include <unistd.h>
 #include <vector>
 #include <set>
@@ -158,6 +161,7 @@ static void fingers()
 	CHECK(is("D4,5 M4,6 U4,6 "));
 }
 
+static void solves(const std::string& d);
 static void kept()
 {
 	char dir[] = "/tmp/chess-unit-XXXXXX";
@@ -165,12 +169,13 @@ static void kept()
 	const std::string d = dir;
 	Store a;
 	a.load(d);
-	CHECK(a.set.tv == "best" && a.set.text.empty() && !a.set.light && !a.set.confirm);
-	a.set.tv = "rapid"; a.set.text = "ko"; a.set.light = true; a.set.confirm = true; a.set.board = 4; a.set.pieces = 3; a.set.puzzleLevel = 4; a.set.puzzleTheme = 11;
+	solves(d);
+	CHECK(a.set.rated && a.set.tv == "best" && a.set.text.empty() && !a.set.light && !a.set.confirm);
+	a.set.tv = "rapid"; a.set.text = "ko"; a.set.light = true; a.set.confirm = true; a.set.board = 4; a.set.pieces = 3; a.set.puzzleLevel = 4; a.set.puzzleTheme = 11; a.set.rated = false;
 	a.save();
 	Store b;
 	b.load(d);
-	CHECK(b.set.tv == "rapid" && b.set.text == "ko" && b.set.light && b.set.confirm && b.set.board == 4 && b.set.pieces == 3 && b.set.puzzleLevel == 4 && b.set.puzzleTheme == 11);
+	CHECK(b.set.tv == "rapid" && b.set.text == "ko" && b.set.light && b.set.confirm && b.set.board == 4 && b.set.pieces == 3 && b.set.puzzleLevel == 4 && b.set.puzzleTheme == 11 && !b.set.rated);
 	std::ofstream(d + "/settings.conf") << "board=6\npieces=4\npuzzle=5,12\n";
 	Store c;
 	c.load(d);
@@ -500,6 +505,64 @@ static void secrets()
 	CHECK(!readAccount("") && !readAccount("token=lio_abcdefgh\n") && !readAccount("id=me\ntoken=\n") && !readAccount("token=a b c d e f g\nid=me\n"));
 	me.expires = 86400 * 20;
 	CHECK(daysLeft(me, 86400 * 6 - 1) == 14 && daysLeft(me, 86400 * 30) == 0);
+	// what a sign-in allows: one from before puzzles counted says nothing of them
+	me.puzzles = true;
+	CHECK(readAccount(writeAccount(me)).puzzles && !back.puzzles && !readAccount("token=lio_abcdefgh\nid=me\n").puzzles);
+	CHECK(allows(SCOPE) == Allows::All && allows(scopeWords()) == Allows::All && allows("puzzle:write,board:play,puzzle:read") == Allows::All);
+	CHECK(allows("board:play") == Allows::Play && allows("board:play,puzzle:write") == Allows::Play && allows("") == Allows::Wrong);
+	CHECK(allows("puzzle:read,puzzle:write") == Allows::Wrong && allows("board:play,email:read") == Allows::Wrong && allows("board:playx") == Allows::Wrong);
+}
+
+static void solves(const std::string& d)
+{
+	struct Sent { std::string path, body; Solves::Then then; };
+	std::vector<Sent> sent;
+	int rating = 0, barred = 0;
+	auto fresh = [&] {
+		auto s = std::make_unique<Solves>();
+		s->start(d, [&](const std::string& p, const std::string& b, Solves::Then t) { sent.push_back({p, b, t}); }, [&](int r, bool) { rating = r; }, [&] { barred++; });
+		return s;
+	};
+	auto answer = [](long status, const std::string& body) { HttpResult r; r.status = status; r.body = body; return r; };
+	const std::string file = d + "/solves.conf";
+	auto s = fresh();
+	s->tick(1, "me");
+	CHECK(sent.empty());
+	CHECK(s->add("me", {"aaaaa", "mix", true, true}) && !s->add("me", {"aaaaa", "mix", false, true}) && !s->add("me", {"a\"b", "mix", true, true}) && !s->add("", {"zzzzz", "mix", true, true}));
+	s->tick(1, "");
+	CHECK(sent.empty());
+	s->tick(1, "me");
+	CHECK(s->add("me", {"bbbbb", "fork", false, true}) && s->add("me", {"ccccc", "fork", true, false}) && s->add("me", {"ddddd", "mix", true, true}));
+	s->tick(1, "me");
+	CHECK(sent.size() == 1 && sent[0].path == "/api/puzzle/batch/mix?nb=0" && sent[0].body == "{\"solutions\":[{\"id\":\"aaaaa\",\"win\":true,\"rated\":true}]}");
+	sent[0].then(answer(200, "{\"glicko\":{\"rating\":1507.6,\"deviation\":60},\"rounds\":[{\"id\":\"aaaaa\",\"win\":true,\"ratingDiff\":7}]}"));
+	CHECK(rating == 1508 && s->change("aaaaa") == 7 && !s->waiting("aaaaa") && s->waiting("bbbbb") && !s->change("bbbbb"));
+	// those of a kind together; kept while there's no answer, and for the next time
+	s->tick(1, "me");
+	CHECK(sent.size() == 2 && sent[1].path == "/api/puzzle/batch/fork?nb=0" && sent[1].body.find("ccccc\",\"win\":true,\"rated\":false") != std::string::npos && sent[1].body.find("ddddd") == std::string::npos);
+	sent[1].then(answer(0, ""));
+	s->keep(bootMs());
+	CHECK(access(file.c_str(), F_OK) != 0);	// (not at once)
+	s->keep(bootMs() + 2000);
+	s->tick(bootMs(), "me");
+	CHECK(sent.size() == 2 && access(file.c_str(), F_OK) == 0);
+	s = fresh();
+	CHECK(s->waiting("bbbbb") && s->waiting("ddddd"));
+	s->tick(1, "me");
+	CHECK(sent.size() == 3 && sent[2].body == sent[1].body);
+	// another account: what was the first one's is dropped, its late answer too
+	CHECK(s->add("you", {"bbbbb", "mix", true, true}));
+	sent[2].then(answer(200, "{\"glicko\":{\"rating\":2000},\"rounds\":[]}"));
+	CHECK(rating == 1508 && s->waiting("bbbbb") && !s->waiting("ddddd"));
+	s->tick(1, "you");
+	sent[3].then(answer(403, ""));
+	CHECK(barred == 1 && !s->waiting("bbbbb") && access(file.c_str(), F_OK) != 0);
+	std::ofstream(file) << "me\nok123 mix 1 1\n\"x\" mix 1 1\nshort mix 1\nodd22 mix 2 1\n../x y 1 1\n";
+	s = fresh();
+	s->tick(1, "me");
+	CHECK(sent.size() == 5 && sent[4].body == "{\"solutions\":[{\"id\":\"ok123\",\"win\":true,\"rated\":true}]}");
+	CHECK(!readGlicko("") && !readGlicko("{\"glicko\":{\"rating\":\"x\"}}") && !readGlicko("{\"glicko\":{\"rating\":1e99}}"));
+	removeWhole(file);
 }
 
 static void web()

@@ -30,6 +30,8 @@ namespace app
 		wifiAt = bootMs() + 2000;
 		api.start(evDone);
 		accounts.start(dir, &api, [this](const std::string& s) { if (!screen->told(s)) toast(s, s.size() > 90 ? 12000 : 5000); }, [this] { refresh(); });
+		solves.start(dir, [this](const std::string& path, const std::string& body, Solves::Then then) { lichess("POST", path, body, std::move(then)); },
+			[this](int rating, bool guess) { accounts.puzzleRating(rating, guess); refresh(); }, [this] { accounts.noPuzzles(); });
 		sounds.level(store.set.sounds);
 		aside.start(evDone);
 		std::string program;
@@ -51,6 +53,7 @@ namespace app
 		events.stop();
 		// a move that's just been made still goes out
 		for (const int64_t t = bootMs() + 1500; *underway && bootMs() < t && online() && !restUntil();) SDL_Delay(10);
+		solves.save();
 		hunt.stop();
 		api.stop();
 		aside.stop();
@@ -71,6 +74,7 @@ namespace app
 	{
 		Request q = request(method, path);
 		q.body = body;
+		if (!body.empty() && body[0] == '{') q.headers.push_back("Content-Type: application/json");
 		// (a move that comes twice is refused the second time. Anything else would be done twice: two moves back, two games)
 		q.line = lineNow();
 		q.once = path.find("/move/") == path.npos;
@@ -321,6 +325,7 @@ namespace app
 	{
 		if (shut != closed) screen->lid(closed);
 		shut = closed;	// (with the handheld's lid sleep off the app goes on, and so do its connections: only the drawing rests)
+		if (closed) solves.keep(INT64_MAX);	// (it may sleep now)
 		held = Button::None;
 		if (!closed) refresh();
 	}
@@ -362,6 +367,8 @@ namespace app
 		pursue();
 		arrive();
 		settle();
+		if (const Account& who = accounts.now(); online() && !shut && !screen->playing() && !accounts.leaving()) solves.tick(now, who.puzzles ? who.id : "");
+		if (!bottom.dirty) solves.keep(now);
 		updater.tick(now, store.set.updates, !screen->playing() && !screen->clockRuns() && !seeker.busy(), online());
 		play();
 		// what moves by itself

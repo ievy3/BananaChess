@@ -125,7 +125,7 @@ namespace app
 			}
 			const std::string steps[] = {tr("Connect the phone to the same Wi-Fi and scan the code above."),
 				tr("Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected."),
-				tr("Come back here. The app may play games for you, and can't see your password or e-mail.")};
+				tr("Come back here. The app may play games and solve puzzles for you, and can't see your password or e-mail.")};
 			int n = 1;
 			for (auto& s : steps)
 			{

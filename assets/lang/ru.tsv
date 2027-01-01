@@ -72,7 +72,7 @@ Nothing yet. Is the phone on the same Wi-Fi as this handheld?	Пока ниче�
 Scan this with your phone's camera	Отсканируйте камерой телефона
 Sign in to Lichess	Вход в Lichess
 Connect the phone to the same Wi-Fi and scan the code above.	Подключите телефон к той же сети Wi-Fi и отсканируйте код выше.
-Come back here. The app may play games for you, and can't see your password or e-mail.	Вернитесь сюда. Приложение может играть партии за вас, но не видит ваш пароль и e-mail.
+Come back here. The app may play games and solve puzzles for you, and can't see your password or e-mail.	Вернитесь сюда. Приложение может играть партии и решать задачи за вас, но не видит ваш пароль и e-mail.
 Sign in on Lichess's page and press Authorize. It warns 'Does not use a secure connection': that's because it leads back to this handheld, and is expected.	Войдите на странице Lichess и нажмите Authorize. Появится предупреждение 'Does not use a secure connection': так и должно быть, ведь ссылка ведёт обратно на эту консоль.
 Sign in again	Войти снова
 The sign-in ends today	Вход действует до конца дня
@@ -258,7 +258,7 @@ Look for a new version	Проверить обновления
 Update by itself	Автообновление
 New versions are fetched, and put in at the next start	Новые версии скачиваются и ставятся при следующем запуске
 Quiet	Тихо
-With your Lichess account you play people and the computer. The app can do nothing else with it.	С аккаунтом Lichess вы играете с людьми и с компьютером. Ни для чего другого приложение использовать его не может.
+With your Lichess account you play people and the computer, and puzzles count for your rating. The app can do nothing else with it.	С аккаунтом Lichess вы играете с людьми и с компьютером, а задачи учитываются в рейтинге. Ни для чего другого приложение использовать его не может.
 The language of the app. Until you choose one it's the handheld's.	Язык приложения. Пока вы его не выбрали, используется язык консоли.
 Dark for the evening, light for the day.	Тёмная для вечера, светлая для дня.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Ход делается только после нажатия «Да». Удобно, если вы иногда попадаете не на ту клетку.
@@ -301,7 +301,15 @@ Easy	Легко
 Normal	Средне
 Hard	Сложно
 Very hard	Очень сложно
-You need no account for it, and your puzzle rating on Lichess stays as it is.	Аккаунт не нужен, и ваш рейтинг в задачах на Lichess не меняется.
+You need no account for it. With one, puzzles count for your puzzle rating on Lichess.	Аккаунт не нужен. С ним задачи учитываются в вашем рейтинге задач на Lichess.
+For your puzzle rating on Lichess to count, sign in again once. The sign-in so far only allows games.	Чтобы задачи учитывались в рейтинге на Lichess, войдите ещё раз. Нынешний вход разрешает только партии.
+For the rating	На рейтинг
+Your puzzle rating: {1}	Ваш рейтинг в задачах: {1}
+It goes up when you solve one at the first try, and down after a wrong move. With a hint a puzzle doesn't count.	Он растёт, если решить задачу с первой попытки, и падает после неверного хода. С подсказкой задача не учитывается.
+It stays as it is: puzzles don't count now.	Он не меняется: сейчас задачи не учитываются.
+Your rating: {1}	Ваш рейтинг: {1}
+With a hint it doesn't count	С подсказкой не учитывается
+Lichess will be told when there's Wi-Fi	Lichess узнает, когда появится Wi-Fi
 How hard	Сложность
 What kind	Тема
 Once more	Ещё раз
