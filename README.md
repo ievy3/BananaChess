@@ -22,7 +22,12 @@
 
 <p align="center"><sub>A game (left) and the home page (right). The players and the game are made up.</sub></p>
 
-<details><summary>Against the computer, and the light colors</summary>
+<details><summary>Puzzles, against the computer, and the light colors</summary>
+
+<p align="center">
+  <a href="docs/img/puzzles.png"><img src="docs/img/puzzles.png" width="48%" alt="Choosing how hard the puzzles are and what kind"></a>
+  <a href="docs/img/puzzle.png"><img src="docs/img/puzzle.png" width="48%" alt="A puzzle: find the best move for White"></a>
+</p>
 
 <p align="center">
   <a href="docs/img/ai.png"><img src="docs/img/ai.png" width="48%" alt="Setting up a game against the computer"></a>
@@ -34,11 +39,14 @@
 
 - **Quick games** against people on Lichess: 10+0, 10+5, 15+10 or 30+0, casual or rated.
 - **Games against Lichess's computer**, levels 1 to 8, with or without a clock.
+- **Puzzles from Lichess:** today's puzzle, or one after another by kind and difficulty, with hints. No account needed.
+- **Your puzzle rating:** signed in, puzzles count for your rating on Lichess as they do on the website. A switch turns that off for practice.
 - **Two players on one handheld**, without a network or an account. The game is kept when you quit.
 - **Lichess TV:** the top games being played right now. No account needed.
 - **Move pieces your way:** tap, drag, or use the d-pad.
 - **Sign in with your phone:** scan a QR code and allow the app on lichess.org. You never type your password on the handheld.
-- **In 10 languages:** English, German, Spanish, Finnish, Italian, Brazilian Portuguese, Russian, Simplified and Traditional Chinese, and Korean. The app starts in the language the handheld is set to. Native speakers have not checked the translations.
+- **In 10 languages:** English, German, Spanish, Finnish, Italian, Brazilian Portuguese, Russian, Simplified and Traditional Chinese, and Korean. The app starts in the language the handheld is set to. You can change it in the settings. Apart from Korean, native speakers have not checked the translations.
+- **Your board:** six colors and four sets of pieces.
 - **Light and dark colors**, sounds, and updates from inside the app.
 
 ## Install
@@ -68,7 +76,7 @@ Everything on the bottom screen works by touch too.
 
 ## Tested on
 
-An **RG DS** with BananaOS 0.8.1: signing in, starting games against the computer and against people, watching TV, and moving pieces by touch. It has **not been tried on a real RG DS Plus yet**, only at its screen size on a PC. A whole online game played to its end on the handheld, long use, and closing the lid with real sleep are still to be checked too.
+An **RG DS** with BananaOS 0.8.1: signing in, starting games against the computer and against people, watching TV, solving puzzles, and moving pieces by touch. An **RG DS Plus**: signing in and solving puzzles for the rating. A whole online game played to its end on the handheld, long use, and closing the lid with real sleep are still to be checked too.
 
 **Something doesn't work?** Please [open an issue](https://github.com/ievy3/BananaChess/issues) with your handheld and BananaOS version. `log.txt`, `launcher.txt` and `crash.log` from `home/.config/bananachess` on the card help. **Never share `account.conf`** from the same folder: it holds your sign-in.
 
@@ -77,6 +85,9 @@ An **RG DS** with BananaOS 0.8.1: signing in, starting games against the compute
 - **The clock runs on** while the handheld sleeps or its lid is shut, as Lichess keeps it.
 - **No bullet or blitz against people:** Lichess allows apps like this one only the slower games.
 - **Your sign-in is stored unencrypted on the card.** Before giving the card to anyone, sign out in the app and delete the folder `home/.config/bananachess`. You can also end the app's access on lichess.org, under Preferences > Security.
+
+- **Puzzles and your rating:** solving one at the first try counts as a win, and the first wrong move as a loss. With a hint before that, the puzzle doesn't count. Without Wi-Fi the results are kept and sent later.
+- **Signed in before 0.7.0?** Games go on as before. For the puzzle rating, sign in once more from the Puzzles page.
 
 ## License and credits
 
@@ -96,4 +107,4 @@ BananaChess is made by [Noctil Patchworks (@ievy3)](https://github.com/ievy3) an
 
 These parts keep their own licenses: [the list](packaging/licenses/THIRD-PARTY.txt).
 
-Games and broadcasts come through the public API of [Lichess](https://lichess.org). BananaChess is not made by, or affiliated with, Lichess.
+Games, broadcasts and puzzles come through the public API of [Lichess](https://lichess.org). BananaChess is not made by, or affiliated with, Lichess.
