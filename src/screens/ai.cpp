@@ -52,8 +52,8 @@ namespace app
 				drawHead(p, tr("Against the computer"), app.online() ? "" : tr("No Wi-Fi"));
 				drawCard(p, 16, 72, 608, 186);
 				// (the stronger, the more a piece is worth)
-				p.disc(118, 165, 74, board::DARK);
-				p.ring(44, 91, 148, 148, 74, 4, board::FRAME);
+				p.disc(118, 165, 74, wood.dark);
+				p.ring(44, 91, 148, 148, 74, 4, wood.frame);
 				app.topPieces.draw(p, "PPNNBRQK"[std::clamp(set.aiLevel, 1, 8) - 1], 58, 102, 120);
 				p.label(216, 84, tr("Level {1}", std::to_string(set.aiLevel)), 44, 392, theme.ink, true);
 				for (int i = 0; i < 8; i++) p.round(218 + i * 48, 158, 40, 9, 4, i < set.aiLevel ? theme.accent : fade(theme.ink, 40));

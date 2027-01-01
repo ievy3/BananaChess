@@ -3,7 +3,7 @@
 
 namespace app
 {
-	// The colours the app draws with: a club room's green felt, or paper by day. The board's wood is the same in both.
+	// The colours the app draws with: a club room's green felt, or paper by day. The board has its own, the same in both.
 	struct Theme
 	{
 		bool light;
@@ -26,14 +26,25 @@ namespace app
 		constexpr SDL_Color INK = {255, 255, 255, 255}, DIM = {255, 255, 255, 220};
 	}
 
+	// A board: its squares, and what is shown on them
+	struct BoardColors
+	{
+		const char* name;
+		SDL_Color light, dark;
+		SDL_Color lightLast, darkLast;	// the last move's squares
+		SDL_Color frame;	// around it
+		SDL_Color ink, inkDark;	// the letters and numbers at its edge, on a light and on a dark square
+		SDL_Color picked, mark;	// the piece that's picked up, and where it can go
+	};
+	constexpr int BOARD_COUNT = 6;
+	extern const BoardColors BOARDS[BOARD_COUNT];
+	extern BoardColors wood;	// the one in use
+	void setBoard(int i);
+
+	// the same on each
 	namespace board
 	{
-		constexpr SDL_Color LIGHT = {238, 220, 188, 255}, DARK = {174, 130, 92, 255};
-		constexpr SDL_Color LIGHT_LAST = {224, 205, 104, 255}, DARK_LAST = {188, 158, 56, 255};	// the last move's squares
-		constexpr SDL_Color FRAME = {92, 62, 40, 255};	// around it
-		constexpr SDL_Color INK = {112, 76, 48, 255}, INK_DARK = {255, 244, 222, 255};	// the letters and numbers at its edge, on a light and on a dark square
-		constexpr SDL_Color PICKED = {122, 168, 116, 255}, CHECK = {214, 74, 56, 255};
-		constexpr SDL_Color MARK = {30, 78, 44, 215};	// where the picked piece can go
+		constexpr SDL_Color CHECK = {214, 74, 56, 255}, RIGHT = {40, 130, 78, 255};	// a king in check, a puzzle's wrong move; its right one
 		constexpr SDL_Color EDGE = {30, 26, 22, 255}, PAPER = {255, 252, 244, 255};	// the d-pad's square, what's to choose from
 	}
 }

@@ -262,7 +262,6 @@ With your Lichess account you play people and the computer. The app can do nothi
 The language of the app. Until you choose one it's the handheld's.	应用的语言。未选择时跟随掌机。
 Dark for the evening, light for the day.	晚上用深色，白天用浅色。
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	按“是”之后才会走棋。适合偶尔点错格子的人。
-Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	菜单按键声、落子声，以及对局开始和结束时的提示音。
 Tap a pawn 100 times and see how often you hit it.	点 100 次兵，看看能点中多少次。
 New versions, who made the app and what it's made with.	新版本、应用的作者，以及所用的组件。
 To the first page.	回到首页。
@@ -302,7 +301,6 @@ Easy	容易
 Normal	普通
 Hard	困难
 Very hard	很困难
-Find the best moves in positions from real games on Lichess.	从 Lichess 真实对局的局面中找出最佳着法。
 You need no account for it, and your puzzle rating on Lichess stays as it is.	不需要账号，也不会改变你在 Lichess 上的谜题等级分。
 How hard	难度
 What kind	主题
@@ -314,3 +312,24 @@ Y  Hint	Y  提示
 The solution	解答
 Move the piece on {1}	请走 {1} 上的棋子
 Solved alone: {1} of {2}	独立解出：{1} / {2}
+Board	棋盘
+Wood	木纹
+Walnut	胡桃木
+Green	绿色
+Blue	蓝色
+Purple	紫色
+Gray	灰色
+Games, puzzles and Lichess TV all have this board.	对局、谜题和 Lichess TV 都使用这个棋盘。
+Every kind, so you have to find out yourself what there is. As in a real game.	各种主题混合出现，要自己找出战机，就像真实对局一样。
+Checkmate with a single move.	一步将杀。
+Checkmate with your second move, whatever the answer is.	无论对方怎么应对，第二步将杀。
+Checkmate with your third move, whatever the answers are.	无论对方怎么应对，第三步将杀。
+One piece attacks two or more at the same time.	一个棋子同时攻击两个或更多棋子。
+One piece can't move, or a more valuable one behind it is lost.	棋子不能移动，否则会丢掉它身后更有价值的棋子。
+The more valuable piece is attacked. When it moves away, the one behind it is taken.	先攻击更有价值的棋子，等它躲开，再吃掉它身后的棋子。
+One piece moves out of the way, and the one behind it attacks.	前面的棋子让开，后面的棋子发起攻击。
+Giving up a piece or pawn to get more for it in the end.	先舍弃棋子或兵，最终换来更大的收益。
+Chances in the first moves of a game.	对局最初几步中的机会。
+Chances in the middle of a game, with many pieces left.	对局中段、棋子还很多时的机会。
+Chances at the end of a game, with few pieces left.	对局末段、棋子所剩不多时的机会。
+Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	菜单按键声、落子声，以及对局和谜题的提示音。

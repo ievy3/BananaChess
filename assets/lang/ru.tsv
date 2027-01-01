@@ -262,7 +262,6 @@ With your Lichess account you play people and the computer. The app can do nothi
 The language of the app. Until you choose one it's the handheld's.	Язык приложения. Пока вы его не выбрали, используется язык консоли.
 Dark for the evening, light for the day.	Тёмная для вечера, светлая для дня.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Ход делается только после нажатия «Да». Удобно, если вы иногда попадаете не на ту клетку.
-Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	Щелчки в меню, стук фигур и сигнал, когда партия начинается или заканчивается.
 Tap a pawn 100 times and see how often you hit it.	Нажмите на пешку 100 раз и узнайте, как часто вы попадаете.
 New versions, who made the app and what it's made with.	Новые версии, кто сделал приложение и что в нём использовано.
 To the first page.	На первую страницу.
@@ -302,7 +301,6 @@ Easy	Легко
 Normal	Средне
 Hard	Сложно
 Very hard	Очень сложно
-Find the best moves in positions from real games on Lichess.	Ищите лучшие ходы в позициях из настоящих партий на Lichess.
 You need no account for it, and your puzzle rating on Lichess stays as it is.	Аккаунт не нужен, и ваш рейтинг в задачах на Lichess не меняется.
 How hard	Сложность
 What kind	Тема
@@ -314,3 +312,24 @@ Y  Hint	Y  Подсказка
 The solution	Решение
 Move the piece on {1}	Ходите фигурой с {1}
 Solved alone: {1} of {2}	Решено без помощи: {1} из {2}
+Board	Доска
+Wood	Дерево
+Walnut	Орех
+Green	Зелёная
+Blue	Синяя
+Purple	Фиолетовая
+Gray	Серая
+Games, puzzles and Lichess TV all have this board.	Эта доска — в партиях, задачах и на Lichess TV.
+Every kind, so you have to find out yourself what there is. As in a real game.	Любые темы: что искать, нужно понять самому. Как в настоящей партии.
+Checkmate with a single move.	Мат одним ходом.
+Checkmate with your second move, whatever the answer is.	Мат вторым ходом при любом ответе соперника.
+Checkmate with your third move, whatever the answers are.	Мат третьим ходом при любых ответах соперника.
+One piece attacks two or more at the same time.	Одна фигура нападает сразу на две или больше.
+One piece can't move, or a more valuable one behind it is lost.	Фигура не может уйти, иначе теряется более ценная позади неё.
+The more valuable piece is attacked. When it moves away, the one behind it is taken.	Нападают на более ценную фигуру. Когда она уходит, берут ту, что за ней.
+One piece moves out of the way, and the one behind it attacks.	Одна фигура уходит с линии, и нападает та, что стояла за ней.
+Giving up a piece or pawn to get more for it in the end.	Отдать фигуру или пешку, чтобы в итоге получить больше.
+Chances in the first moves of a game.	Возможности в первых ходах партии.
+Chances in the middle of a game, with many pieces left.	Возможности в середине партии, когда фигур ещё много.
+Chances at the end of a game, with few pieces left.	Возможности в конце партии, когда фигур осталось мало.
+Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	Щелчки в меню, стук фигур и сигналы в партиях и задачах.

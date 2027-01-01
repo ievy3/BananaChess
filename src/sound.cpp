@@ -21,6 +21,7 @@ namespace app
 			w.push_back(peak * loud * (std::sin(TURN * hertz * t) + .22f * std::sin(2 * TURN * hertz * t)));
 		}
 	}
+	static void rest(std::vector<float>& w, float ms) { w.resize(w.size() + (size_t)(ms * Sounds::RATE / 1000)); }
 	// wood on wood: the knock itself, which is mostly noise, and the board that sounds after it, never in tune
 	static void knock(std::vector<float>& w, float ms, float hertz, float peak)
 	{
@@ -55,6 +56,15 @@ namespace app
 			knock(a[Piece], 90, 410, .75f);
 			knock(a[Take], 45, 520, .60f);
 			knock(a[Take], 110, 350, .85f);
+			rest(a[Right], 90);
+			note(a[Right], 60, 988, .26f);
+			note(a[Right], 150, 1319, .30f);
+			rest(a[Wrong], 90);
+			note(a[Wrong], 90, 311, .42f);
+			note(a[Wrong], 190, 233, .48f);
+			rest(a[Solved], 90);
+			for (const float f : {784.f, 988.f, 1175.f}) note(a[Solved], 70, f, .30f);
+			note(a[Solved], 300, 1568, .34f);
 			return a;
 		}();
 		return all[k];

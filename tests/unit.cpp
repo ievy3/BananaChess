@@ -19,10 +19,12 @@
 #include "net/httpd.h"
 #include "net/lines.h"
 #include "store.h"
+#include "theme.h"
 #include "touch.h"
 #include "update.h"
 #include "version.h"
 #include <algorithm>
+#include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
@@ -164,11 +166,15 @@ static void kept()
 	Store a;
 	a.load(d);
 	CHECK(a.set.tv == "best" && a.set.text.empty() && !a.set.light && !a.set.confirm);
-	a.set.tv = "rapid"; a.set.text = "ko"; a.set.light = true; a.set.confirm = true;
+	a.set.tv = "rapid"; a.set.text = "ko"; a.set.light = true; a.set.confirm = true; a.set.board = 4; a.set.puzzleLevel = 4; a.set.puzzleTheme = 11;
 	a.save();
 	Store b;
 	b.load(d);
-	CHECK(b.set.tv == "rapid" && b.set.text == "ko" && b.set.light && b.set.confirm);
+	CHECK(b.set.tv == "rapid" && b.set.text == "ko" && b.set.light && b.set.confirm && b.set.board == 4 && b.set.puzzleLevel == 4 && b.set.puzzleTheme == 11);
+	std::ofstream(d + "/settings.conf") << "board=6\npuzzle=5,12\n";
+	Store c;
+	c.load(d);
+	CHECK(!c.set.board && c.set.puzzleLevel == 2 && !c.set.puzzleTheme);
 	std::ofstream(d + "/xx.tsv") << "\xEF\xBB\xBF#: language = Test\r\nBack\tZur\xC3\xBC" "ck\r\nLevel {1}\t{1}. Stufe\r\n";
 	findLanguages(d);
 	CHECK(uiLanguages().size() == 2 && uiLanguages()[1].name == "Test" && useLanguage("xx") == "xx");
@@ -944,8 +950,33 @@ static void updates()
 	CHECK(appFolder("").empty() && appFolder("/bin/").empty() && appFolder("/nowhere/at/all/bin/").empty() && !updateReady("") && !updateReady("/nowhere"));
 }
 
+// each board: its squares apart from each other, and everything shown on them apart from the squares
+static void boards()
+{
+	auto line = [](Uint8 v) { const double x = v / 255.; return x <= .04045 ? x / 12.92 : std::pow((x + .055) / 1.055, 2.4); };
+	auto bright = [&](SDL_Color c) { return .2126 * line(c.r) + .7152 * line(c.g) + .0722 * line(c.b); };
+	auto contrast = [&](SDL_Color a, SDL_Color b) { const double x = bright(a) + .05, y = bright(b) + .05; return x > y ? x / y : y / x; };
+	auto apart = [](SDL_Color a, SDL_Color b) { return std::abs(a.r - b.r) + std::abs(a.g - b.g) + std::abs(a.b - b.b); };
+	auto over = [](SDL_Color c, SDL_Color on) { return mix(on, {c.r, c.g, c.b, 255}, c.a / 255.f); };
+	const SDL_Color black = {0, 0, 0, 255};
+	for (const BoardColors& b : BOARDS)
+	{
+		const int before = failed;
+		CHECK(contrast(b.light, b.dark) >= 2);
+		CHECK(contrast(b.ink, b.light) >= 4.5 && contrast(b.ink, b.lightLast) >= 4.5 && contrast(b.ink, b.darkLast) >= 2.6 && contrast(b.inkDark, b.dark) >= 2.9);
+		for (const SDL_Color c : {b.light, b.dark, b.lightLast, b.darkLast}) CHECK(contrast(over(b.mark, c), c) >= 2 && contrast(c, black) >= 3.4 && apart(c, b.picked) >= 70 && apart(c, board::CHECK) >= 110);
+		CHECK(apart(b.light, b.lightLast) >= 70 && apart(b.dark, b.darkLast) >= 70 && contrast(b.picked, black) >= 5);
+		if (failed != before) printf("  (of %s)\n", b.name);
+	}
+	setBoard(3);
+	CHECK(wood.name == BOARDS[3].name);
+	setBoard(99);
+	CHECK(wood.name == BOARDS[0].name);
+}
+
 int main()
 {
+	boards();
 	updates();
 	lines();
 	fen();

@@ -50,6 +50,7 @@ namespace app
 	std::unique_ptr<Screen> tvScreen(App& a);
 	std::unique_ptr<Screen> settingsScreen(App& a);
 	std::unique_ptr<Screen> languageScreen(App& a);
+	std::unique_ptr<Screen> boardScreen(App& a);
 	std::unique_ptr<Screen> aboutScreen(App& a);
 	std::unique_ptr<Screen> loginScreen(App& a);
 	std::unique_ptr<Screen> accountScreen(App& a);

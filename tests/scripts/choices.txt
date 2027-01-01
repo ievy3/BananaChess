@@ -1,0 +1,73 @@
+# the puzzles there are, each with what it is: tests/shots.sh
+wait 500
+tap 160 290
+wait 300
+tap 89 197
+wait 150
+shot k0
+tap 243 197
+wait 150
+shot k1
+tap 397 197
+wait 150
+shot k2
+tap 551 197
+wait 150
+shot k3
+tap 89 263
+wait 150
+shot k4
+tap 243 263
+wait 150
+shot k5
+tap 397 263
+wait 150
+shot k6
+tap 551 263
+wait 150
+shot k7
+tap 89 329
+wait 150
+shot k8
+tap 243 329
+wait 150
+shot k9
+tap 397 329
+wait 150
+shot k10
+tap 551 329
+wait 150
+shot k11
+press B
+wait 200
+press Start
+wait 200
+shot s0
+press Down
+wait 100
+shot s1
+press Right
+wait 100
+shot s2
+press Down
+wait 100
+shot s3
+press Left
+wait 100
+shot s4
+press Down
+wait 100
+shot s5
+press Right
+wait 100
+shot s6
+press Down
+wait 100
+shot s7
+press Left
+wait 100
+shot s8
+tap 160 275
+wait 200
+shot board
+quit

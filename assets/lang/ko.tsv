@@ -262,7 +262,6 @@ With your Lichess account you play people and the computer. The app can do nothi
 The language of the app. Until you choose one it's the handheld's.	앱에 나오는 언어예요. 고르지 않으면 기기 언어를 따라요.
 Dark for the evening, light for the day.	저녁에는 어둡게, 낮에는 밝게 쓰세요.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	'예'를 눌러야 수가 두어져요. 가끔 칸을 잘못 누른다면 켜 두세요.
-Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	메뉴 소리, 말 놓는 소리, 대국이 시작되고 끝나는 소리예요.
 Tap a pawn 100 times and see how often you hit it.	폰을 100번 눌러 얼마나 잘 맞는지 확인해요.
 New versions, who made the app and what it's made with.	새 버전을 받고, 앱을 만드는 데 쓴 것들을 볼 수 있어요.
 To the first page.	첫 화면으로 가요.
@@ -302,7 +301,6 @@ Easy	쉬움
 Normal	보통
 Hard	어려움
 Very hard	매우 어려움
-Find the best moves in positions from real games on Lichess.	Lichess의 실제 대국에서 나온 판에서 가장 좋은 수를 찾아요.
 You need no account for it, and your puzzle rating on Lichess stays as it is.	로그인하지 않아도 되고, Lichess의 퍼즐 레이팅은 바뀌지 않아요.
 How hard	난이도
 What kind	주제
@@ -314,3 +312,24 @@ Y  Hint	Y  힌트
 The solution	정답이에요
 Move the piece on {1}	{1}의 말을 옮기세요
 Solved alone: {1} of {2}	혼자 푼 퍼즐: {2}개 중 {1}개
+Board	보드
+Wood	나무
+Walnut	호두나무
+Green	초록
+Blue	파랑
+Purple	보라
+Gray	회색
+Games, puzzles and Lichess TV all have this board.	대국, 퍼즐, Lichess TV의 보드가 모두 이 색으로 나와요.
+Every kind, so you have to find out yourself what there is. As in a real game.	여러 주제가 섞여 나와요. 실제 대국처럼 무엇을 노릴지 직접 찾아야 해요.
+Checkmate with a single move.	한 수로 체크메이트해요.
+Checkmate with your second move, whatever the answer is.	상대가 어떻게 두어도 두 번째 수에 체크메이트해요.
+Checkmate with your third move, whatever the answers are.	상대가 어떻게 두어도 세 번째 수에 체크메이트해요.
+One piece attacks two or more at the same time.	말 하나로 둘 이상을 한꺼번에 공격해요.
+One piece can't move, or a more valuable one behind it is lost.	움직이면 뒤에 있는 더 중요한 말을 잃게 되어 말이 묶여요.
+The more valuable piece is attacked. When it moves away, the one behind it is taken.	더 중요한 말을 먼저 공격해요. 그 말이 피하면 뒤에 있는 말을 잡아요.
+One piece moves out of the way, and the one behind it attacks.	앞의 말이 비켜나면서 뒤에 있던 말이 공격해요.
+Giving up a piece or pawn to get more for it in the end.	말이나 폰을 내주고 결국 더 큰 이득을 얻어요.
+Chances in the first moves of a game.	대국 초반에 생기는 기회예요.
+Chances in the middle of a game, with many pieces left.	말이 많이 남은 대국 중반의 기회예요.
+Chances at the end of a game, with few pieces left.	말이 얼마 남지 않은 대국 막바지의 기회예요.
+Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	메뉴 소리, 말 놓는 소리, 대국과 퍼즐의 알림음이에요.

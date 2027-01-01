@@ -262,7 +262,6 @@ With your Lichess account you play people and the computer. The app can do nothi
 The language of the app. Until you choose one it's the handheld's.	La lingua dell'app. Finché non ne scegli una, è quella della console.
 Dark for the evening, light for the day.	Scuro per la sera, chiaro per il giorno.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Le mosse valgono solo dopo che hai premuto Sì. Utile se ogni tanto tocchi la casa sbagliata.
-Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	Ticchettii nei menu, il colpo dei pezzi e un suono quando una partita inizia o finisce.
 Tap a pawn 100 times and see how often you hit it.	Tocca un pedone 100 volte e scopri quante volte lo centri.
 New versions, who made the app and what it's made with.	Le nuove versioni, chi ha creato l'app e con che cosa è fatta.
 To the first page.	Alla prima pagina.
@@ -302,7 +301,6 @@ Easy	Facile
 Normal	Normale
 Hard	Difficile
 Very hard	Molto difficile
-Find the best moves in positions from real games on Lichess.	Trova le mosse migliori in posizioni di partite vere giocate su Lichess.
 You need no account for it, and your puzzle rating on Lichess stays as it is.	Non serve un account, e il tuo punteggio nei problemi su Lichess resta com'è.
 How hard	Difficoltà
 What kind	Tema
@@ -314,3 +312,24 @@ Y  Hint	Y  Aiuto
 The solution	La soluzione
 Move the piece on {1}	Muovi il pezzo che sta in {1}
 Solved alone: {1} of {2}	Risolti senza aiuto: {1} di {2}
+Board	Scacchiera
+Wood	Legno
+Walnut	Noce
+Green	Verde
+Blue	Blu
+Purple	Viola
+Gray	Grigio
+Games, puzzles and Lichess TV all have this board.	Partite, problemi e Lichess TV usano tutti questa scacchiera.
+Every kind, so you have to find out yourself what there is. As in a real game.	Di ogni tipo: devi scoprire da te che cosa c'è. Come in una partita vera.
+Checkmate with a single move.	Scacco matto con una sola mossa.
+Checkmate with your second move, whatever the answer is.	Scacco matto alla tua seconda mossa, qualunque sia la risposta.
+Checkmate with your third move, whatever the answers are.	Scacco matto alla tua terza mossa, qualunque siano le risposte.
+One piece attacks two or more at the same time.	Un pezzo ne attacca due o più insieme.
+One piece can't move, or a more valuable one behind it is lost.	Un pezzo non può muoversi, altrimenti se ne perde uno più prezioso dietro di lui.
+The more valuable piece is attacked. When it moves away, the one behind it is taken.	Si attacca il pezzo più prezioso. Quando si sposta, si cattura quello dietro.
+One piece moves out of the way, and the one behind it attacks.	Un pezzo si toglie di mezzo e quello dietro attacca.
+Giving up a piece or pawn to get more for it in the end.	Cedere un pezzo o un pedone per ottenere di più alla fine.
+Chances in the first moves of a game.	Occasioni nelle prime mosse di una partita.
+Chances in the middle of a game, with many pieces left.	Occasioni a metà partita, con ancora molti pezzi.
+Chances at the end of a game, with few pieces left.	Occasioni a fine partita, con pochi pezzi.
+Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	Ticchettii nei menu, il colpo dei pezzi e i suoni di partite e problemi.

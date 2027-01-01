@@ -31,8 +31,18 @@ namespace app
 	void drawFrame(Panel& p, int x, int y, int size)
 	{
 		p.shadow(x - 10, y - 6, size + 20, size + 20, 12, 18, theme.shade);
-		p.round(x - 10, y - 10, size + 20, size + 20, 12, mix(board::FRAME, {255, 255, 255, 255}, .1f), mix(board::FRAME, {0, 0, 0, 255}, .15f));
+		p.round(x - 10, y - 10, size + 20, size + 20, 12, mix(wood.frame, {255, 255, 255, 255}, .1f), mix(wood.frame, {0, 0, 0, 255}, .15f));
 		p.ring(x - 10, y - 10, size + 20, size + 20, 12, 1, {255, 255, 255, 40});
+	}
+
+	void drawBadge(Panel& p, int x, int y, bool right)
+	{
+		constexpr int C = BoardInput::CELL, R = 16;
+		x = std::clamp(x + C - 6, R + 2, BoardInput::SIZE - R - 2);
+		y = std::clamp(y + 6, R + 2, BoardInput::SIZE - R - 2);
+		p.disc(x, y, R + 2, board::PAPER);
+		p.disc(x, y, R, right ? board::RIGHT : board::CHECK);
+		p.icon(right ? Icon::Check : Icon::Close, x - 11, y - 11, 22, board::PAPER);
 	}
 
 	namespace
@@ -52,13 +62,13 @@ namespace app
 				const int file = at % 8, rank = at / 8;
 				const bool light = (file + rank) % 2, last = at == l.last.from || at == l.last.to;
 				const bool picked = in && at == in->selected();
-				p.fill(x, y, l.cell, l.cell, picked ? board::PICKED : last ? (light ? board::LIGHT_LAST : board::DARK_LAST) : light ? board::LIGHT : board::DARK);
+				p.fill(x, y, l.cell, l.cell, picked ? wood.picked : last ? (light ? wood.lightLast : wood.darkLast) : light ? wood.light : wood.dark);
 				if (at == l.check) p.disc(x + l.cell / 2, y + l.cell / 2, l.cell * 29 / 60, board::CHECK);
-				if (l.names && file == (l.blackBelow ? 7 : 0)) p.text(x + 3, y - 1, std::string(1, (char)('1' + rank)), 12, light || last ? board::INK : board::INK_DARK, true);
+				if (l.names && file == (l.blackBelow ? 7 : 0)) p.text(x + 3, y - 1, std::string(1, (char)('1' + rank)), 12, light || last ? wood.ink : wood.inkDark, true);
 				if (l.names && rank == (l.blackBelow ? 7 : 0))
 				{
 					const std::string s(1, (char)('a' + file));
-					p.text(x + l.cell - 3 - p.width(s, 12, true), y + l.cell - 18, s, 12, light || last ? board::INK : board::INK_DARK, true);
+					p.text(x + l.cell - 3 - p.width(s, 12, true), y + l.cell - 18, s, 12, light || last ? wood.ink : wood.inkDark, true);
 				}
 				if (!(picked && in->dragging()) && at != moving) pieces.draw(p, b.at[at], x, y, l.cell);
 			}
@@ -85,9 +95,9 @@ namespace app
 			for (auto& t : in.targets())
 			{
 				const int x = in.column(t.square) * C, y = in.row(t.square) * C;
-				if (!t.capture && !m.board.at[t.square]) { p.disc(x + C / 2, y + C / 2, 10, board::MARK); continue; }
+				if (!t.capture && !m.board.at[t.square]) { p.disc(x + C / 2, y + C / 2, 10, wood.mark); continue; }
 				// a capture (or the rook to castle with) by a ring around it
-				p.ring(x + 2, y + 2, C - 4, C - 4, C / 2 - 2, 6, board::MARK);
+				p.ring(x + 2, y + 2, C - 4, C - 4, C / 2 - 2, 6, wood.mark);
 			}
 		if (in.cursor() >= 0 && !in.asking())
 		{
@@ -100,7 +110,7 @@ namespace app
 			{
 				const int at = in.askedSquare(i), x = in.column(at) * C, y = in.row(at) * C;
 				const char c = in.askedPiece(i);
-				p.fill(x, y, C, C, i == in.askedChosen() ? board::PICKED : board::PAPER);
+				p.fill(x, y, C, C, i == in.askedChosen() ? wood.picked : board::PAPER);
 				p.frame(x, y, C, C, i == in.askedChosen() ? 5 : 2, board::EDGE);
 				pieces.draw(p, at / 8 >= 4 ? (char)(c - 'a' + 'A') : c, x, y, C);
 			}

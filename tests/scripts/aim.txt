@@ -2,7 +2,7 @@ wait 500
 press Start
 wait 200
 shot a-settings
-tap 470 308
+tap 160 438
 wait 200
 tap 30 30
 tap 90 90

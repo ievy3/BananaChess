@@ -7,9 +7,19 @@
 
 namespace app
 {
-	extern const PuzzleKind PUZZLE_THEMES[PUZZLE_THEME_COUNT] = {{"mix", N_("All kinds")}, {"mateIn1", N_("Mate in 1")}, {"mateIn2", N_("Mate in 2")}, {"mateIn3", N_("Mate in 3")},
-		{"fork", N_("Fork")}, {"pin", N_("Pin")}, {"skewer", N_("Skewer")}, {"discoveredAttack", N_("Discovered attack")},
-		{"sacrifice", N_("Sacrifice")}, {"opening", N_("Opening")}, {"middlegame", N_("Middlegame")}, {"endgame", N_("Endgame")}};
+	extern const PuzzleKind PUZZLE_THEMES[PUZZLE_THEME_COUNT] = {
+		{"mix", N_("All kinds"), N_("Every kind, so you have to find out yourself what there is. As in a real game.")},
+		{"mateIn1", N_("Mate in 1"), N_("Checkmate with a single move.")},
+		{"mateIn2", N_("Mate in 2"), N_("Checkmate with your second move, whatever the answer is.")},
+		{"mateIn3", N_("Mate in 3"), N_("Checkmate with your third move, whatever the answers are.")},
+		{"fork", N_("Fork"), N_("One piece attacks two or more at the same time.")},
+		{"pin", N_("Pin"), N_("One piece can't move, or a more valuable one behind it is lost.")},
+		{"skewer", N_("Skewer"), N_("The more valuable piece is attacked. When it moves away, the one behind it is taken.")},
+		{"discoveredAttack", N_("Discovered attack"), N_("One piece moves out of the way, and the one behind it attacks.")},
+		{"sacrifice", N_("Sacrifice"), N_("Giving up a piece or pawn to get more for it in the end.")},
+		{"opening", N_("Opening"), N_("Chances in the first moves of a game.")},
+		{"middlegame", N_("Middlegame"), N_("Chances in the middle of a game, with many pieces left.")},
+		{"endgame", N_("Endgame"), N_("Chances at the end of a game, with few pieces left.")}};
 	extern const PuzzleKind PUZZLE_LEVELS[PUZZLE_LEVEL_COUNT] = {{"easiest", N_("Very easy")}, {"easier", N_("Easy")}, {"normal", N_("Normal")}, {"harder", N_("Hard")}, {"hardest", N_("Very hard")}};
 
 	namespace
@@ -44,7 +54,7 @@ namespace app
 					for (auto& l : p.wrap(s, 18, 540, 3)) { p.label(68, y, l, 18, 544, c); y += 27; }
 					y += 12;
 				};
-				say(tr("Find the best moves in positions from real games on Lichess."), theme.ink, Icon::Board);
+				say(tr(PUZZLE_THEMES[set.puzzleTheme].about), theme.ink, Icon::Eye);
 				say(tr("You need no account for it, and your puzzle rating on Lichess stays as it is."), theme.dim, Icon::Info);
 			}
 			void drawBottom(Panel& p) override

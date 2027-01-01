@@ -57,6 +57,7 @@ namespace app
 			else if (k == "sounds") set.sounds = v == "on" || v == "quiet" || v == "off" ? v : "";
 			else if (k == "updates") set.updates = v != "off";
 			else if (k == "theme") set.light = v == "light";
+			else if (k == "board" && v.size() == 1 && v[0] >= '0' && v[0] <= '5') set.board = v[0] - '0';
 			else if (k == "confirm") set.confirm = v == "on";
 			else if (k == "turns") set.turns = v == "on";
 			else if (k == "tv") set.tv = v;
@@ -76,7 +77,7 @@ namespace app
 
 	void Store::save() const
 	{
-		writeWhole(dir + "/settings.conf", "text=" + set.text + "\ntheme=" + (set.light ? "light" : "dark") + "\nconfirm=" + (set.confirm ? "on" : "off") + "\nturns=" + (set.turns ? "on" : "off") + "\nsounds=" + set.sounds + "\nupdates=" + (set.updates ? "on" : "off") + "\ntv=" + set.tv
+		writeWhole(dir + "/settings.conf", "text=" + set.text + "\ntheme=" + (set.light ? "light" : "dark") + "\nboard=" + std::to_string(set.board) + "\nconfirm=" + (set.confirm ? "on" : "off") + "\nturns=" + (set.turns ? "on" : "off") + "\nsounds=" + set.sounds + "\nupdates=" + (set.updates ? "on" : "off") + "\ntv=" + set.tv
 			+ "\nai=" + std::to_string(set.aiLevel) + "," + std::to_string(set.aiTime) + "," + std::to_string(set.aiColor)
 			+ "\nseek=" + std::to_string(set.seekTime) + "," + (set.seekRated ? "1" : "0")
 			+ "\npuzzle=" + std::to_string(set.puzzleLevel) + "," + std::to_string(set.puzzleTheme) + "\n");

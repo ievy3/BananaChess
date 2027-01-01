@@ -31,6 +31,7 @@ namespace app
 		int64_t begun = -1000;
 	};
 	void drawBoard(Panel& p, const Pieces& pieces, const Placement& board, const BoardLook& look, const Slide* slide = nullptr);
+	void drawBadge(Panel& p, int x, int y, bool right);	// what a puzzle says to the move made to this square, in its corner: a tick or a cross
 	void drawFrame(Panel& p, int x, int y, int size);	// the wood around a board that doesn't fill its panel
 	// the bottom panel's board, with what a finger or the d-pad is doing on it
 	void drawPlay(Panel& p, const Pieces& pieces, const Moment& m, const BoardInput& in, const Slide* slide = nullptr);

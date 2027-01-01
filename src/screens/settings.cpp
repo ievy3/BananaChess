@@ -33,10 +33,11 @@ namespace app
 					N_("With your Lichess account you play people and the computer. The app can do nothing else with it."),
 					N_("The language of the app. Until you choose one it's the handheld's."),
 					N_("Dark for the evening, light for the day."),
+					N_("Games, puzzles and Lichess TV all have this board."),
+					N_("Ticks in the menus, the knock of the pieces, and chimes in games and puzzles."),
 					N_("Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then."),
-					N_("Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends."),
-					N_("Tap a pawn 100 times and see how often you hit it."),
 					N_("New versions, who made the app and what it's made with."),
+					N_("Tap a pawn 100 times and see how often you hit it."),
 					N_("To the first page.")};
 				drawHead(p, tr("Settings"), app.online() ? "" : tr("No Wi-Fi"));
 				const int i = std::min(tiles.chosen, (int)(sizeof WHAT / sizeof *WHAT) - 1);
@@ -75,11 +76,7 @@ namespace app
 						fill();
 						app.refresh();
 					}, 19},
-					{{16, 236, 300, 78}, tr("Ask before each move"), "", [this] {
-						app.store.set.confirm = !app.store.set.confirm;
-						app.store.save();
-						fill();
-					}, 18},
+					{{16, 236, 300, 78}, tr("Board"), tr(BOARDS[app.store.set.board].name), [this] { app.go(boardScreen(app)); }, 19},
 					{{324, 236, 300, 78}, tr("Sounds"), soundsNow(app.store.set.sounds), [this] {
 						auto& s = app.store.set.sounds;
 						s = s.empty() ? "on" : s == "on" ? "quiet" : s == "quiet" ? "off" : "";
@@ -87,12 +84,17 @@ namespace app
 						app.sounds.level(s);	// (the press itself lets it be heard)
 						fill();
 					}, 19},
-					{{16, 322, 300, 78}, tr("Touch check"), "", [this] { app.go(aimScreen(app)); }, 19},
+					{{16, 322, 300, 78}, tr("Ask before each move"), "", [this] {
+						app.store.set.confirm = !app.store.set.confirm;
+						app.store.save();
+						fill();
+					}, 18},
 					{{324, 322, 300, 78}, tr("About and updates"), update == Updater::Found ? tr("{1} is out", app.updater.release.version) : update == Updater::Ready ? std::string(tr("Restart to update")) : std::string("v") + VERSION, [this] { app.go(aboutScreen(app)); }, 19},
-					{{16, 408, 608, 60}, tr("Back"), "", [this] { app.go(homeScreen(app)); }, 19}};
-				const Icon icons[] = {Icon::User, Icon::Globe, app.store.set.light ? Icon::Sun : Icon::Moon, Icon::Ask, app.store.set.sounds == "off" ? Icon::Mute : Icon::Sound, Icon::Touch, Icon::Info, Icon::Home};
-				for (int i = 0; i < 8; i++) tiles.all[i].icon = icons[i];
-				tiles.all[3].toggle = app.store.set.confirm;
+					{{16, 408, 300, 60}, tr("Touch check"), "", [this] { app.go(aimScreen(app)); }, 19},
+					{{324, 408, 300, 60}, tr("Back"), "", [this] { app.go(homeScreen(app)); }, 19}};
+				const Icon icons[] = {Icon::User, Icon::Globe, app.store.set.light ? Icon::Sun : Icon::Moon, Icon::Board, app.store.set.sounds == "off" ? Icon::Mute : Icon::Sound, Icon::Ask, Icon::Info, Icon::Touch, Icon::Home};
+				for (int i = 0; i < 9; i++) tiles.all[i].icon = icons[i];
+				tiles.all[5].toggle = app.store.set.confirm;
 				tiles.all[6].on = update == Updater::Found || update == Updater::Ready;
 			}
 			Tiles tiles;

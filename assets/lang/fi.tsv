@@ -262,7 +262,6 @@ With your Lichess account you play people and the computer. The app can do nothi
 The language of the app. Until you choose one it's the handheld's.	Sovelluksen kieli. Kunnes valitset jonkin, käytössä on laitteen kieli.
 Dark for the evening, light for the day.	Tumma iltaan, vaalea päivään.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Siirto tehdään vasta, kun olet painanut Kyllä. Hyödyllinen, jos napautat joskus väärää ruutua.
-Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	Naksahdukset valikoissa, nappuloiden kopahdukset ja merkkiääni pelin alkaessa ja päättyessä.
 Tap a pawn 100 times and see how often you hit it.	Napauta sotilasta 100 kertaa ja katso, kuinka usein osut.
 New versions, who made the app and what it's made with.	Uudet versiot, sovelluksen tekijät ja se, millä se on tehty.
 To the first page.	Etusivulle.
@@ -302,7 +301,6 @@ Easy	Helppo
 Normal	Tavallinen
 Hard	Vaikea
 Very hard	Hyvin vaikea
-Find the best moves in positions from real games on Lichess.	Etsi parhaat siirrot asemista, jotka ovat oikeista Lichess-peleistä.
 You need no account for it, and your puzzle rating on Lichess stays as it is.	Et tarvitse tiliä, eikä tehtävien vahvuuslukusi Lichessissä muutu.
 How hard	Vaikeus
 What kind	Aihe
@@ -314,3 +312,24 @@ Y  Hint	Y  Vihje
 The solution	Ratkaisu
 Move the piece on {1}	Siirrä ruudun {1} nappulaa
 Solved alone: {1} of {2}	Itse ratkaistu: {1}/{2}
+Board	Lauta
+Wood	Puu
+Walnut	Pähkinäpuu
+Green	Vihreä
+Blue	Sininen
+Purple	Violetti
+Gray	Harmaa
+Games, puzzles and Lichess TV all have this board.	Peleissä, tehtävissä ja Lichess TV:ssä on tämä lauta.
+Every kind, so you have to find out yourself what there is. As in a real game.	Kaikenlaisia: sinun on itse keksittävä, mistä on kyse. Kuten oikeassa pelissä.
+Checkmate with a single move.	Matti yhdellä siirrolla.
+Checkmate with your second move, whatever the answer is.	Matti toisella siirrollasi, vastasi vastustaja mitä tahansa.
+Checkmate with your third move, whatever the answers are.	Matti kolmannella siirrollasi, vastasi vastustaja mitä tahansa.
+One piece attacks two or more at the same time.	Yksi nappula uhkaa kahta tai useampaa yhtä aikaa.
+One piece can't move, or a more valuable one behind it is lost.	Nappula ei voi siirtyä, muuten sen takana oleva arvokkaampi menetetään.
+The more valuable piece is attacked. When it moves away, the one behind it is taken.	Arvokkaampaa nappulaa uhataan. Kun se väistää, sen takana oleva lyödään.
+One piece moves out of the way, and the one behind it attacks.	Yksi nappula siirtyy pois tieltä, ja sen takana oleva hyökkää.
+Giving up a piece or pawn to get more for it in the end.	Upseerin tai sotilaan antaminen, jotta siitä saa lopulta enemmän.
+Chances in the first moves of a game.	Mahdollisuuksia pelin ensimmäisissä siirroissa.
+Chances in the middle of a game, with many pieces left.	Mahdollisuuksia pelin keskivaiheilla, kun nappuloita on paljon.
+Chances at the end of a game, with few pieces left.	Mahdollisuuksia pelin lopussa, kun nappuloita on vähän.
+Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	Naksahdukset valikoissa, nappuloiden kopahdukset sekä pelien ja tehtävien merkkiäänet.

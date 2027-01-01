@@ -70,6 +70,8 @@ namespace app
 					const auto what = slide.see(m.board, m.last, board.dropped());
 					if (what != Slide::Nothing) app.sound(what == Slide::Taken ? Sounds::Take : Sounds::Piece);
 					drawPlay(p, app.bottomPieces, m, board, &slide);
+					// (not before the piece is there)
+					if (const int to = m.last.to; judged() && to >= 0 && slide.at() >= 1) drawBadge(p, board.column(to) * BoardInput::CELL, board.row(to) * BoardInput::CELL, due != Due::Back);
 				}
 				else drawPlay(p, app.bottomPieces, Moment(), board);
 				band.draw(p);
@@ -98,6 +100,9 @@ namespace app
 
 			const Position& shown() const { return due == Due::Back ? tried : puzzle->position(); }
 			bool back() const { return due == Due::None && ply < shown().plies(); }	// an earlier position is shown
+
+			// the move just made by the player is what's shown
+			bool judged() const { return due == Due::Back || due == Due::Answer || (puzzle->solved() && !given && !back()); }
 
 			void load()
 			{
@@ -201,9 +206,9 @@ namespace app
 				tried.play(m);
 				switch (puzzle->play(m))
 				{
-				case Puzzle::Wrong: later(Due::Back, 900); app.sound(Sounds::Back); break;
-				case Puzzle::Right: later(Due::Answer, 600); break;
-				case Puzzle::Solved: logf("puzzle: solved, %d wrong", puzzle->wrong); count(!puzzle->wrong && !helped); app.sound(Sounds::End); break;
+				case Puzzle::Wrong: later(Due::Back, 900); app.sound(Sounds::Wrong); break;
+				case Puzzle::Right: later(Due::Answer, 600); app.sound(Sounds::Right); break;
+				case Puzzle::Solved: logf("puzzle: solved, %d wrong", puzzle->wrong); count(!puzzle->wrong && !helped); app.sound(Sounds::Solved); break;
 				}
 				ply = shown().plies();
 				follow();

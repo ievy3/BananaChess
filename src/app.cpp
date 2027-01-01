@@ -22,6 +22,7 @@ namespace app
 	{
 		store.load(dir);
 		setTheme(store.set.light);
+		setBoard(store.set.board);
 		speak();
 		lastWifi = wifi = localAddress();
 		logf("wifi: %s", wifi.empty() ? "no address yet" : "connected");

@@ -9,7 +9,7 @@ namespace app
 	void drawSide(Panel& p, const Pieces& pieces, int x, int y, int r, bool white)
 	{
 		// (each on the wood that shows it best)
-		p.disc(x, y, r, white ? board::DARK : board::LIGHT);
+		p.disc(x, y, r, white ? wood.dark : wood.light);
 		p.ring(x - r, y - r, 2 * r, 2 * r, r, 2, white ? board::PAPER : board::EDGE);
 		const int s = r * 17 / 10;
 		pieces.draw(p, white ? 'K' : 'k', x - s / 2, y - s / 2 - r / 12, s);
@@ -53,7 +53,7 @@ namespace app
 				// (some are black, some white: on a ground that shows both)
 				int wide = 20;
 				for (int i = 1; i < n; i++) wide += s.taken[i] == s.taken[i - 1] ? 10 : 16;
-				p.round(78, y + 42, wide + 12, 23, 11, board::DARK);
+				p.round(78, y + 42, wide + 12, 23, 11, wood.dark);
 				at = 84;
 				for (int i = 0; i < n; i++)
 				{

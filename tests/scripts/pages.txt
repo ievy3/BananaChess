@@ -1,9 +1,7 @@
 # every page, for a look at it: tests/shots.sh
 wait 1200
 shot home
-press Right
-press Up
-press A
+tap 160 120
 wait 300
 shot sign-in
 press B
@@ -34,7 +32,7 @@ wait 300
 shot about
 press B
 wait 300
-tap 160 360
+tap 160 438
 wait 300
 shot aim
 press B
@@ -42,7 +40,27 @@ wait 300
 tap 470 220
 wait 300
 shot settings-light
-tap 300 420
+tap 160 275
+wait 300
+shot board
+tap 320 160
+wait 200
+tap 520 160
+wait 200
+shot board-green
+tap 115 360
+wait 200
+shot board-blue
+tap 320 360
+wait 200
+shot board-purple
+tap 520 360
+wait 200
+shot board-gray
+press B
+wait 300
+shot settings-board
+tap 470 438
 wait 300
 shot home-light
 tap 160 410

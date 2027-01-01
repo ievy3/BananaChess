@@ -10,6 +10,7 @@ namespace app
 		bool updates = true;	// a new version is looked for and fetched by itself
 		std::string text;	// the app's own language (lang.h): "ko"...; "": the handheld's
 		bool light = false;	// the colours: light or dark
+		int board = 0;	// the board's: 0..5, theme.h's BOARDS
 		bool confirm = false;	// a move on the board is asked about before it counts (off: 1 tap of 100 missed on the RG DS)
 		bool turns = false;	// two players: the board turns to whoever moves
 		std::string tv = "best";	// the channel last watched

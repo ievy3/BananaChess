@@ -262,7 +262,6 @@ With your Lichess account you play people and the computer. The app can do nothi
 The language of the app. Until you choose one it's the handheld's.	Die Sprache der App. Bis du eine wählst, gilt die des Geräts.
 Dark for the evening, light for the day.	Dunkel für den Abend, hell für den Tag.
 Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then.	Züge zählen erst, wenn du auf Ja gedrückt hast. Gut, wenn du ab und zu das falsche Feld antippst.
-Ticks in the menus, the knock of the pieces, and a chime when a game begins or ends.	Klicken in den Menüs, das Klopfen der Figuren und ein Ton, wenn eine Partie beginnt oder endet.
 Tap a pawn 100 times and see how often you hit it.	Tippe 100 Mal auf einen Bauern und sieh, wie oft du ihn triffst.
 New versions, who made the app and what it's made with.	Neue Versionen, wer die App gemacht hat und womit.
 To the first page.	Zur ersten Seite.
@@ -302,7 +301,6 @@ Easy	Leicht
 Normal	Normal
 Hard	Schwer
 Very hard	Sehr schwer
-Find the best moves in positions from real games on Lichess.	Finde die besten Züge in Stellungen aus echten Partien auf Lichess.
 You need no account for it, and your puzzle rating on Lichess stays as it is.	Du brauchst dafür kein Konto, und deine Aufgaben-Wertung auf Lichess bleibt, wie sie ist.
 How hard	Schwierigkeit
 What kind	Thema
@@ -314,3 +312,24 @@ Y  Hint	Y  Hinweis
 The solution	Die Lösung
 Move the piece on {1}	Die Figur auf {1} muss ziehen
 Solved alone: {1} of {2}	Allein gelöst: {1} von {2}
+Board	Brett
+Wood	Holz
+Walnut	Nussbaum
+Green	Grün
+Blue	Blau
+Purple	Violett
+Gray	Grau
+Games, puzzles and Lichess TV all have this board.	Partien, Aufgaben und Lichess TV haben alle dieses Brett.
+Every kind, so you have to find out yourself what there is. As in a real game.	Alle Arten gemischt: Du musst selbst herausfinden, worum es geht. Wie in einer echten Partie.
+Checkmate with a single move.	Schachmatt mit einem einzigen Zug.
+Checkmate with your second move, whatever the answer is.	Schachmatt mit deinem zweiten Zug, egal was der Gegner antwortet.
+Checkmate with your third move, whatever the answers are.	Schachmatt mit deinem dritten Zug, egal was der Gegner antwortet.
+One piece attacks two or more at the same time.	Eine Figur greift zwei oder mehr zugleich an.
+One piece can't move, or a more valuable one behind it is lost.	Eine Figur kann nicht ziehen, sonst geht eine wertvollere hinter ihr verloren.
+The more valuable piece is attacked. When it moves away, the one behind it is taken.	Die wertvollere Figur wird angegriffen. Zieht sie weg, wird die hinter ihr geschlagen.
+One piece moves out of the way, and the one behind it attacks.	Eine Figur zieht aus dem Weg, und die hinter ihr greift an.
+Giving up a piece or pawn to get more for it in the end.	Eine Figur oder einen Bauern hergeben, um am Ende mehr dafür zu bekommen.
+Chances in the first moves of a game.	Chancen in den ersten Zügen einer Partie.
+Chances in the middle of a game, with many pieces left.	Chancen in der Mitte einer Partie, mit noch vielen Figuren.
+Chances at the end of a game, with few pieces left.	Chancen am Ende einer Partie, mit nur noch wenigen Figuren.
+Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	Klicken in den Menüs, das Klopfen der Figuren und Töne in Partien und Aufgaben.
