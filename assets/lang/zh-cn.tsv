@@ -319,7 +319,6 @@ Green	绿色
 Blue	蓝色
 Purple	紫色
 Gray	灰色
-Games, puzzles and Lichess TV all have this board.	对局、谜题和 Lichess TV 都使用这个棋盘。
 Every kind, so you have to find out yourself what there is. As in a real game.	各种主题混合出现，要自己找出战机，就像真实对局一样。
 Checkmate with a single move.	一步将杀。
 Checkmate with your second move, whatever the answer is.	无论对方怎么应对，第二步将杀。
@@ -333,3 +332,10 @@ Chances in the first moves of a game.	对局最初几步中的机会。
 Chances in the middle of a game, with many pieces left.	对局中段、棋子还很多时的机会。
 Chances at the end of a game, with few pieces left.	对局末段、棋子所剩不多时的机会。
 Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	菜单按键声、落子声，以及对局和谜题的提示音。
+Board and pieces	棋盘和棋子
+Pieces	棋子
+Classic	经典
+Club	俱乐部
+Simple	简约
+Banana	香蕉
+Games, puzzles and Lichess TV all have this board and these pieces.	对局、谜题和 Lichess TV 都使用这个棋盘和这些棋子。

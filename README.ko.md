@@ -80,12 +80,12 @@ BananaOS 0.8.1을 쓰는 **RG DS**입니다. 로그인, AI나 다른 사람과�
 
 ## 라이선스와 크레딧
 
-[Noctil Patchworks (@ievy3)](https://github.com/ievy3)가 만들었습니다. [GNU 일반 공중 사용 허가서(GPL)](LICENSE) 버전 3 또는 그 이후 버전을 따르는 자유 소프트웨어이며, 어떤 보증도 하지 않습니다. 로고, 아이콘, 효과음은 이 앱을 위해 코드로 만들었습니다.
+[Noctil Patchworks (@ievy3)](https://github.com/ievy3)가 만들었습니다. [GNU 일반 공중 사용 허가서(GPL)](LICENSE) 버전 3 또는 그 이후 버전을 따르는 자유 소프트웨어이며, 어떤 보증도 하지 않습니다. 로고, 아이콘, 효과음, 그리고 클럽·심플·바나나 말은 이 앱을 위해 코드로 만들었습니다.
 
 | 쓴 것 | 만든 사람 | 쓰임 | 라이선스 |
 |---|---|---|---|
 | [chess-library](https://github.com/Disservin/chess-library) | disservin | 체스 규칙 | MIT |
-| [cburnett](https://en.wikipedia.org/wiki/User:Cburnett) | Colin M.L. Burnett | 말 그림 | GPL 2.0 이상 |
+| [cburnett](https://en.wikipedia.org/wiki/User:Cburnett) | Colin M.L. Burnett | 기본 말 그림 | GPL 2.0 이상 |
 | [Twinana](https://github.com/ievy3/Twinana) | Noctil Patchworks | 앱의 바탕, 그리기, 업데이트 | GPL 3.0 이상 |
 | [Banana Air](https://github.com/ievy3/Banana-Air) | Noctil Patchworks | 휴대폰 로그인 페이지 | MIT |
 | [banana-os-app-dev-guide](https://github.com/tonywei92/banana-os-app-dev-guide) | tonywei92 | 버튼, 터치, 잠들기 | MIT |

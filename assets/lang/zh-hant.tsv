@@ -319,7 +319,6 @@ Green	綠色
 Blue	藍色
 Purple	紫色
 Gray	灰色
-Games, puzzles and Lichess TV all have this board.	對局、謎題和 Lichess TV 都使用這個棋盤。
 Every kind, so you have to find out yourself what there is. As in a real game.	各種主題混合出現，要自己找出戰機，就像真實對局一樣。
 Checkmate with a single move.	一步將殺。
 Checkmate with your second move, whatever the answer is.	無論對方怎麼應對，第二步將殺。
@@ -333,3 +332,10 @@ Chances in the first moves of a game.	對局最初幾步中的機會。
 Chances in the middle of a game, with many pieces left.	對局中段、棋子還很多時的機會。
 Chances at the end of a game, with few pieces left.	對局末段、棋子所剩不多時的機會。
 Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	選單按鍵聲、落子聲，以及對局和謎題的提示音。
+Board and pieces	棋盤和棋子
+Pieces	棋子
+Classic	經典
+Club	俱樂部
+Simple	簡約
+Banana	香蕉
+Games, puzzles and Lichess TV all have this board and these pieces.	對局、謎題和 Lichess TV 都使用這個棋盤和這些棋子。

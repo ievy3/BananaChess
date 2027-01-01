@@ -43,20 +43,27 @@ shot settings-light
 tap 160 275
 wait 300
 shot board
-tap 320 160
+tap 320 130
 wait 200
-tap 520 160
+tap 243 400
+wait 300
+shot board-walnut-club
+tap 520 130
 wait 200
-shot board-green
-tap 115 360
+tap 397 400
+wait 300
+shot board-green-simple
+tap 115 250
 wait 200
 shot board-blue
-tap 320 360
+tap 320 250
 wait 200
 shot board-purple
-tap 520 360
+tap 520 250
 wait 200
-shot board-gray
+tap 551 400
+wait 300
+shot board-gray-banana
 press B
 wait 300
 shot settings-board

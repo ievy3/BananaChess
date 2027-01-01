@@ -319,7 +319,6 @@ Green	Vihreä
 Blue	Sininen
 Purple	Violetti
 Gray	Harmaa
-Games, puzzles and Lichess TV all have this board.	Peleissä, tehtävissä ja Lichess TV:ssä on tämä lauta.
 Every kind, so you have to find out yourself what there is. As in a real game.	Kaikenlaisia: sinun on itse keksittävä, mistä on kyse. Kuten oikeassa pelissä.
 Checkmate with a single move.	Matti yhdellä siirrolla.
 Checkmate with your second move, whatever the answer is.	Matti toisella siirrollasi, vastasi vastustaja mitä tahansa.
@@ -333,3 +332,10 @@ Chances in the first moves of a game.	Mahdollisuuksia pelin ensimmäisissä siir
 Chances in the middle of a game, with many pieces left.	Mahdollisuuksia pelin keskivaiheilla, kun nappuloita on paljon.
 Chances at the end of a game, with few pieces left.	Mahdollisuuksia pelin lopussa, kun nappuloita on vähän.
 Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	Naksahdukset valikoissa, nappuloiden kopahdukset sekä pelien ja tehtävien merkkiäänet.
+Board and pieces	Lauta ja nappulat
+Pieces	Nappulat
+Classic	Perinteinen
+Club	Kerho
+Simple	Yksinkertainen
+Banana	Banaani
+Games, puzzles and Lichess TV all have this board and these pieces.	Peleissä, tehtävissä ja Lichess TV:ssä on tämä lauta ja nämä nappulat.

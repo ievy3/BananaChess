@@ -319,7 +319,6 @@ Green	초록
 Blue	파랑
 Purple	보라
 Gray	회색
-Games, puzzles and Lichess TV all have this board.	대국, 퍼즐, Lichess TV의 보드가 모두 이 색으로 나와요.
 Every kind, so you have to find out yourself what there is. As in a real game.	여러 주제가 섞여 나와요. 실제 대국처럼 무엇을 노릴지 직접 찾아야 해요.
 Checkmate with a single move.	한 수로 체크메이트해요.
 Checkmate with your second move, whatever the answer is.	상대가 어떻게 두어도 두 번째 수에 체크메이트해요.
@@ -333,3 +332,10 @@ Chances in the first moves of a game.	대국 초반에 생기는 기회예요.
 Chances in the middle of a game, with many pieces left.	말이 많이 남은 대국 중반의 기회예요.
 Chances at the end of a game, with few pieces left.	말이 얼마 남지 않은 대국 막바지의 기회예요.
 Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	메뉴 소리, 말 놓는 소리, 대국과 퍼즐의 알림음이에요.
+Board and pieces	보드와 말
+Pieces	말
+Classic	기본
+Club	클럽
+Simple	심플
+Banana	바나나
+Games, puzzles and Lichess TV all have this board and these pieces.	대국, 퍼즐, Lichess TV가 모두 이 보드와 말로 나와요.

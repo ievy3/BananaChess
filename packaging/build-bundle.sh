@@ -20,6 +20,7 @@ cp "$ENV_DIR/obj-arm64/$APP_ID" "dist/symbols/$APP_ID-$VERSION"
 cp assets/fonts/*.ttf assets/fonts/*.otf "$ENV_DIR/fonts/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc" "$S/fonts/"
 cp -r assets/lang "$S/"
 cp assets/icons/*.png "$S/icons/"; cp assets/logo/*.png "$S/logo/"; cp packaging/tile.png "$S/"; cp packaging/tile.png "$OUT/media/box/$APP.png"; cp assets/pieces/*.png "$S/pieces/"; cp -r assets/pieces/cburnett "$S/pieces/"
+for s in club simple banana; do mkdir "$S/pieces/$s"; cp assets/pieces/$s/*.png "$S/pieces/$s/"; done
 cp packaging/licenses/* third_party/LICENSE-* "$S/licenses/"
 cp LICENSE "$S/licenses/GPL-3.0.txt"
 cp "$ENV_DIR/fonts/usr/share/doc/fonts-noto-cjk/copyright" "$S/licenses/NotoSansCJK.txt"

@@ -3,8 +3,8 @@ This is an unofficial app. It is not made by, or affiliated with, Lichess.
 The app: Copyright (C) 2026 Noctil Patchworks (ievy3). It is free software: you can redistribute it and/or modify it under the
 terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at
 your option) any later version. It comes WITHOUT ANY WARRANTY, not even that it works or is fit for a purpose. The license is in
-GPL-3.0.txt. The logo, the icons and the sounds are the app's own, drawn and computed by its source (tools/make-logo.py,
-tools/make-icons.py, src/sound.cpp).
+GPL-3.0.txt. The logo, the icons, the sounds and three sets of pieces (pieces/club, pieces/simple, pieces/banana) are the
+app's own, drawn and computed by its source (tools/make-logo.py, tools/make-icons.py, src/sound.cpp, tools/draw-pieces.py).
 
 What is not the app's own keeps its own license. The files named here are beside this one in the app (share/<app>/licenses).
 

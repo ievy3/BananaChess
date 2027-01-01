@@ -60,8 +60,8 @@ namespace app
 			void drawBottom(Panel& p) override
 			{
 				drawHead(p, tr("Puzzles"), tr("B  Back"));
-				p.label(20, 58, tr("How hard"), 15, 300, theme.dim);
-				p.label(20, 146, tr("What kind"), 15, 300, theme.dim);
+				p.label(20, 53, tr("How hard"), 15, 300, theme.dim);
+				p.label(20, 142, tr("What kind"), 15, 300, theme.dim);
 				tiles.draw(p);
 			}
 

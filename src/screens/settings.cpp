@@ -33,7 +33,7 @@ namespace app
 					N_("With your Lichess account you play people and the computer. The app can do nothing else with it."),
 					N_("The language of the app. Until you choose one it's the handheld's."),
 					N_("Dark for the evening, light for the day."),
-					N_("Games, puzzles and Lichess TV all have this board."),
+					N_("Games, puzzles and Lichess TV all have this board and these pieces."),
 					N_("Ticks in the menus, the knock of the pieces, and chimes in games and puzzles."),
 					N_("Moves count only once you have pressed Yes. Good for whoever taps the wrong square now and then."),
 					N_("New versions, who made the app and what it's made with."),
@@ -76,7 +76,7 @@ namespace app
 						fill();
 						app.refresh();
 					}, 19},
-					{{16, 236, 300, 78}, tr("Board"), tr(BOARDS[app.store.set.board].name), [this] { app.go(boardScreen(app)); }, 19},
+					{{16, 236, 300, 78}, tr("Board and pieces"), std::string(tr(BOARDS[app.store.set.board].name)) + " · " + tr(PIECES_NAMES[app.store.set.pieces]), [this] { app.go(boardScreen(app)); }, 19},
 					{{324, 236, 300, 78}, tr("Sounds"), soundsNow(app.store.set.sounds), [this] {
 						auto& s = app.store.set.sounds;
 						s = s.empty() ? "on" : s == "on" ? "quiet" : s == "quiet" ? "off" : "";

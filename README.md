@@ -80,12 +80,12 @@ An **RG DS** with BananaOS 0.8.1: signing in, starting games against the compute
 
 ## License and credits
 
-BananaChess is made by [Noctil Patchworks (@ievy3)](https://github.com/ievy3) and is free software under the [GNU GPL](LICENSE) v3 or later. It comes without any warranty. The logo, the icons and the sounds were made for it, by code.
+BananaChess is made by [Noctil Patchworks (@ievy3)](https://github.com/ievy3) and is free software under the [GNU GPL](LICENSE) v3 or later. It comes without any warranty. The logo, the icons, the sounds and the Club, Simple and Banana pieces were made for it, by code.
 
 | Part | By | For | License |
 |---|---|---|---|
 | [chess-library](https://github.com/Disservin/chess-library) | disservin | Rules of chess | MIT |
-| [cburnett](https://en.wikipedia.org/wiki/User:Cburnett) | Colin M.L. Burnett | Pieces | GPL 2.0 or later |
+| [cburnett](https://en.wikipedia.org/wiki/User:Cburnett) | Colin M.L. Burnett | The Classic pieces | GPL 2.0 or later |
 | [Twinana](https://github.com/ievy3/Twinana) | Noctil Patchworks | The shell, drawing, updates | GPL 3.0 or later |
 | [Banana Air](https://github.com/ievy3/Banana-Air) | Noctil Patchworks | Sign-in page for the phone | MIT |
 | [banana-os-app-dev-guide](https://github.com/tonywei92/banana-os-app-dev-guide) | tonywei92 | Buttons, touch, sleep | MIT |

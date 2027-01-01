@@ -319,7 +319,6 @@ Green	Зелёная
 Blue	Синяя
 Purple	Фиолетовая
 Gray	Серая
-Games, puzzles and Lichess TV all have this board.	Эта доска — в партиях, задачах и на Lichess TV.
 Every kind, so you have to find out yourself what there is. As in a real game.	Любые темы: что искать, нужно понять самому. Как в настоящей партии.
 Checkmate with a single move.	Мат одним ходом.
 Checkmate with your second move, whatever the answer is.	Мат вторым ходом при любом ответе соперника.
@@ -333,3 +332,10 @@ Chances in the first moves of a game.	Возможности в первых х�
 Chances in the middle of a game, with many pieces left.	Возможности в середине партии, когда фигур ещё много.
 Chances at the end of a game, with few pieces left.	Возможности в конце партии, когда фигур осталось мало.
 Ticks in the menus, the knock of the pieces, and chimes in games and puzzles.	Щелчки в меню, стук фигур и сигналы в партиях и задачах.
+Board and pieces	Доска и фигуры
+Pieces	Фигуры
+Classic	Классика
+Club	Клуб
+Simple	Простые
+Banana	Банан
+Games, puzzles and Lichess TV all have this board and these pieces.	Эта доска и эти фигуры — в партиях, задачах и на Lichess TV.

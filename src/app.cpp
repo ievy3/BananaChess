@@ -23,6 +23,7 @@ namespace app
 		store.load(dir);
 		setTheme(store.set.light);
 		setBoard(store.set.board);
+		piecesNow = store.set.pieces;
 		speak();
 		lastWifi = wifi = localAddress();
 		logf("wifi: %s", wifi.empty() ? "no address yet" : "connected");
