@@ -47,6 +47,54 @@ namespace app
 			}
 			return castles;
 		}
+
+		// "Nbd7", "exd8=Q+", "O-O": the one legal move that's meant, or none
+		Move findSan(const Board& b, std::string_view s)
+		{
+			while (!s.empty() && (s.back() == '+' || s.back() == '#')) s.remove_suffix(1);
+			Movelist all;
+			movegen::legalmoves(all, b);
+			if (s == "O-O" || s == "O-O-O")
+			{
+				for (const Move& m : all) if (m.typeOf() == Move::CASTLING && (m.to() > m.from()) == (s.size() == 3)) return m;
+				return NONE;
+			}
+			PieceType type = PieceType::PAWN;
+			if (!s.empty())
+				if (const size_t k = std::string_view("NBRQK").find(s[0]); k != s.npos)
+				{
+					static const PieceType KINDS[] = {PieceType::KNIGHT, PieceType::BISHOP, PieceType::ROOK, PieceType::QUEEN, PieceType::KING};
+					type = KINDS[k];
+					s.remove_prefix(1);
+				}
+			char promotion = 0;
+			if (s.size() > 2 && s[s.size() - 2] == '=')
+			{
+				const size_t k = std::string_view("QRBN").find(s.back());
+				if (k == s.npos) return NONE;
+				promotion = "qrbn"[k];
+				s.remove_suffix(2);
+			}
+			if (s.size() < 2) return NONE;
+			const int to = squareAt(s.substr(s.size() - 2));
+			s.remove_suffix(2);
+			if (!s.empty() && s.back() == 'x') s.remove_suffix(1);
+			// (what's left tells which of several pieces: a column, a row or both)
+			int column = -1, row = -1;
+			if (!s.empty() && s[0] >= 'a' && s[0] <= 'h') { column = s[0] - 'a'; s.remove_prefix(1); }
+			if (!s.empty() && s[0] >= '1' && s[0] <= '8') { row = s[0] - '1'; s.remove_prefix(1); }
+			if (to < 0 || !s.empty()) return NONE;
+			Move found = NONE;
+			for (const Move& m : all)
+			{
+				const int from = m.from().index();
+				if (m.typeOf() == Move::CASTLING || m.to().index() != to || promotes(m) != promotion || b.at(m.from()).type() != type) continue;
+				if ((column >= 0 && from % 8 != column) || (row >= 0 && from / 8 != row)) continue;
+				if (found != NONE) return NONE;
+				found = m;
+			}
+			return found;
+		}
 	}
 
 	std::optional<Position> Position::from(std::string_view fen, std::string_view moves)
@@ -70,6 +118,21 @@ namespace app
 			if (end > i && !p.push(*r, moves.substr(i, end - i))) return {};
 			i = end + 1;
 		}
+		return p;
+	}
+
+	std::optional<Position> Position::fromSan(std::string_view moves)
+	{
+		Position p;
+		auto r = std::make_shared<Rules>(*p.rules);
+		for (size_t i = 0; i < moves.size();)
+		{
+			const size_t end = std::min(moves.find(' ', i), moves.size());
+			if (end > i)
+				if (const Move m = findSan(r->board, moves.substr(i, end - i)); m == NONE || !p.push(*r, uci::moveToUci(m))) return {};
+			i = end + 1;
+		}
+		p.rules = std::move(r);
 		return p;
 	}
 

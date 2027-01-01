@@ -83,6 +83,14 @@ namespace app
 		});
 	}
 
+	void App::fetch(const std::string& path, std::function<void(const HttpResult&)> then)
+	{
+		Request q;
+		q.url = server("https://lichess.org") + path;
+		q.line = lineNow();
+		api.run([q, then = std::move(then)](Http& h) { return [r = ask(h, q), then] { then(r); }; });
+	}
+
 	int64_t App::mayStart(int64_t now) const
 	{
 		// (four, so that a game begun in a browser meanwhile has its place too)

@@ -22,7 +22,7 @@ namespace app
 	// the large buttons of the first page, with white written on them in both
 	namespace tint
 	{
-		constexpr SDL_Color BRASS = {170, 98, 30, 255}, SEA = {46, 92, 150, 255}, PLUM = {126, 58, 112, 255}, LEAF = {44, 116, 82, 255};
+		constexpr SDL_Color BRASS = {170, 98, 30, 255}, SEA = {46, 92, 150, 255}, PLUM = {126, 58, 112, 255}, LEAF = {44, 116, 82, 255}, ROSE = {158, 62, 66, 255};
 		constexpr SDL_Color INK = {255, 255, 255, 255}, DIM = {255, 255, 255, 220};
 	}
 

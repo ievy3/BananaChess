@@ -31,6 +31,7 @@ namespace app
 		Position();	// a game's start
 		// "startpos" or a FEN, and moves with spaces between them; none if any of it is wrong
 		static std::optional<Position> from(std::string_view fen, std::string_view moves);
+		static std::optional<Position> fromSan(std::string_view moves);	// a game from its start, written as people do: "e4 e5 Nf3"; none if a move isn't clear
 		bool play(std::string_view uci);	// castling as the king onto its rook (e1h1) is understood too
 		std::vector<Target> targets(int from) const;	// castling: both the king's square and the rook's
 		std::string uci(int from, int to, char promotion = 0) const;	// promotion: q r b n. "": not legal

@@ -271,3 +271,17 @@ Sounds	Звуки
 Restart to update	Перезапустите для обновления
 Version {1} is ready. It's put in at the next start.	Версия {1} готова. Она установится при следующем запуске.
 The update couldn't be downloaded	Не удалось скачать обновление
+Puzzles	Задачи
+Today's puzzle	Задача дня
+This puzzle can't be shown.	Эту задачу нельзя показать.
+Getting the puzzle	Загрузка задачи
+Not that one	Не этот ход
+Solved!	Решено!
+Right!	Верно!
+Right! What next?	Верно! Что дальше?
+Find the best move for White	Найдите лучший ход белых
+Find the best move for Black	Найдите лучший ход чёрных
+Played {1} times	Сыграно раз: {1}
+Solved at the first try	Решено с первой попытки
+Wrong tries: {1}	Неверных попыток: {1}
+Solve it again	Ещё раз

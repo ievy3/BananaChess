@@ -271,3 +271,17 @@ Sounds	音效
 Restart to update	重啟應用程式即可更新
 Version {1} is ready. It's put in at the next start.	版本 {1} 已準備好，下次啟動時安裝。
 The update couldn't be downloaded	無法下載更新
+Puzzles	謎題
+Today's puzzle	每日謎題
+This puzzle can't be shown.	無法顯示這道謎題。
+Getting the puzzle	正在取得謎題
+Not that one	不是這一步
+Solved!	解開了！
+Right!	正確！
+Right! What next?	正確！下一步呢？
+Find the best move for White	找出白方最佳著法
+Find the best move for Black	找出黑方最佳著法
+Played {1} times	已被嘗試 {1} 次
+Solved at the first try	一次就解開了
+Wrong tries: {1}	錯誤次數：{1}
+Solve it again	再解一次

@@ -271,3 +271,17 @@ Sounds	소리
 Restart to update	다시 시작하면 적용돼요
 Version {1} is ready. It's put in at the next start.	{1} 버전을 받았어요. 다음에 켤 때 적용돼요.
 The update couldn't be downloaded	업데이트를 받지 못했어요
+Puzzles	퍼즐
+Today's puzzle	오늘의 퍼즐
+This puzzle can't be shown.	이 퍼즐은 보여 줄 수 없어요.
+Getting the puzzle	퍼즐을 가져오는 중
+Not that one	그 수는 아니에요
+Solved!	풀었어요!
+Right!	맞아요!
+Right! What next?	맞아요! 다음 수는?
+Find the best move for White	백의 가장 좋은 수를 찾으세요
+Find the best move for Black	흑의 가장 좋은 수를 찾으세요
+Played {1} times	전체 시도 {1}번
+Solved at the first try	한 번에 풀었어요
+Wrong tries: {1}	틀린 수: {1}
+Solve it again	다시 풀기

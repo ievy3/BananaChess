@@ -17,6 +17,9 @@ GAME = [('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', 'e7e5')
     ('r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', 'b8c6'), ('r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', 'f1b5'),
     ('r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', 'g8f6'), ('r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4', 'e1h1')]
 count = collections.Counter()
+# (five moves to a mate: f3e5 h5d1 c4f7 e8e7 c3d5; the queen taken on the first isn't what counts)
+PUZZLE = {'game': {'id': 'puzzgame', 'pgn': 'e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5'}, 'puzzle': {'id': 'mOcK1', 'rating': 1234, 'plays': 5678, 'solution': ['f3e5', 'h5d1', 'c4f7', 'e8e7', 'c3d5'],
+    'themes': ['mateIn3'], 'initialPly': 9, 'lastMove': 'g4h5', 'fen': 'r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6'}}
 
 def featured(n):
     # (its seconds are wrong for one of the two, as Lichess's are)
@@ -266,6 +269,11 @@ class H(http.server.BaseHTTPRequestHandler):
             if g.status != 'started': return self.answer(200, json.dumps(g.full()) + '\n', 'application/x-ndjson')
             return self.stream(lambda: [g.full()], g.streams)
         if u.path == '/state': return self.answer(200, json.dumps(SIGN))
+        if u.path == '/api/puzzle/daily':
+            count['puzzle'] += 1; count['puzzle with a token'] += 'Authorization' in self.headers
+            if 'slow' in MODE: time.sleep(float(MODE['slow']))
+            how = MODE.get('puzzle', '')
+            return self.answer(int(how), '{"error":"on purpose"}') if how.isdigit() else self.answer(200, '{"game":{},"puzzle":{}}' if how else json.dumps(PUZZLE))
         if u.path == '/oauth':
             if q.get('response_type') != 'code' or q.get('scope') != 'board:play' or q.get('code_challenge_method') != 'S256' or not q.get('state'): return self.answer(400, 'bad request', 'text/html')
             if 'oauth' in MODE: r = {'error': MODE['oauth'], 'error_description': 'on purpose', 'state': q['state']}

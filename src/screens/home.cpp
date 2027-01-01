@@ -20,16 +20,17 @@ namespace app
 				tiles.all = {
 					{{16, 16, 300, 216}, tr("Quick game"), "", [&a] { a.go(a.accounts.now() ? seekScreen(a) : loginScreen(a)); }, 28},
 					{{324, 16, 300, 216}, tr("Against the computer"), "", [&a] { a.go(a.accounts.now() ? aiScreen(a) : loginScreen(a)); }, 26},
-					{{16, 240, 300, 224}, "TV", tr("Watch top games"), [&a] { a.go(tvScreen(a)); }, 26},
+					{{16, 356, 300, 108}, "TV", tr("Watch top games"), [&a] { a.go(tvScreen(a)); }, 24},
 					{{324, 240, 300, 108}, tr("Two players"), LocalGame::kept(a.store.folder()) ? tr("Go on with the game") : tr("On this handheld"), [&a] { a.go(localScreen(a)); }, 24},
-					{{324, 356, 300, 108}, tr("Settings"), "", [&a] { a.go(settingsScreen(a)); }, 22}};
-				const SDL_Color tints[] = {tint::BRASS, tint::SEA, tint::PLUM, tint::LEAF};
-				const char* const art[] = {"N", "k", "", "Pp"};
-				const Icon icons[] = {Icon::Bolt, Icon::Robot, Icon::Tv, Icon::People, Icon::Gear};
-				for (int i = 0; i < 5; i++) tiles.all[i].icon = icons[i];
-				for (int i = 0; i < 4; i++) { tiles.all[i].tint = tints[i]; tiles.all[i].art = art[i]; }
+					{{324, 356, 300, 108}, tr("Settings"), "", [&a] { a.go(settingsScreen(a)); }, 22},
+					{{16, 240, 300, 108}, tr("Puzzles"), tr("Today's puzzle"), [&a] { a.go(puzzleScreen(a)); }, 24}};
+				const SDL_Color tints[] = {tint::BRASS, tint::SEA, tint::PLUM, tint::LEAF, {}, tint::ROSE};
+				const char* const art[] = {"N", "k", "", "Pp", "", "q"};
+				const Icon icons[] = {Icon::Bolt, Icon::Robot, Icon::Tv, Icon::People, Icon::Gear, Icon::Puzzle};
+				for (int i = 0; i < FIXED; i++) tiles.all[i].icon = icons[i];
+				for (int i = 0; i < FIXED; i++) if (i != 4) { tiles.all[i].tint = tints[i]; tiles.all[i].art = art[i]; }
 				arrange();
-				const int first = !going.empty() ? 5 : app.online() ? 2 : 3;
+				const int first = !going.empty() ? FIXED : app.online() ? 2 : 3;
 				tiles.chosen = app.homeChosen < 0 ? first : app.homeChosen < (int)tiles.all.size() ? app.homeChosen : 1;
 				start = *readFen(START_FEN);
 			}
@@ -108,13 +109,14 @@ namespace app
 				online = app.online();
 				known = !!app.accounts.now();
 				going = app.games.list();
-				tiles.all.resize(5);
+				tiles.all.resize(FIXED);
 				tiles.all[0].sub = known ? tr("Against somebody") : tr("Sign in first");
 				tiles.all[1].sub = known ? tr("Levels 1 to 8") : tr("Sign in first");
 				const bool more = !going.empty();
 				tiles.all[online ? 0 : 3].r = {16, more ? 116 : 16, 300, more ? 156 : 216};
 				tiles.all[1].r = {324, more ? 116 : 16, 300, more ? 156 : 216};
-				tiles.all[2].r = {16, more ? 280 : 240, 300, more ? 184 : 224};
+				tiles.all[5].r = {16, more ? 280 : 240, 300, more ? 88 : 108};
+				tiles.all[2].r = {16, more ? 376 : 356, 300, more ? 88 : 108};
 				tiles.all[online ? 3 : 0].r = {324, more ? 280 : 240, 300, more ? 88 : 108};
 				tiles.all[4].r = {324, more ? 376 : 356, 300, more ? 88 : 108};
 				if (more)
@@ -130,6 +132,7 @@ namespace app
 				tiles.all[3].size = online ? 22 : 26;
 				app.refresh();
 			}
+			static constexpr int FIXED = 6;	// the buttons that are always there
 			Slide slide;
 			bool online = true, known = false;
 			std::vector<Playing> going;

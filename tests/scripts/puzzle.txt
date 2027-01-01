@@ -1,0 +1,57 @@
+# today's puzzle: a wrong move, the right ones by finger and by button, looking back, and once more
+wait 700
+shot p-home
+tap 160 290
+wait 500
+shot p-opening
+wait 900
+shot p-asked
+# a wrong one: it's shown and taken back
+tap 30 390
+wait 60
+tap 30 330
+wait 250
+shot p-wrong
+wait 1000
+shot p-wrong-back
+# Nxe5, and the queen is taken
+tap 330 330
+wait 100
+tap 270 210
+wait 250
+shot p-right
+wait 900
+shot p-next
+# Bxf7+ dragged, then looked back at
+drag 150 270 330 90
+wait 1000
+press L
+press L
+wait 300
+shot p-back
+press A
+wait 300
+# Nd5, by the d-pad: from the white king up and left
+press Up
+press Left
+press Left
+press Up
+press Up
+press A
+press Up
+press Up
+press Right
+press A
+wait 500
+shot p-solved
+press X
+wait 200
+shot p-flipped
+press X
+press A
+wait 1300
+shot p-again
+press B
+wait 300
+shot p-left
+quit

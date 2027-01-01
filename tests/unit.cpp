@@ -1,6 +1,7 @@
 // The parts that need no window, no network and no handheld: make test
 #include "check.h"
 #include "chess/fen.h"
+#include "chess/puzzle.h"
 #include "chess/rules.h"
 #include "game/local.h"
 #include "game/session.h"
@@ -375,6 +376,57 @@ static void onBoard()
 	b.show(q, false);
 	tap("e5"); CHECK(b.selected() == -1);
 	b.press(Button::Up); b.press(Button::A); CHECK(b.selected() == -1);
+}
+
+static void puzzles()
+{
+	// as people write moves: with a column, a row, castling, a promotion, en passant
+	auto san = [](const char* moves) { const auto p = Position::fromSan(moves); return p ? p->moves() : std::string("none"); };
+	CHECK(san("") == "" && san("e4 e5 Nf3 Nc6 Bb5 a6 O-O") == "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 e1g1");
+	CHECK(san("d4 d5 Nc3 Nc6 Bf4 Bf5 Qd2 Qd7 O-O-O O-O-O") == "d2d4 d7d5 b1c3 b8c6 c1f4 c8f5 d1d2 d8d7 e1c1 e8c8");
+	CHECK(san("e4 a6 e5 d5 exd6") == "e2e4 a7a6 e4e5 d7d5 e5d6" && san("h4 g5 hxg5 h6 gxh6 Nf6 h7 Rg8 h8=N") == "h2h4 g7g5 h4g5 h7h6 g5h6 g8f6 h6h7 h8g8 h7h8n");
+	CHECK(san("d4 d5 Nf3 Nf6 Nbd2") == "d2d4 d7d5 g1f3 g8f6 b1d2" && san("d4 d5 Nf3 Nf6 Nd2") == "none");
+	for (const char* bad : {"e5", "e4 e5 O-O", "e4 e5 Ke3", "N", "+", "=Q", "e9", "e4 e5 Qh5x", "a4 h5 a5 h4 a6 h3 axb7 hxg2 bxa8", "e4\te5"}) CHECK(san(bad) == "none");
+	// every move of games made up at random is found again by what it's called
+	unsigned seed = 5;
+	auto roll = [&seed](size_t n) { seed = seed * 1103515245 + 12345; return (size_t)(seed >> 16) % n; };
+	for (int game = 0; game < 60; game++)
+	{
+		Position p;
+		for (int i = 0; i < 120 && p.ending() == Ending::None; i++)
+		{
+			std::vector<std::string> all;
+			for (int s = 0; s < 64; s++)
+				if (const char c = p.now().board.at[s]; c && !!isupper((unsigned char)c) == p.whiteToMove())
+					for (auto& t : p.targets(s)) all.push_back(p.uci(s, t.square, t.promotion ? "qrbn"[roll(4)] : 0));
+			CHECK(p.play(all[roll(all.size())]));
+		}
+		std::string names;
+		for (auto& s : p.san()) names += s + " ";
+		CHECK(san(names.c_str()) == p.moves());
+	}
+
+	auto text = [](const std::string& pgn, int ply, const std::string& solution, const std::string& more = "") {
+		return "{\"game\":{\"pgn\":\"" + pgn + "\"},\"puzzle\":{\"id\":\"abcde\",\"rating\":1500,\"plays\":7,\"initialPly\":" + std::to_string(ply) + ",\"solution\":[" + solution + "]" + more + "}}";
+	};
+	const std::string legal = "e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5", line = "\"f3e5\",\"h5d1\",\"c4f7\",\"e8e7\",\"c3d5\"";
+	auto p = Puzzle::read(text(legal, 9, line, ",\"fen\":\"r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6\""));
+	CHECK(p && p->id == "abcde" && p->rating == 1500 && p->plays == 7 && p->white && p->start() == 10 && p->position().plies() == 10 && !p->answers() && !p->solved());
+	if (!p) return;
+	CHECK(p->play("a2a3") == Puzzle::Wrong && p->play("e2e4") == Puzzle::Wrong && p->wrong == 1 && p->position().plies() == 10 && !p->answer());
+	CHECK(p->play("f3e5") == Puzzle::Right && p->answers() && p->play("c4f7") == Puzzle::Wrong && p->wrong == 1 && p->answer() && !p->answers() && p->position().plies() == 12);
+	CHECK(p->play("c4f7") == Puzzle::Right && p->answer() && p->play("c3d5") == Puzzle::Solved && p->solved() && !p->answers() && !p->answer() && p->play("a2a3") == Puzzle::Wrong && p->wrong == 1);
+	p->again();
+	CHECK(!p->solved() && !p->wrong && p->position().plies() == 10 && p->play("f3e5") == Puzzle::Right);
+	// another mate than the one that's written is right too, and ends it
+	p = Puzzle::read(text("f3 e5 g4", 2, "\"d8g5\",\"a2a3\",\"g5g4\""));
+	CHECK(p && !p->white && p->play("d8h4") == Puzzle::Solved && p->solved() && !p->wrong);
+	// castling, written either way
+	for (const char* m : {"\"e1g1\"", "\"e1h1\""}) { p = Puzzle::read(text("e4 e5 Nf3 Nc6 Bb5 a6", 5, m)); CHECK(p && p->play(p->position().uci(4, 6)) == Puzzle::Solved); }
+	p = Puzzle::read(text(legal, 9, "\"f3e5\",\"h5d1\""));	// (an answer at the end is nobody's to find)
+	CHECK(p && p->play("f3e5") == Puzzle::Solved);
+	for (const std::string& bad : {std::string(), std::string("{}"), std::string("[1]"), text(legal, 8, line), text(legal, 9, ""), text(legal, 9, "\"f3f6\""), text(legal, 9, "5"), text("", -1, line), text("e4 e4", 1, line),
+		text(legal, 9, line, ",\"fen\":\"8/8/8/8/8/8/8/8 w - - 0 1\""), text(legal, 9, line, ",\"fen\":\"no\"")}) CHECK(!Puzzle::read(bad));
 }
 
 static void localGame()
@@ -898,6 +950,7 @@ int main()
 	rules();
 	draws();
 	onBoard();
+	puzzles();
 	localGame();
 	clocks();
 	session();

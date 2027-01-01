@@ -271,3 +271,17 @@ Sounds	Äänet
 Restart to update	Päivitä käynnistämällä uudelleen
 Version {1} is ready. It's put in at the next start.	Versio {1} on valmis. Se asennetaan seuraavassa käynnistyksessä.
 The update couldn't be downloaded	Päivitystä ei voitu ladata
+Puzzles	Tehtävät
+Today's puzzle	Päivän tehtävä
+This puzzle can't be shown.	Tätä tehtävää ei voi näyttää.
+Getting the puzzle	Haetaan tehtävää
+Not that one	Ei se siirto
+Solved!	Ratkaistu!
+Right!	Oikein!
+Right! What next?	Oikein! Entä nyt?
+Find the best move for White	Etsi valkoisen paras siirto
+Find the best move for Black	Etsi mustan paras siirto
+Played {1} times	Pelattu {1} kertaa
+Solved at the first try	Ratkaistu ensi yrittämällä
+Wrong tries: {1}	Vääriä yrityksiä: {1}
+Solve it again	Uudestaan

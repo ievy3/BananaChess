@@ -65,6 +65,7 @@ namespace app
 		// Lichess, as the account that's signed in
 		Request request(const std::string& method, const std::string& path) const;
 		void lichess(const std::string& method, const std::string& path, const std::string& body, std::function<void(const HttpResult&)> then);	// (then: through Screen::mine)
+		void fetch(const std::string& path, std::function<void(const HttpResult&)> then);	// what anyone may ask for: nothing of the account's goes along
 		int64_t mayStart(int64_t now) const;	// 0: another game may be begun, otherwise when: Lichess allows five in a minute
 		void started() { starts.push_back(bootMs()); }
 		void enter(const std::string& game);

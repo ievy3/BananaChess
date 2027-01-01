@@ -8,7 +8,7 @@ wait 300
 shot sign-in
 press B
 wait 300
-tap 160 350
+tap 160 410
 wait 4300
 shot tv
 press R
@@ -45,7 +45,7 @@ shot settings-light
 tap 300 420
 wait 300
 shot home-light
-tap 160 350
+tap 160 410
 wait 2500
 shot tv-light
 quit

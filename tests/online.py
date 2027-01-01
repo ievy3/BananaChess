@@ -213,7 +213,7 @@ PARTS = {**HUMAN, 'whole': (whole, ['shot home|'.rstrip('|') + '\n' + BEGIN.repl
     'castled': (castled, [mv(m) for m in ('e2e4', 'g1f3', 'f1c4', 'e1g1')], conf(), 'line=e2e4.e7e5.g1f3.b8c6.f1c4.f8c5.e1g1.g8f6', T),
     'notmade': (notmade, [BEGIN + '\nwait 300\nshot notmade', 'tap 320 420'], conf(), 'create=400', ''), 'often': (often, ['tap 470 120\nwait 300' + '\ntap 320 420\nwait 300' * 4 + '\nshot often', 'tap 320 420'], conf(), 'create=400', ''),
     'signedout': (signedout, [], conf(), '', T), 'rival': (rival, [], conf(), 'rival=1', ''), 'strange': (strange, ['shot strange'], conf(), 'variant=chess960', T),
-    'several': (several, ['tap 320 60\nwait 200\nshot several', 'press Right\npress A'], conf(), '', 'level=3&color=white'), 'tv': (tv, ['tap 160 350', 'press B'], conf(), '', '')}
+    'several': (several, ['tap 320 60\nwait 200\nshot several', 'press Right\npress A'], conf(), '', 'level=3&color=white'), 'tv': (tv, ['tap 160 410', 'press B'], conf(), '', '')}
 
 if __name__ == '__main__':
     results = {}
