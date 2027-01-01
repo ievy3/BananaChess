@@ -400,6 +400,11 @@ static void localGame()
 		CHECK(g.winner() == 'w' && g.end() == LocalGame::End::Resigned);
 		g.draw();
 		CHECK(g.end() == LocalGame::End::Resigned);
+		// a draw both agree to needs no third time and no 50 moves
+		g.fresh();
+		CHECK(g.play("d2d4") && g.save() && LocalGame::kept(dir) && !g.position().canClaimDraw());
+		g.draw();
+		CHECK(g.end() == LocalGame::End::Agreed && !g.winner() && !g.play("d7d5") && !g.takeBack() && g.save() && !LocalGame::kept(dir));
 	}
 	for (const char* bad : {"", "\n", "nonsense\ne2e4\n", "startpos\ne2e4 e2e4\n"})
 	{

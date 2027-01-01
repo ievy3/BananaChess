@@ -99,7 +99,6 @@ New	Nova
 Draw	Empate
 Resign	Desistir
 To the present	Posição atual
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Você pode pedir empate quando uma posição se repete pela terceira vez, ou após 50 lances de cada lado sem capturas nem lances de peão.
 The game can't be saved on the card.	Não foi possível salvar a partida no cartão.
 Back to the board	Voltar ao tabuleiro
 Take back the last move	Desfazer último lance
@@ -113,6 +112,7 @@ Leave	Sair
 The game is kept	Sua partida fica salva
 {1}?	{1}?
 End as a draw?	Terminar em empate?
+Do both agree to a draw?	Os dois concordam com o empate?
 White resigns?	As brancas desistem?
 Black resigns?	As pretas desistem?
 Drop this game?	Descartar esta partida?
@@ -134,7 +134,7 @@ Half-move {1} of {2}	Posição {1} de {2}
 White is ahead by {1}	Brancas: vantagem de {1}
 Black is ahead by {1}	Pretas: vantagem de {1}
 Pieces are even	Material igual
-Draw possible	Você pode pedir empate
+Draw can be claimed	Já é possível reivindicar empate
 L/R  Look back	L/R  Ver anteriores
 Start  Menu	Start  Menu
 The game's clock runs on. Once more: quit	O relógio continua correndo. Mais uma vez: sair

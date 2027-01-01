@@ -12,8 +12,11 @@ wait 200
 shot e-promoted
 press Y
 wait 200
-shot e-nodraw
-wait 6200
+shot e-agree
+wait 300
+press B
+wait 500
+shot e-disagreed
 tap 600 280
 wait 500
 shot e-resign
@@ -31,4 +34,15 @@ shot e-resigned
 tap 600 280
 wait 500
 shot e-new
+# a draw both agree to, before a position was there three times: from the menu
+press Start
+wait 100
+shot e-menu
+press Down
+press A
+wait 500
+shot e-agree-menu
+press A
+wait 500
+shot e-agreed
 quit

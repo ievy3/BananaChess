@@ -99,7 +99,6 @@ New	Новая
 Draw	Ничья
 Resign	Сдаться
 To the present	Текущий ход
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Ничью можно оформить, когда позиция повторилась в третий раз или после 50 ходов каждой стороны без взятий и ходов пешками.
 The game can't be saved on the card.	Не удалось сохранить партию на карту.
 Back to the board	Вернуться к доске
 Take back the last move	Вернуть последний ход
@@ -113,6 +112,7 @@ Leave	Выйти
 The game is kept	Партия сохранится
 {1}?	{1}?
 End as a draw?	Завершить вничью?
+Do both agree to a draw?	Оба согласны на ничью?
 White resigns?	Белые сдаются?
 Black resigns?	Чёрные сдаются?
 Drop this game?	Удалить эту партию?
@@ -134,7 +134,7 @@ Half-move {1} of {2}	Полуход {1} из {2}
 White is ahead by {1}	Перевес белых: {1}
 Black is ahead by {1}	Перевес чёрных: {1}
 Pieces are even	Равный материал
-Draw possible	Возможна ничья
+Draw can be claimed	Можно потребовать ничью
 L/R  Look back	L/R  Листать ходы
 Start  Menu	Start  Меню
 The game's clock runs on. Once more: quit	Часы партии продолжают идти. Нажмите ещё раз, чтобы выйти

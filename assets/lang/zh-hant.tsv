@@ -99,7 +99,6 @@ New	新局
 Draw	和棋
 Resign	認輸
 To the present	回到目前局面
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	同一局面第三次出現，或雙方連續 50 回合沒有吃子也沒有走兵時，可以要求和棋。
 The game can't be saved on the card.	無法把對局儲存到記憶卡。
 Back to the board	回到棋盤
 Take back the last move	悔一步棋
@@ -113,6 +112,7 @@ Leave	離開
 The game is kept	對局會保留
 {1}?	走 {1}？
 End as a draw?	以和棋結束？
+Do both agree to a draw?	雙方都同意和棋？
 White resigns?	白方認輸？
 Black resigns?	黑方認輸？
 Drop this game?	放棄這盤對局？
@@ -134,7 +134,7 @@ Half-move {1} of {2}	第 {1} 步，共 {2} 步
 White is ahead by {1}	白方領先 {1} 分
 Black is ahead by {1}	黑方領先 {1} 分
 Pieces are even	子力相當
-Draw possible	可以和棋
+Draw can be claimed	可以要求和棋
 L/R  Look back	L/R  回看
 Start  Menu	Start  選單
 The game's clock runs on. Once more: quit	對局仍在計時。再按一次：退出應用程式

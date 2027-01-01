@@ -99,7 +99,6 @@ New	Nueva
 Draw	Tablas
 Resign	Rendirse
 To the present	Posición actual
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Puedes pedir tablas cuando una posición se repite por tercera vez, o tras 50 jugadas de cada bando sin capturas ni movimientos de peón.
 The game can't be saved on the card.	La partida no se puede guardar en la tarjeta.
 Back to the board	Volver al tablero
 Take back the last move	Deshacer última jugada
@@ -113,6 +112,7 @@ Leave	Salir
 The game is kept	La partida se guarda
 {1}?	¿{1}?
 End as a draw?	¿Terminar en tablas?
+Do both agree to a draw?	¿Ambos de acuerdo en tablas?
 White resigns?	¿Se rinden las blancas?
 Black resigns?	¿Se rinden las negras?
 Drop this game?	¿Descartar esta partida?
@@ -134,7 +134,7 @@ Half-move {1} of {2}	Posición {1} de {2}
 White is ahead by {1}	Blancas: ventaja de {1}
 Black is ahead by {1}	Negras: ventaja de {1}
 Pieces are even	Material igualado
-Draw possible	Puedes pedir tablas
+Draw can be claimed	Se pueden reclamar tablas
 L/R  Look back	L/R  Ver anteriores
 Start  Menu	Start  Menú
 The game's clock runs on. Once more: quit	El reloj sigue corriendo. Una vez más: salir

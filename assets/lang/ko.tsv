@@ -99,7 +99,6 @@ New	새 판
 Draw	무승부
 Resign	기권
 To the present	현재 판으로
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	무승부는 같은 판이 세 번째 나왔거나, 잡은 말과 폰의 움직임 없이 50수씩 두었을 때 할 수 있어요.
 The game can't be saved on the card.	카드에 대국을 저장하지 못했어요.
 Back to the board	판으로 돌아가기
 Take back the last move	한 수 무르기
@@ -113,6 +112,7 @@ Leave	나가기
 The game is kept	대국은 저장돼요
 {1}?	{1} 둘까요?
 End as a draw?	무승부로 끝낼까요?
+Do both agree to a draw?	둘 다 무승부에 동의하나요?
 White resigns?	백이 기권할까요?
 Black resigns?	흑이 기권할까요?
 Drop this game?	이 대국을 버릴까요?
@@ -134,7 +134,7 @@ Half-move {1} of {2}	{2}수 중 {1}수
 White is ahead by {1}	백이 {1}점 앞서요
 Black is ahead by {1}	흑이 {1}점 앞서요
 Pieces are even	말 점수가 같아요
-Draw possible	무승부로 끝낼 수 있어요
+Draw can be claimed	합의 없이 무승부로 끝낼 수 있어요
 L/R  Look back	L/R  지난 수 보기
 Start  Menu	Start  메뉴
 The game's clock runs on. Once more: quit	대국 시계는 계속 흘러요. 한 번 더 누르면 꺼져요

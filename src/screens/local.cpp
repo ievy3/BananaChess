@@ -39,7 +39,7 @@ namespace app
 				if (b == Button::L || b == Button::R) browse(b == Button::L ? -1 : 1);
 				else if (b == Button::Start) open(true);
 				else if (b == Button::X) flip();
-				else if (b == Button::Y) { if (game.end() == End::None) offerDraw(); }
+				else if (b == Button::Y) { if (game.end() == End::None) put(Ask::Draw); }
 				else if (b == Button::B && back()) browse(1 << 20);
 				else if (b == Button::A && back()) browse(1 << 20);
 				else { board.press(b); played(); }
@@ -153,7 +153,7 @@ namespace app
 				}
 				else
 				{
-					if (game.position().canClaimDraw()) add(486, 244, 71, tr("Draw"), Icon::Draw, [this] { offerDraw(); });
+					add(486, 244, 71, tr("Draw"), Icon::Draw, [this] { put(Ask::Draw); });
 					add(563, 244, 71, tr("Resign"), Icon::Flag, [this] { put(Ask::Resign); });
 				}
 				if (back()) add(486, 324, 148, tr("To the present"), Icon::Again, [this] { browse(1 << 20); }, true);
@@ -194,12 +194,6 @@ namespace app
 				}
 				game.play(m);
 				follow();
-			}
-
-			void offerDraw()
-			{
-				if (game.position().canClaimDraw()) put(Ask::Draw);
-				else app.toast(tr("One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move."), 6000);
 			}
 
 			void fresh()
@@ -247,7 +241,7 @@ namespace app
 				};
 				add(Icon::Board, tr("Back to the board"), "", [this] { open(false); });
 				add(Icon::Undo, tr("Take back the last move"), "", [this] { if (game.takeBack()) open(false); }, !going || !game.position().plies());
-				add(Icon::Draw, tr("End as a draw"), "", [this] { if (game.end() != End::None) return; if (game.position().canClaimDraw()) open(false); offerDraw(); }, !going || !game.position().canClaimDraw());
+				add(Icon::Draw, tr("End as a draw"), "", [this] { if (game.end() == End::None) { open(false); put(Ask::Draw); } }, !going);
 				add(Icon::Flag, tr("Resign"), going ? (game.position().whiteToMove() ? tr("White to move") : tr("Black to move")) : "", [this] { if (game.end() == End::None) { open(false); put(Ask::Resign); } }, !going);
 				add(Icon::Flip, tr("Turn it each move"), "", [this] { app.store.set.turns = !app.store.set.turns; app.store.save(); redo(); }, false, app.store.set.turns);
 				add(Icon::Ask, tr("Ask before each move"), "", [this] { app.store.set.confirm = !app.store.set.confirm; app.store.save(); redo(); }, false, app.store.set.confirm);
@@ -260,7 +254,8 @@ namespace app
 			{
 				const bool white = game.position().whiteToMove();
 				if (ask == Ask::Move) return tr("{1}?", tried.san().back());
-				if (ask == Ask::Draw) return tr("End as a draw?");
+				// (two can always agree on one; after the third time or 50 moves each, one alone may have it)
+				if (ask == Ask::Draw) return game.position().canClaimDraw() ? tr("End as a draw?") : tr("Do both agree to a draw?");
 				if (ask == Ask::Resign) return white ? tr("White resigns?") : tr("Black resigns?");
 				return tr("Drop this game?");
 			}
@@ -317,7 +312,7 @@ namespace app
 			if (back()) say(tr("Half-move {1} of {2}", std::to_string(ply), std::to_string(g.plies())), 17, theme.warn, true);
 			const int m = g.at(ply).material;
 			say(m > 0 ? tr("White is ahead by {1}", std::to_string(m)) : m < 0 ? tr("Black is ahead by {1}", std::to_string(-m)) : tr("Pieces are even"), 17, theme.dim, false);
-			if (!over && g.canClaimDraw()) say(tr("Draw possible"), 17, theme.accent, true);
+			if (!over && g.canClaimDraw()) say(tr("Draw can be claimed"), 17, theme.accent, true);
 			drawKeys(p);
 		}
 	}

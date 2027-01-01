@@ -99,7 +99,6 @@ New	Uusi
 Draw	Tasapeli
 Resign	Luovuta
 To the present	Nykyasemaan
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Tasapeli on mahdollinen, kun sama asema toistuu kolmannen kerran tai kun kumpikin on tehnyt 50 siirtoa ilman lyöntiä tai sotilaan siirtoa.
 The game can't be saved on the card.	Peliä ei voi tallentaa kortille.
 Back to the board	Takaisin laudalle
 Take back the last move	Peru viime siirto
@@ -113,6 +112,7 @@ Leave	Poistu
 The game is kept	Peli säilyy tallessa
 {1}?	{1}?
 End as a draw?	Päätetäänkö tasapeliin?
+Do both agree to a draw?	Hyväksyvätkö molemmat tasapelin?
 White resigns?	Luovuttaako valkoinen?
 Black resigns?	Luovuttaako musta?
 Drop this game?	Hylätäänkö tämä peli?
@@ -134,7 +134,7 @@ Half-move {1} of {2}	Puolisiirto {1}/{2}
 White is ahead by {1}	Valkoinen johtaa: +{1}
 Black is ahead by {1}	Musta johtaa: +{1}
 Pieces are even	Materiaali on tasan
-Draw possible	Tasapeli on mahdollinen
+Draw can be claimed	Tasapeliä voi vaatia
 L/R  Look back	L/R  Selaa siirtoja
 Start  Menu	Start  Valikko
 The game's clock runs on. Once more: quit	Pelin kello käy yhä. Paina uudelleen: lopeta

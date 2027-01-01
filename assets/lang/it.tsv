@@ -99,7 +99,6 @@ New	Nuova
 Draw	Patta
 Resign	Resa
 To the present	Ultima mossa
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Si può chiudere in patta quando una posizione si presenta per la terza volta, o dopo 50 mosse per parte senza catture né mosse di pedone.
 The game can't be saved on the card.	Non è possibile salvare la partita sulla scheda.
 Back to the board	Torna alla scacchiera
 Take back the last move	Ritira l'ultima mossa
@@ -113,6 +112,7 @@ Leave	Esci
 The game is kept	La partita resta salvata
 {1}?	{1}?
 End as a draw?	Chiudere in patta?
+Do both agree to a draw?	Entrambi d'accordo sulla patta?
 White resigns?	Il Bianco abbandona?
 Black resigns?	Il Nero abbandona?
 Drop this game?	Eliminare questa partita?
@@ -134,7 +134,7 @@ Half-move {1} of {2}	Semimossa {1} di {2}
 White is ahead by {1}	Bianco in vantaggio di {1}
 Black is ahead by {1}	Nero in vantaggio di {1}
 Pieces are even	Materiale pari
-Draw possible	Patta possibile
+Draw can be claimed	Si può reclamare la patta
 L/R  Look back	L/R  Rivedi le mosse
 Start  Menu	Start  Menu
 The game's clock runs on. Once more: quit	L'orologio della partita continua a correre. Premi ancora per uscire

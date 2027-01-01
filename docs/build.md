@@ -13,7 +13,7 @@ python3 -I tests/update.py         # 업데이트를 찾고 받고 다음에 켤
 python3 -I tests/put_update.py <폴더>  # 업데이트를 넣다가 전원이 꺼지는 모든 때
 bash tests/shots.sh pages <폴더>    # 두 해상도에서 화면마다 그림 저장. REAL=1이면 실제 Lichess
 python3 -I tools/check-lang.py     # 번역이 빠짐없는지
-bash tests/shots.sh local <폴더>    # 둘이서 대국. ends는 승진·기권·무승부, aim은 터치 확인
+bash tests/shots.sh local <폴더>    # 둘이서 대국. ends는 승진·기권·합의 무승부, claim은 50수 무승부, aim은 터치 확인
 bash packaging/build-bundle.sh     # 기기용 묶음: dist/<앱>-<버전>-aarch64.zip
 ```
 

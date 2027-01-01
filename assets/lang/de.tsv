@@ -99,7 +99,6 @@ New	Neu
 Draw	Remis
 Resign	Aufgeben
 To the present	Zum letzten Zug
-One can draw once a position is there for the third time, or after 50 moves each without a capture or a pawn's move.	Remis ist möglich, wenn eine Stellung zum dritten Mal vorkommt oder nach je 50 Zügen ohne Schlagen und ohne Bauernzug.
 The game can't be saved on the card.	Die Partie kann nicht auf der Karte gespeichert werden.
 Back to the board	Zurück zum Brett
 Take back the last move	Zug zurücknehmen
@@ -113,6 +112,7 @@ Leave	Verlassen
 The game is kept	Die Partie bleibt gespeichert
 {1}?	{1}?
 End as a draw?	Als Remis beenden?
+Do both agree to a draw?	Beide mit Remis einverstanden?
 White resigns?	Gibt Weiß auf?
 Black resigns?	Gibt Schwarz auf?
 Drop this game?	Diese Partie verwerfen?
@@ -134,7 +134,7 @@ Half-move {1} of {2}	Halbzug {1} von {2}
 White is ahead by {1}	Weiß führt mit {1}
 Black is ahead by {1}	Schwarz führt mit {1}
 Pieces are even	Material ist gleich
-Draw possible	Remis möglich
+Draw can be claimed	Remis kann reklamiert werden
 L/R  Look back	L/R  Zurückblättern
 Start  Menu	Start  Menü
 The game's clock runs on. Once more: quit	Die Uhr der Partie läuft weiter. Noch einmal: beenden
