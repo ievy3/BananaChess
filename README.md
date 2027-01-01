@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/ievy3/BananaChess/releases/latest"><img src="https://img.shields.io/github/v/release/ievy3/BananaChess?label=release&amp;labelColor=14553f&amp;color=facc3c" alt="Latest release"></a>
-  <a href="https://github.com/Bananalinux/BananaLinux"><img src="https://img.shields.io/badge/BananaOS-0.8.1-facc3c?labelColor=14553f" alt="Tested with BananaOS 0.8.1"></a>
+  <a href="https://github.com/Bananalinux/BananaLinux"><img src="https://img.shields.io/badge/BananaOS-0.8.3-facc3c?labelColor=14553f" alt="Tested with BananaOS 0.8.3"></a>
   <a href="#tested-on"><img src="https://img.shields.io/badge/for-RG%20DS%20%C2%B7%20RG%20DS%20Plus-facc3c?labelColor=14553f" alt="For the RG DS and the RG DS Plus"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-facc3c?labelColor=14553f" alt="License: GPL 3.0 or later"></a>
 </p>
@@ -67,7 +67,7 @@ To remove it, delete what you copied, and `home/.config/bananachess` for the set
 | B | Let go of the piece, or go back to the present move |
 | L / R | Look back through the moves |
 | X | Turn the board around |
-| Y | Take back or offer a draw, when that's possible |
+| Y | Take back or offer a draw, when that's possible. In a puzzle: a hint |
 | Start | Menu |
 | Select | Large clocks |
 | F + Start | Quit the app |
@@ -76,7 +76,12 @@ Everything on the bottom screen works by touch too.
 
 ## Tested on
 
-An **RG DS** with BananaOS 0.8.1: signing in, starting games against the computer and against people, watching TV, solving puzzles, and moving pieces by touch. An **RG DS Plus**: signing in and solving puzzles for the rating. A whole online game played to its end on the handheld, long use, and closing the lid with real sleep are still to be checked too.
+Both handhelds with **BananaOS 0.8.3**:
+
+- **RG DS:** solving puzzles. With BananaOS 0.8.1 before: signing in, starting games against the computer and against people, watching TV, and moving pieces by touch.
+- **RG DS Plus:** signing in, solving puzzles for the rating, and updating from inside the app.
+
+A whole online game played to its end on the handheld, long use, and closing the lid with real sleep are still to be checked.
 
 **Something doesn't work?** Please [open an issue](https://github.com/ievy3/BananaChess/issues) with your handheld and BananaOS version. `log.txt`, `launcher.txt` and `crash.log` from `home/.config/bananachess` on the card help. **Never share `account.conf`** from the same folder: it holds your sign-in.
 

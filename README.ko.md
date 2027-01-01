@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/ievy3/BananaChess/releases/latest"><img src="https://img.shields.io/github/v/release/ievy3/BananaChess?label=release&amp;labelColor=14553f&amp;color=facc3c" alt="최신 릴리스"></a>
-  <a href="https://github.com/Bananalinux/BananaLinux"><img src="https://img.shields.io/badge/BananaOS-0.8.1-facc3c?labelColor=14553f" alt="BananaOS 0.8.1에서 시험"></a>
+  <a href="https://github.com/Bananalinux/BananaLinux"><img src="https://img.shields.io/badge/BananaOS-0.8.3-facc3c?labelColor=14553f" alt="BananaOS 0.8.3에서 시험"></a>
   <a href="#시험한-기기"><img src="https://img.shields.io/badge/for-RG%20DS%20%C2%B7%20RG%20DS%20Plus-facc3c?labelColor=14553f" alt="RG DS와 RG DS Plus용"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-facc3c?labelColor=14553f" alt="라이선스: GPL 3.0 또는 그 이후 버전"></a>
 </p>
@@ -67,7 +67,7 @@ BananaOS와 카드의 빈 공간 약 40MB가 필요합니다. "둘이서"를 빼
 | B | 고른 말 놓기, 지금 수로 돌아가기 |
 | L / R | 지난 수 보기 |
 | X | 판 뒤집기 |
-| Y | 무르기나 무승부 제안(할 수 있을 때) |
+| Y | 무르기나 무승부 제안(할 수 있을 때). 퍼즐에서는 힌트 |
 | Start | 메뉴 |
 | Select | 큰 시계 |
 | F + Start | 종료 |
@@ -76,7 +76,12 @@ BananaOS와 카드의 빈 공간 약 40MB가 필요합니다. "둘이서"를 빼
 
 ## 시험한 기기
 
-BananaOS 0.8.1을 쓰는 **RG DS**에서 로그인, AI나 다른 사람과의 대국 시작, TV 보기, 퍼즐 풀기, 터치로 말 옮기기를 확인했습니다. **RG DS Plus**에서는 로그인과 퍼즐 풀기, 퍼즐 레이팅 반영을 확인했습니다. 기기에서 온라인 대국을 끝까지 두기, 오래 쓰기, 덮개를 닫아 정말 잠들었을 때도 아직 확인하지 못했습니다.
+두 기기 모두 **BananaOS 0.8.3**에서 확인했습니다.
+
+- **RG DS:** 퍼즐 풀기. 로그인, AI나 다른 사람과의 대국 시작, TV 보기, 터치로 말 옮기기는 BananaOS 0.8.1에서 확인했습니다.
+- **RG DS Plus:** 로그인, 퍼즐 풀기와 퍼즐 레이팅 반영, 앱 안에서 하는 업데이트.
+
+기기에서 온라인 대국을 끝까지 두기, 오래 쓰기, 덮개를 닫아 정말 잠들었을 때는 아직 확인하지 못했습니다.
 
 **문제가 생기면** [이슈](https://github.com/ievy3/BananaChess/issues)에 기기 이름과 BananaOS 버전을 적어 주세요. 카드의 `home/.config/bananachess`에 있는 `log.txt`, `launcher.txt`, `crash.log`를 함께 올려 주시면 도움이 됩니다. 같은 폴더의 **`account.conf`는 절대 올리지 마세요.** 로그인 정보가 들어 있습니다.
 
