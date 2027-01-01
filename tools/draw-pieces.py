@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """The app's own chess pieces, drawn by code: each set's twelve drawings as SVG in assets/pieces/<set>.
-    python3 tools/draw-pieces.py [folder to write the sets to]
+    python3 tools/draw-pieces.py [folder to write the sets to, from the project's]
 Nothing but Python's own library is needed; tools/make-pieces.py makes the pictures out of them. A piece stands in a square
 of 100 by 100, y downwards. Most are the same left and right: only the right half is given, from the middle at 50."""
-import os, sys
+import importlib, os, sys
+
+sys.dont_write_bytecode = True
+logo = importlib.import_module('make-logo')  # (it also goes to the project's folder)
 
 
 def P(*parts):
@@ -44,7 +47,8 @@ class Draw:
     def svg(s):
         # (Black's have a light rim, or they would sink into a dark square)
         rim = f'<path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="{s.width + 2.6:g}" d="{"".join(s.rim)}"/>' if '-b' in s.name else ''
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 1 94 94"><g stroke-linecap="round" stroke-linejoin="round">' + rim + ''.join(s.out) + '</g></svg>\n'
+        # (with as much left free around it as the classic set has, so that all sets are of a size on the board)
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -7.5 112 112"><g stroke-linecap="round" stroke-linejoin="round">' + rim + ''.join(s.out) + '</g></svg>\n'
 
 
 def horse(dx, dy, k):
@@ -119,10 +123,16 @@ def banana(p, c):
     if p == 'P': s(both((0, 22), (12, 22, 16, 32, 15, 44), (14, 66), (0, 66))); skin(57, 15)
     if p == 'R': s(both((0, 18), (6, 18), (6, 26), (12, 26), (12, 18), (22, 18), (21, 38), (16, 44), (16, 64), (0, 64))); skin(56, 17)
     if p == 'B': s(both((0, 9), (12, 20, 21, 38, 15, 62), (0, 62))); d.stroke('M52 38L60 27', mark, 3.4); skin(56, 16)
-    if p == 'N':
-        head, mane, m = horse(56, 45, 52)
-        d.shape(head, flesh); d.shape(P(m(-.02, -.56), m(.30, -.52, .56, -.10, .42, .42), m(.30, .46), m(.30, .02, .14, -.24, -.08, -.38)), '#fbcb3a', '#e0a21c', 74)
-        d.flat(disc(*m(-.33, -.25), 2.7), mark); d.flat(disc(*m(-.58, .03), 1.6), mark); skin(63, 18, -4)
+    if p == 'N':    # the app's icon itself, with the line around its parts
+        path = lambda pts: P(*((51 + 52 * x, 50 + 52 * y) for x, y in pts))
+        mane = lambda *a, **k: path(logo.banana(*logo.ARC, *a, **k))
+        d.shape(path(logo.head), flesh); d.flat(path(logo.chest), dusk); d.stroke(path(logo.head), line, 3)
+        d.shape(path(logo.rounded([(.055, -.425), (.20, -.40), (.215, -.70), (.115, -.70)], .03)), '#768e30')
+        d.shape(mane(), '#fbcb3a'); d.flat(mane(hi=-.30), '#e0a21c'); d.flat(mane(.22, .50, .22, .80, 16), '#ffe27a')
+        d.flat(mane(t1=.12, steps=6), '#96aa3a'); d.flat(mane(t0=.95, steps=3), '#5c3c1e'); d.stroke(mane(), line, 3)
+        d.shape(path(logo.rounded([(.085, -.77), (.245, -.77), (.245, -.67), (.085, -.67)], .025)), '#5c3c1e')
+        d.flat(path(logo.circle(-.31, -.24, .055)), mark); d.flat(path(logo.circle(-.585, .035, .034)), mark)
+        d.shape(bar(26, 74, 9), dusk); d.shape(bar(31, 81, 10, 4), flesh)
     if p == 'Q':
         s(both((0, 17), (8, 38), (17, 19), (19, 40), (32, 26), (19, 64), (0, 64)))
         for x, y in ((0, 13), (17, 16), (-17, 16), (32, 23), (-32, 23)): d.shape(disc(50 + x, y, 4.6), '#fbcb3a')

@@ -121,17 +121,17 @@ namespace app
 		changed();
 	}
 
-	void Accounts::puzzleRating(int rating, bool guess)
+	void Accounts::puzzleRating(const std::string& token, int rating, bool guess)
 	{
-		if (!account || (rates.puzzle == rating && rates.puzzleGuess == guess)) return;
+		if (!account || account.token != token || (rates.puzzle == rating && rates.puzzleGuess == guess)) return;
 		rates.puzzle = rating;
 		rates.puzzleGuess = guess;
 		changed();
 	}
 
-	void Accounts::noPuzzles()
+	void Accounts::noPuzzles(const std::string& token)
 	{
-		if (!account || !account.puzzles) return;
+		if (!account || account.token != token || !account.puzzles) return;
 		logf("account: puzzles aren't allowed");
 		account.puzzles = false;
 		save(account);

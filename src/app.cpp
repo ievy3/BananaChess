@@ -30,8 +30,8 @@ namespace app
 		wifiAt = bootMs() + 2000;
 		api.start(evDone);
 		accounts.start(dir, &api, [this](const std::string& s) { if (!screen->told(s)) toast(s, s.size() > 90 ? 12000 : 5000); }, [this] { refresh(); });
-		solves.start(dir, [this](const std::string& path, const std::string& body, Solves::Then then) { lichess("POST", path, body, std::move(then)); },
-			[this](int rating, bool guess) { accounts.puzzleRating(rating, guess); refresh(); }, [this] { accounts.noPuzzles(); });
+		solves.start(dir, [this](const std::string& path, const std::string& body, Solves::Then then) { solvesToken = accounts.now().token; lichess("POST", path, body, std::move(then)); },
+			[this](int rating, bool guess) { accounts.puzzleRating(solvesToken, rating, guess); refresh(); }, [this] { accounts.noPuzzles(solvesToken); });
 		sounds.level(store.set.sounds);
 		aside.start(evDone);
 		std::string program;

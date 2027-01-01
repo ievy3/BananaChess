@@ -114,18 +114,19 @@ namespace app
 				// (asked for with the account they're as hard as its rating says, and new to it)
 				const bool known = !today && !anyone && app.accounts.now().puzzles;
 				const std::string path = today ? "/api/puzzle/daily" : std::string("/api/puzzle/batch/") + PUZZLE_THEMES[set.puzzleTheme].key + "?nb=" + std::to_string(AT_ONCE) + "&difficulty=" + PUZZLE_LEVELS[set.puzzleLevel].key;
-				auto then = mine([this, mine_, known](const HttpResult& r) {
+				auto then = mine([this, mine_, known, token = app.accounts.now().token](const HttpResult& r) {
 					if (mine_ != asked) return;
 					if (known && (r.status == 401 || r.status == 403))
 					{
 						// (they're to be had without it too)
 						logf("puzzle: not with the account: %ld", r.status);
-						anyone = true;
-						if (r.status == 403) app.accounts.noPuzzles();
+						// (another account signed in meanwhile: asked for with that one)
+						anyone = token == app.accounts.now().token;
+						if (r.status == 403) app.accounts.noPuzzles(token);
 						load();
 						return;
 					}
-					if (const auto g = known && r.ok() ? readGlicko(r.body) : std::nullopt) app.accounts.puzzleRating(g->rating, g->guess);
+					if (const auto g = known && r.ok() ? readGlicko(r.body) : std::nullopt) app.accounts.puzzleRating(token, g->rating, g->guess);
 					answer(r);
 				});
 				if (loading && known) app.lichess("GET", path, "", std::move(then));

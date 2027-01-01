@@ -68,6 +68,7 @@ namespace app
 		Store store;
 		Accounts accounts;
 		Solves solves;
+		std::string solvesToken;	// what the results on their way were sent with
 		// Lichess, as the account that's signed in
 		Request request(const std::string& method, const std::string& path) const;
 		void lichess(const std::string& method, const std::string& path, const std::string& body, std::function<void(const HttpResult&)> then);	// (then: through Screen::mine)
