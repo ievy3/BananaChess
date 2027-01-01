@@ -9,12 +9,12 @@ make -j8 test                      # 단위 시험과 네트워크 시험 (흉�
 python3 -I tests/reconnect.py      # 서버, 와이파이 주소, 잠들기 뒤에 저절로 돌아오는지
 python3 -I tests/login.py          # 로그인부터 로그아웃까지. 시험이 휴대폰 역할을 함 (40초쯤)
 python3 -I tests/online.py         # AI 대국 처음부터 끝까지, 끊김과 오류까지 (1분쯤). SHOTS=<폴더>면 그림도 저장
-python3 -I tests/puzzle.py         # 오늘의 퍼즐: 풀기, 거절, 와이파이 끊김 (15초쯤)
+python3 -I tests/puzzle.py         # 퍼즐: 풀기, 이어 풀기, 힌트와 정답, 거절, 와이파이 끊김 (30초쯤)
 python3 -I tests/update.py         # 업데이트를 찾고 받고 다음에 켤 때 넣기까지 (흉내 GitHub, 20초쯤)
 python3 -I tests/put_update.py <폴더>  # 업데이트를 넣다가 전원이 꺼지는 모든 때
 bash tests/shots.sh pages <폴더>    # 두 해상도에서 화면마다 그림 저장. REAL=1이면 실제 Lichess
 python3 -I tools/check-lang.py     # 번역이 빠짐없는지
-bash tests/shots.sh local <폴더>    # 둘이서 대국. ends는 승진·기권·합의 무승부, claim은 50수 무승부, puzzle은 오늘의 퍼즐, aim은 터치 확인
+bash tests/shots.sh local <폴더>    # 둘이서 대국. ends는 승진·기권·합의 무승부, claim은 50수 무승부, puzzle은 퍼즐, aim은 터치 확인
 bash packaging/build-bundle.sh     # 기기용 묶음: dist/<앱>-<버전>-aarch64.zip
 ```
 

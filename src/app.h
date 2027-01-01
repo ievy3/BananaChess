@@ -27,6 +27,9 @@ namespace app
 	std::string ratingsText(const Ratings& r);	// "Rapid 1500?, classical -"
 	std::string rivalText(const Playing& g);	// "Level 3", "somebody 1500"
 	extern const Wish SEEK_TIMES[4];	// what one can look for
+	struct PuzzleKind { const char *key, *name; };	// as Lichess writes it, and in words
+	constexpr int PUZZLE_THEME_COUNT = 12, PUZZLE_LEVEL_COUNT = 5;
+	extern const PuzzleKind PUZZLE_THEMES[PUZZLE_THEME_COUNT], PUZZLE_LEVELS[PUZZLE_LEVEL_COUNT];
 	std::string untilText(int days);	// till the sign-in ends
 
 	class App

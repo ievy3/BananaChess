@@ -284,4 +284,33 @@ Find the best move for Black	Найдите лучший ход чёрных
 Played {1} times	Сыграно раз: {1}
 Solved at the first try	Решено с первой попытки
 Wrong tries: {1}	Неверных попыток: {1}
-Solve it again	Ещё раз
+Find the best move	Найдите лучший ход
+All kinds	Всё подряд
+Mate in 1	Мат в 1 ход
+Mate in 2	Мат в 2 хода
+Mate in 3	Мат в 3 хода
+Fork	Вилка
+Pin	Связка
+Skewer	Линейный удар
+Discovered attack	Вскрытое нападение
+Sacrifice	Жертва
+Opening	Дебют
+Middlegame	Миттельшпиль
+Endgame	Эндшпиль
+Very easy	Очень легко
+Easy	Легко
+Normal	Средне
+Hard	Сложно
+Very hard	Очень сложно
+Find the best moves in positions from real games on Lichess.	Ищите лучшие ходы в позициях из настоящих партий на Lichess.
+You need no account for it, and your puzzle rating on Lichess stays as it is.	Аккаунт не нужен, и ваш рейтинг в задачах на Lichess не меняется.
+How hard	Сложность
+What kind	Тема
+Once more	Ещё раз
+Next	Дальше
+Show the solution	Показать решение
+Hint	Подсказка
+Y  Hint	Y  Подсказка
+The solution	Решение
+Move the piece on {1}	Ходите фигурой с {1}
+Solved alone: {1} of {2}	Решено без помощи: {1} из {2}

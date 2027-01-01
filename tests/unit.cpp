@@ -421,6 +421,10 @@ static void puzzles()
 	// another mate than the one that's written is right too, and ends it
 	p = Puzzle::read(text("f3 e5 g4", 2, "\"d8g5\",\"a2a3\",\"g5g4\""));
 	CHECK(p && !p->white && p->play("d8h4") == Puzzle::Solved && p->solved() && !p->wrong);
+	// shown move by move, and the piece that's to be moved
+	p = Puzzle::read(text(legal, 9, line));
+	CHECK(p && p->piece() == 21 && p->show() && p->piece() == -1 && p->show() && p->piece() == 26 && p->show() && p->show() && !p->solved() && p->show() && p->solved() && !p->show() && p->piece() == -1 && !p->wrong);
+	CHECK(Puzzle::readAll("{\"puzzles\":[" + text(legal, 9, line) + ",{}," + text("f3 e5 g4", 2, "\"d8h4\"") + "]}").size() == 2 && Puzzle::readAll("").empty() && Puzzle::readAll("{\"puzzles\":5}").empty());
 	// castling, written either way
 	for (const char* m : {"\"e1g1\"", "\"e1h1\""}) { p = Puzzle::read(text("e4 e5 Nf3 Nc6 Bb5 a6", 5, m)); CHECK(p && p->play(p->position().uci(4, 6)) == Puzzle::Solved); }
 	p = Puzzle::read(text(legal, 9, "\"f3e5\",\"h5d1\""));	// (an answer at the end is nobody's to find)

@@ -284,4 +284,33 @@ Find the best move for Black	Trova la mossa migliore del Nero
 Played {1} times	Giocato {1} volte
 Solved at the first try	Risolto al primo tentativo
 Wrong tries: {1}	Tentativi sbagliati: {1}
-Solve it again	Ancora
+Find the best move	Trova la mossa migliore
+All kinds	Di tutto
+Mate in 1	Matto in 1
+Mate in 2	Matto in 2
+Mate in 3	Matto in 3
+Fork	Attacco doppio
+Pin	Inchiodatura
+Skewer	Infilata
+Discovered attack	Attacco di scoperta
+Sacrifice	Sacrificio
+Opening	Apertura
+Middlegame	Mediogioco
+Endgame	Finale
+Very easy	Molto facile
+Easy	Facile
+Normal	Normale
+Hard	Difficile
+Very hard	Molto difficile
+Find the best moves in positions from real games on Lichess.	Trova le mosse migliori in posizioni di partite vere giocate su Lichess.
+You need no account for it, and your puzzle rating on Lichess stays as it is.	Non serve un account, e il tuo punteggio nei problemi su Lichess resta com'è.
+How hard	Difficoltà
+What kind	Tema
+Once more	Ripeti
+Next	Avanti
+Show the solution	Mostra la soluzione
+Hint	Aiuto
+Y  Hint	Y  Aiuto
+The solution	La soluzione
+Move the piece on {1}	Muovi il pezzo che sta in {1}
+Solved alone: {1} of {2}	Risolti senza aiuto: {1} di {2}

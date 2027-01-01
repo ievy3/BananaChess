@@ -284,4 +284,33 @@ Find the best move for Black	找出黑方最佳着法
 Played {1} times	已被尝试 {1} 次
 Solved at the first try	一次就解开了
 Wrong tries: {1}	错误次数：{1}
-Solve it again	再解一次
+Find the best move	找出最佳着法
+All kinds	综合
+Mate in 1	一步杀
+Mate in 2	两步杀
+Mate in 3	三步杀
+Fork	捉双
+Pin	牵制
+Skewer	串击
+Discovered attack	闪击
+Sacrifice	弃子
+Opening	开局
+Middlegame	中局
+Endgame	残局
+Very easy	很容易
+Easy	容易
+Normal	普通
+Hard	困难
+Very hard	很困难
+Find the best moves in positions from real games on Lichess.	从 Lichess 真实对局的局面中找出最佳着法。
+You need no account for it, and your puzzle rating on Lichess stays as it is.	不需要账号，也不会改变你在 Lichess 上的谜题等级分。
+How hard	难度
+What kind	主题
+Once more	重做
+Next	下一题
+Show the solution	查看解答
+Hint	提示
+Y  Hint	Y  提示
+The solution	解答
+Move the piece on {1}	请走 {1} 上的棋子
+Solved alone: {1} of {2}	独立解出：{1} / {2}

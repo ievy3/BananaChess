@@ -17,6 +17,7 @@ namespace app
 		void show(const Position& p, bool canMove);
 		void turn(bool blackBelow);
 		void cancel();	// lets go of everything
+		void point(int square) { cancel(); if (mine(square)) pick(square); }	// picks it up for the player
 		bool pointer(Pointer::Kind k, int x, int y);	// true: the board looks different
 		bool press(Button b);	// the d-pad, A and B; true: it was for the board
 		bool dropped() { const bool d = drop; drop = false; return d; }	// it was carried there by a finger, told once

@@ -284,4 +284,33 @@ Find the best move for Black	Finde den besten Zug für Schwarz
 Played {1} times	{1}-mal gespielt
 Solved at the first try	Beim ersten Versuch gelöst
 Wrong tries: {1}	Fehlversuche: {1}
-Solve it again	Noch einmal
+Find the best move	Finde den besten Zug
+All kinds	Gemischt
+Mate in 1	Matt in 1
+Mate in 2	Matt in 2
+Mate in 3	Matt in 3
+Fork	Gabel
+Pin	Fesselung
+Skewer	Spieß
+Discovered attack	Abzugsangriff
+Sacrifice	Opfer
+Opening	Eröffnung
+Middlegame	Mittelspiel
+Endgame	Endspiel
+Very easy	Sehr leicht
+Easy	Leicht
+Normal	Normal
+Hard	Schwer
+Very hard	Sehr schwer
+Find the best moves in positions from real games on Lichess.	Finde die besten Züge in Stellungen aus echten Partien auf Lichess.
+You need no account for it, and your puzzle rating on Lichess stays as it is.	Du brauchst dafür kein Konto, und deine Aufgaben-Wertung auf Lichess bleibt, wie sie ist.
+How hard	Schwierigkeit
+What kind	Thema
+Once more	Nochmal
+Next	Weiter
+Show the solution	Lösung zeigen
+Hint	Hinweis
+Y  Hint	Y  Hinweis
+The solution	Die Lösung
+Move the piece on {1}	Die Figur auf {1} muss ziehen
+Solved alone: {1} of {2}	Allein gelöst: {1} von {2}

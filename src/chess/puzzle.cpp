@@ -4,9 +4,18 @@
 
 namespace app
 {
-	std::optional<Puzzle> Puzzle::read(const std::string& text)
+	std::optional<Puzzle> Puzzle::read(const std::string& text) { return from(Json::parse(text)); }
+
+	std::vector<Puzzle> Puzzle::readAll(const std::string& text)
 	{
+		std::vector<Puzzle> all;
 		const Json j = Json::parse(text);
+		for (const Json& one : j["puzzles"].items) if (auto p = from(one)) all.push_back(std::move(*p));
+		return all;
+	}
+
+	std::optional<Puzzle> Puzzle::from(const Json& j)
+	{
 		const Json &about = j["puzzle"], &solution = about["solution"];
 		const auto game = Position::fromSan(j["game"]["pgn"].str());
 		// (the game goes as far as the other side's move that gives the chance)
@@ -44,9 +53,11 @@ namespace app
 		return solved() ? Solved : Right;
 	}
 
-	bool Puzzle::answer()
+	bool Puzzle::answer() { return answers() && show(); }
+
+	bool Puzzle::show()
 	{
-		if (!answers() || !pos.play(line[at])) return false;
+		if (solved() || !pos.play(line[at])) return false;
 		at++;
 		return true;
 	}

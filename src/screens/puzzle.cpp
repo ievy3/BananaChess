@@ -1,4 +1,4 @@
-// A puzzle of Lichess's: the best moves are to be found on the bottom panel's board; about it, and the game it's from, on the
+// Puzzles of Lichess's, today's or one after another: the best moves are to be found on the bottom panel's board; about it, and the game it's from, on the
 // top one. Needs no account.
 #include "app.h"
 #include "applog.h"
@@ -10,6 +10,8 @@
 #include "ui/game_look.h"
 #include "ui/tiles.h"
 #include <algorithm>
+#include <deque>
+#include <set>
 
 namespace app
 {
@@ -18,22 +20,23 @@ namespace app
 		class PuzzlePage : public Screen
 		{
 		public:
-			explicit PuzzlePage(App& a) : Screen(a) { load(); }
+			PuzzlePage(App& a, bool today) : Screen(a), today(today) { load(); }
 
 			void press(Button b) override
 			{
 				if (!puzzle)
 				{
-					if (b == Button::B) app.go(homeScreen(app));
+					if (b == Button::B) app.go(puzzlesScreen(app));
 					else if (b == Button::A && !problem.empty()) load();
 					return;
 				}
 				if (b == Button::L || b == Button::R) browse(b == Button::L ? -1 : 1);
 				else if (b == Button::X) flip();
 				else if ((b == Button::A || b == Button::B) && back()) browse(MOST);
-				else if (b == Button::A && puzzle->solved()) { if (bootMs() >= changedAt + GUARD) again(); }
+				else if (b == Button::A && puzzle->solved()) { if (bootMs() >= changedAt + GUARD) next(); }
+				else if (b == Button::Y) { if (bootMs() >= changedAt + GUARD) help(); }
 				else if (board.press(b)) played();
-				else if (b == Button::B) app.go(homeScreen(app));
+				else if (b == Button::B) app.go(puzzlesScreen(app));
 			}
 
 			bool pointer(Pointer::Kind k, int x, int y) override
@@ -50,11 +53,11 @@ namespace app
 			}
 
 			void lid(bool closed) override { if (closed) board.cancel(); }
-			void reconnect(bool) override { if (!puzzle) load(); }
+			void reconnect(bool) override { if (!puzzle || loading) load(); }	// (what was asked for is never answered now)
 			void tick(int64_t now) override
 			{
 				if (due != Due::None && now >= dueAt) proceed();
-				if (loading) if (const int left = restS(now); left != shownLeft) { shownLeft = left; app.refresh(); }
+				if (loading && !puzzle) if (const int left = restS(now); left != shownLeft) { shownLeft = left; app.refresh(); }
 			}
 			int waitMs(int64_t now) const override { return due == Due::None ? 1000 : (int)std::clamp<int64_t>(dueAt - now, 0, 1000); }
 
@@ -72,7 +75,7 @@ namespace app
 				band.draw(p);
 				if (!puzzle)
 				{
-					text(p, 240, problem.empty() ? waiting() : problem, problem.empty() ? theme.dim : theme.warn, 6);
+					text(p, 240, problem.empty() ? getting() : problem, problem.empty() ? theme.dim : theme.warn, 6);
 					return;
 				}
 				for (bool above : {true, false})
@@ -83,13 +86,15 @@ namespace app
 					s.name = s.white ? tr("White") : tr("Black");
 					drawSeat(p, app.bottomPieces, above ? 4 : 404, s);
 				}
-				text(p, 280, says(), puzzle->solved() ? theme.accent : due == Due::Back ? theme.warn : theme.ink, 3);
+				text(p, 280, says(), puzzle->solved() && !given ? theme.accent : due == Due::Back ? theme.warn : theme.ink, 3);
 			}
 
 		private:
 			static constexpr int GUARD = 400, MOST = 1 << 20;
-			// what happens by itself: the other side's move that gives the chance, its answers, a wrong move taken back
-			enum class Due { None, Opening, Answer, Back };
+			// what happens by itself: the other side's move that gives the chance, its answers, a wrong move taken back,
+			// the solution move by move
+			enum class Due { None, Opening, Answer, Back, Show };
+			static constexpr int AT_ONCE = 5;	// puzzles asked for; the next ones while there's still one left
 
 			const Position& shown() const { return due == Due::Back ? tried : puzzle->position(); }
 			bool back() const { return due == Due::None && ply < shown().plies(); }	// an earlier position is shown
@@ -97,16 +102,13 @@ namespace app
 			void load()
 			{
 				const int mine_ = ++asked;
-				loading = false;
-				problem.clear();
-				if (!app.online()) problem = tr("No Wi-Fi");
-				else
-				{
-					loading = true;
-					shownLeft = restS(bootMs());
-					app.fetch("/api/puzzle/daily", mine([this, mine_](const HttpResult& r) { if (mine_ == asked) answer(r); }));
-				}
-				follow();
+				const auto& set = app.store.set;
+				loading = app.online();
+				problem = loading ? "" : tr("No Wi-Fi");
+				shownLeft = restS(bootMs());
+				if (loading) app.fetch(today ? "/api/puzzle/daily" : std::string("/api/puzzle/batch/") + PUZZLE_THEMES[set.puzzleTheme].key + "?nb=" + std::to_string(AT_ONCE) + "&difficulty=" + PUZZLE_LEVELS[set.puzzleLevel].key,
+					mine([this, mine_](const HttpResult& r) { if (mine_ == asked) answer(r); }));
+				if (!puzzle) follow();
 			}
 
 			void answer(const HttpResult& r)
@@ -114,8 +116,13 @@ namespace app
 				loading = false;
 				if (r.ok())
 				{
-					puzzle = Puzzle::read(r.body);
-					if (puzzle) { logf("puzzle: %s, %d", puzzle->id.c_str(), puzzle->rating); open(); return; }
+					if (!today) for (auto& p : Puzzle::readAll(r.body)) { if (seen.insert(p.id).second) waiting.push_back(std::move(p)); else again_.push_back(std::move(p)); }
+					else if (auto p = Puzzle::read(r.body)) waiting.push_back(std::move(*p));
+					// (few of a kind: one that has been solved is better than none)
+					if (waiting.empty() && !puzzle) waiting.swap(again_);
+					again_.clear();
+					if (puzzle) return;
+					if (!waiting.empty()) { begin(); return; }
 					logf("puzzle: can't be read, %zu bytes", r.body.size());
 					problem = tr("This puzzle can't be shown.");
 				}
@@ -125,7 +132,27 @@ namespace app
 					problem = r.status == 429 ? tr("Lichess asks for a pause: {1} s", "60") : r.status ? tr("Lichess refused ({1}).", std::to_string(r.status))
 						: r.certificate ? tr("The handheld's clock isn't set yet. Try again in a moment.") : tr("Lichess can't be reached. Check the Wi-Fi.");
 				}
-				follow();
+				if (!puzzle) follow();
+			}
+
+			void begin()
+			{
+				puzzle = std::move(waiting.front());
+				waiting.pop_front();
+				logf("puzzle: %s, %d", puzzle->id.c_str(), puzzle->rating);
+				counted = false;
+				open();
+				if (!today && waiting.size() < 2 && !loading) load();
+			}
+			void next()
+			{
+				today = false;
+				board.cancel();
+				if (!waiting.empty()) { begin(); return; }
+				puzzle.reset();
+				due = Due::None;
+				if (loading) follow();
+				else load();
 			}
 
 			// it begins with the move before, so that one sees what the other side has done
@@ -133,21 +160,37 @@ namespace app
 			{
 				ply = puzzle->start() - 1;
 				slide = {};
-				flipped = false;
+				flipped = hinted = given = helped = false;
 				later(Due::Opening, 900);
 				follow();
 			}
-			void again() { puzzle->again(); open(); }
+			void again() { puzzle->again(); open(); helped = true; }	// (it's known by now)
 
 			void later(Due d, int ms) { due = d; dueAt = bootMs() + ms; }
 			void proceed()
 			{
 				const Due was = due;
 				due = Due::None;
-				if (was == Due::Answer) puzzle->answer();
+				if (was == Due::Answer) { puzzle->answer(); hinted = false; }
+				if (was == Due::Show) { puzzle->show(); if (!puzzle->solved()) later(Due::Show, 900); else { logf("puzzle: solution shown"); count(false); } }
 				ply = shown().plies();
 				follow();
 			}
+
+			// first which piece it is, then how it goes on
+			void help()
+			{
+				if (puzzle->solved() || due == Due::Show) return;
+				if (due != Due::None) proceed();
+				if (puzzle->solved()) return;
+				ply = shown().plies();
+				helped = true;
+				if (hinted) { given = true; board.cancel(); later(Due::Show, 100); follow(); return; }
+				hinted = true;
+				follow();
+				board.point(puzzle->piece());
+			}
+			void count(bool alone) { if (!counted) { counted = true; all++; own += alone; } }
 
 			// a move made on the board
 			void played()
@@ -160,7 +203,7 @@ namespace app
 				{
 				case Puzzle::Wrong: later(Due::Back, 900); app.sound(Sounds::Back); break;
 				case Puzzle::Right: later(Due::Answer, 600); break;
-				case Puzzle::Solved: logf("puzzle: solved, %d wrong", puzzle->wrong); app.sound(Sounds::End); break;
+				case Puzzle::Solved: logf("puzzle: solved, %d wrong", puzzle->wrong); count(!puzzle->wrong && !helped); app.sound(Sounds::End); break;
 				}
 				ply = shown().plies();
 				follow();
@@ -170,7 +213,7 @@ namespace app
 
 			void browse(int by)
 			{
-				if (due != Due::None) proceed();	// (what was about to happen has happened)
+				while (due != Due::None) proceed();	// (what was about to happen has happened)
 				const size_t to = (size_t)std::clamp<int64_t>((int64_t)ply + by, 0, (int64_t)shown().plies());
 				if (to == ply) return;
 				ply = to;
@@ -186,7 +229,8 @@ namespace app
 					board.turn(puzzle->white == flipped);
 					board.show(puzzle->position(), due == Due::None && !puzzle->solved() && !back());
 				}
-				const int kind = !puzzle ? problem.empty() ? 0 : 1 : back() ? 2 : puzzle->solved() ? 3 : 4;
+				else board.cancel();
+				const int kind = !puzzle ? problem.empty() ? 0 : 1 : back() ? 2 : puzzle->solved() ? 3 : due == Due::Show ? 4 : hinted ? 5 : 6;
 				app.refresh();
 				if (kind == buttons) return;	// (the same ones stay, with a finger that's on one of them)
 				buttons = kind;
@@ -209,19 +253,26 @@ namespace app
 				add(puzzle ? 563 : 486, puzzle ? 164 : 84, puzzle ? 71 : 148, tr("Home"), Icon::Home, [this] { app.go(homeScreen(app)); });
 				if (kind == 1) add(486, 324, 148, tr("Try again"), Icon::Again, [this] { load(); }, true);
 				if (kind == 2) add(486, 324, 148, tr("To the present"), Icon::Again, [this] { browse(MOST); }, true);
-				if (kind == 3) add(486, 324, 148, tr("Solve it again"), Icon::Again, [this] { again(); }, true);
+				if (kind == 3) add(486, 324, 71, tr("Once more"), Icon::Again, [this] { again(); });
+				if (kind == 3) add(563, 324, 71, tr("Next"), Icon::Play, [this] { next(); }, true);
+				if (kind == 5) add(486, 324, 148, tr("Show the solution"), Icon::Eye, [this] { help(); });
+				if (kind == 6) add(486, 324, 148, tr("Hint"), Icon::Ask, [this] { help(); });
 			}
 
+			std::string title() const { return today ? tr("Today's puzzle") : tr(PUZZLE_THEMES[app.store.set.puzzleTheme].name); }
 			static int restS(int64_t now) { const int64_t t = restUntil(); return t > now ? (int)((t - now + 999) / 1000) : 0; }
-			std::string waiting() const { return shownLeft ? tr("Lichess asks for a pause: {1} s", std::to_string(shownLeft)) : tr("Getting the puzzle"); }
+			std::string getting() const { return shownLeft ? tr("Lichess asks for a pause: {1} s", std::to_string(shownLeft)) : tr("Getting the puzzle"); }
 			std::string says() const
 			{
 				if (due == Due::Back) return tr("Not that one");
+				if (given) return tr("The solution");
 				if (puzzle->solved()) return tr("Solved!");
 				if (due == Due::Answer) return tr("Right!");
+				if (hinted) return tr("Move the piece on {1}", squareName(puzzle->piece()));
 				if (puzzle->position().plies() > puzzle->start() && due == Due::None) return tr("Right! What next?");
 				return puzzle->white ? tr("Find the best move for White") : tr("Find the best move for Black");
 			}
+			static std::string squareName(int s) { return {(char)('a' + s % 8), (char)('1' + s / 8)}; }
 			void text(Panel& p, int middle, const std::string& s, SDL_Color c, int most)
 			{
 				const auto lines = p.wrap(s, 17, 144, most, true);
@@ -229,7 +280,12 @@ namespace app
 				for (auto& l : lines) { p.label(486, y, l, 17, 148, c, true, 0); y += 24; }
 			}
 
+			bool today;
 			std::optional<Puzzle> puzzle;
+			std::deque<Puzzle> waiting, again_;	// the next ones; and those that were there before
+			std::set<std::string> seen;
+			int own = 0, all = 0;	// solved without a wrong move or help, of how many
+			bool counted = false, hinted = false, given = false, helped = false;	// of this one: it's in those; which piece it is was told for this move; the solution was shown; either
 			Position tried;	// with a wrong move
 			Slide slide;
 			BoardInput board;
@@ -246,10 +302,10 @@ namespace app
 		{
 			if (!puzzle)
 			{
-				drawHead(p, tr("Today's puzzle"), app.online() ? "" : tr("No Wi-Fi"));
+				drawHead(p, title(), app.online() ? "" : tr("No Wi-Fi"));
 				p.icon(Icon::Puzzle, 272, 170, 96, theme.faint);
 				int y = 290;
-				for (auto& l : p.wrap(problem.empty() ? waiting() : problem, 19, 560, 3)) { p.label(40, y, l, 19, 560, problem.empty() ? theme.dim : theme.warn, false, 0); y += 28; }
+				for (auto& l : p.wrap(problem.empty() ? getting() : problem, 19, 560, 3)) { p.label(40, y, l, 19, 560, problem.empty() ? theme.dim : theme.warn, false, 0); y += 28; }
 				return;
 			}
 			const Position& g = shown();
@@ -268,15 +324,17 @@ namespace app
 			drawMoves(p, g.san(), ply);
 			int y = 94;
 			auto say = [&](const std::string& s, int size, SDL_Color c, bool bold) { app::say(p, y, s, size, c, bold); };
-			say(tr("Today's puzzle"), 20, theme.accent, true);
+			say(title(), 20, theme.accent, true);
 			say(tr("Rating {1}", std::to_string(puzzle->rating)), 17, theme.ink, true);
 			if (puzzle->plays) say(tr("Played {1} times", std::to_string(puzzle->plays)), 17, theme.dim, false);
-			if (puzzle->solved() && !puzzle->wrong) say(tr("Solved at the first try"), 17, theme.accent, true);
+			if (puzzle->solved() && !puzzle->wrong && !helped) say(tr("Solved at the first try"), 17, theme.accent, true);
 			else if (puzzle->wrong) say(tr("Wrong tries: {1}", std::to_string(puzzle->wrong)), 17, theme.ink, false);
+			if (all) say(tr("Solved alone: {1} of {2}", std::to_string(own), std::to_string(all)), 17, theme.ink, false);
 			if (back()) say(tr("Half-move {1} of {2}", std::to_string(ply), std::to_string(g.plies())), 17, theme.warn, true);
+			drawHint(p, 418, 309, tr("Y  Hint"), 15, 202);
 			drawHint(p, 418, 338, tr("L/R  Look back"), 15, 202);
 			drawHint(p, 418, 367, tr("B  Back"), 15, 202);
 		}
 	}
-	std::unique_ptr<Screen> puzzleScreen(App& a) { return std::make_unique<PuzzlePage>(a); }
+	std::unique_ptr<Screen> puzzleScreen(App& a, bool today) { return std::make_unique<PuzzlePage>(a, today); }
 }

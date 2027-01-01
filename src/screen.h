@@ -54,7 +54,8 @@ namespace app
 	std::unique_ptr<Screen> loginScreen(App& a);
 	std::unique_ptr<Screen> accountScreen(App& a);
 	std::unique_ptr<Screen> localScreen(App& a);
-	std::unique_ptr<Screen> puzzleScreen(App& a);
+	std::unique_ptr<Screen> puzzlesScreen(App& a);
+	std::unique_ptr<Screen> puzzleScreen(App& a, bool today);	// today's, or one after another as it's set
 	std::unique_ptr<Screen> aimScreen(App& a);
 	std::unique_ptr<Screen> aiScreen(App& a, bool start = false);	// start: right away, as it was set last
 	std::unique_ptr<Screen> seekScreen(App& a, bool start = false);	// the same, against somebody

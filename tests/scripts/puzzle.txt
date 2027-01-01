@@ -1,7 +1,10 @@
-# today's puzzle: a wrong move, the right ones by finger and by button, looking back, and once more
+# puzzles: what there is, and today's: a wrong move, the right ones by finger and by button, looking back, and once more
 wait 700
 shot p-home
 tap 160 290
+wait 300
+shot p-choose
+tap 160 420
 wait 500
 shot p-opening
 wait 900
@@ -21,7 +24,7 @@ tap 270 210
 wait 250
 shot p-right
 wait 900
-shot p-next
+shot p-go-on
 # Bxf7+ dragged, then looked back at
 drag 150 270 330 90
 wait 1000
@@ -48,9 +51,18 @@ press X
 wait 200
 shot p-flipped
 press X
-press A
+tap 520 360
 wait 1300
 shot p-again
+press Y
+wait 500
+shot p-hint
+press Y
+wait 5500
+shot p-given
+press A
+wait 1800
+shot p-next
 press B
 wait 300
 shot p-left

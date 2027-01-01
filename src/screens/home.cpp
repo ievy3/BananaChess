@@ -23,7 +23,7 @@ namespace app
 					{{16, 356, 300, 108}, "TV", tr("Watch top games"), [&a] { a.go(tvScreen(a)); }, 24},
 					{{324, 240, 300, 108}, tr("Two players"), LocalGame::kept(a.store.folder()) ? tr("Go on with the game") : tr("On this handheld"), [&a] { a.go(localScreen(a)); }, 24},
 					{{324, 356, 300, 108}, tr("Settings"), "", [&a] { a.go(settingsScreen(a)); }, 22},
-					{{16, 240, 300, 108}, tr("Puzzles"), tr("Today's puzzle"), [&a] { a.go(puzzleScreen(a)); }, 24}};
+					{{16, 240, 300, 108}, tr("Puzzles"), tr("Find the best move"), [&a] { a.go(puzzlesScreen(a)); }, 24}};
 				const SDL_Color tints[] = {tint::BRASS, tint::SEA, tint::PLUM, tint::LEAF, {}, tint::ROSE};
 				const char* const art[] = {"N", "k", "", "Pp", "", "q"};
 				const Icon icons[] = {Icon::Bolt, Icon::Robot, Icon::Tv, Icon::People, Icon::Gear, Icon::Puzzle};

@@ -61,6 +61,11 @@ namespace app
 			else if (k == "turns") set.turns = v == "on";
 			else if (k == "tv") set.tv = v;
 			else if (k == "seek" && v.size() == 3 && v[0] >= '0' && v[0] <= '3' && v[1] == ',') { set.seekTime = v[0] - '0'; set.seekRated = v[2] == '1'; }
+			else if (k == "puzzle" && (v.size() == 3 || v.size() == 4) && v[1] == ',')
+			{
+				const int level = v[0] - '0', theme = v.size() == 3 ? v[2] - '0' : v[2] == '1' ? 10 + v[3] - '0' : -1;
+				if (level >= 0 && level <= 4 && theme >= 0 && theme <= 11) { set.puzzleLevel = level; set.puzzleTheme = theme; }
+			}
 			else if (k == "ai" && v.size() == 5 && v[1] == ',' && v[3] == ',')
 			{
 				const int level = v[0] - '0', time = v[2] - '0', color = v[4] - '0';
@@ -73,6 +78,7 @@ namespace app
 	{
 		writeWhole(dir + "/settings.conf", "text=" + set.text + "\ntheme=" + (set.light ? "light" : "dark") + "\nconfirm=" + (set.confirm ? "on" : "off") + "\nturns=" + (set.turns ? "on" : "off") + "\nsounds=" + set.sounds + "\nupdates=" + (set.updates ? "on" : "off") + "\ntv=" + set.tv
 			+ "\nai=" + std::to_string(set.aiLevel) + "," + std::to_string(set.aiTime) + "," + std::to_string(set.aiColor)
-			+ "\nseek=" + std::to_string(set.seekTime) + "," + (set.seekRated ? "1" : "0") + "\n");
+			+ "\nseek=" + std::to_string(set.seekTime) + "," + (set.seekRated ? "1" : "0")
+			+ "\npuzzle=" + std::to_string(set.puzzleLevel) + "," + std::to_string(set.puzzleTheme) + "\n");
 	}
 }

@@ -284,4 +284,33 @@ Find the best move for Black	Encontre o melhor lance das pretas
 Played {1} times	Jogado {1} vezes
 Solved at the first try	Resolvido na primeira tentativa
 Wrong tries: {1}	Tentativas erradas: {1}
-Solve it again	De novo
+Find the best move	Encontre o melhor lance
+All kinds	De tudo
+Mate in 1	Mate em 1
+Mate in 2	Mate em 2
+Mate in 3	Mate em 3
+Fork	Garfo
+Pin	Cravada
+Skewer	Espeto
+Discovered attack	Ataque descoberto
+Sacrifice	Sacrifício
+Opening	Abertura
+Middlegame	Meio-jogo
+Endgame	Finais
+Very easy	Muito fácil
+Easy	Fácil
+Normal	Normal
+Hard	Difícil
+Very hard	Muito difícil
+Find the best moves in positions from real games on Lichess.	Encontre os melhores lances em posições de partidas reais do Lichess.
+You need no account for it, and your puzzle rating on Lichess stays as it is.	Você não precisa de conta, e seu rating de problemas no Lichess não muda.
+How hard	Dificuldade
+What kind	Tema
+Once more	Repetir
+Next	Próximo
+Show the solution	Ver a solução
+Hint	Dica
+Y  Hint	Y  Dica
+The solution	Esta é a solução
+Move the piece on {1}	Mova a peça que está em {1}
+Solved alone: {1} of {2}	Resolvidos sem ajuda: {1} de {2}

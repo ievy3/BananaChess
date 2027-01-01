@@ -284,4 +284,33 @@ Find the best move for Black	Etsi mustan paras siirto
 Played {1} times	Pelattu {1} kertaa
 Solved at the first try	Ratkaistu ensi yrittämällä
 Wrong tries: {1}	Vääriä yrityksiä: {1}
-Solve it again	Uudestaan
+Find the best move	Etsi paras siirto
+All kinds	Kaikkea
+Mate in 1	1 siirron matti
+Mate in 2	2 siirron matti
+Mate in 3	3 siirron matti
+Fork	Haarukka
+Pin	Kiinnitys
+Skewer	Varrastus
+Discovered attack	Paljastushyökkäys
+Sacrifice	Uhraus
+Opening	Avaus
+Middlegame	Keskipeli
+Endgame	Loppupeli
+Very easy	Hyvin helppo
+Easy	Helppo
+Normal	Tavallinen
+Hard	Vaikea
+Very hard	Hyvin vaikea
+Find the best moves in positions from real games on Lichess.	Etsi parhaat siirrot asemista, jotka ovat oikeista Lichess-peleistä.
+You need no account for it, and your puzzle rating on Lichess stays as it is.	Et tarvitse tiliä, eikä tehtävien vahvuuslukusi Lichessissä muutu.
+How hard	Vaikeus
+What kind	Aihe
+Once more	Uudestaan
+Next	Seuraava
+Show the solution	Näytä ratkaisu
+Hint	Vihje
+Y  Hint	Y  Vihje
+The solution	Ratkaisu
+Move the piece on {1}	Siirrä ruudun {1} nappulaa
+Solved alone: {1} of {2}	Itse ratkaistu: {1}/{2}

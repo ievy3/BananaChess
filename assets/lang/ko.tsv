@@ -284,4 +284,33 @@ Find the best move for Black	흑의 가장 좋은 수를 찾으세요
 Played {1} times	전체 시도 {1}번
 Solved at the first try	한 번에 풀었어요
 Wrong tries: {1}	틀린 수: {1}
-Solve it again	다시 풀기
+Find the best move	가장 좋은 수 찾기
+All kinds	골고루
+Mate in 1	1수 메이트
+Mate in 2	2수 메이트
+Mate in 3	3수 메이트
+Fork	포크
+Pin	핀
+Skewer	스큐어
+Discovered attack	디스커버드 어택
+Sacrifice	희생
+Opening	오프닝
+Middlegame	미들게임
+Endgame	엔드게임
+Very easy	매우 쉬움
+Easy	쉬움
+Normal	보통
+Hard	어려움
+Very hard	매우 어려움
+Find the best moves in positions from real games on Lichess.	Lichess의 실제 대국에서 나온 판에서 가장 좋은 수를 찾아요.
+You need no account for it, and your puzzle rating on Lichess stays as it is.	로그인하지 않아도 되고, Lichess의 퍼즐 레이팅은 바뀌지 않아요.
+How hard	난이도
+What kind	주제
+Once more	다시
+Next	다음
+Show the solution	정답 보기
+Hint	힌트
+Y  Hint	Y  힌트
+The solution	정답이에요
+Move the piece on {1}	{1}의 말을 옮기세요
+Solved alone: {1} of {2}	혼자 푼 퍼즐: {2}개 중 {1}개

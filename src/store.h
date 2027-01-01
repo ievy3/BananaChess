@@ -16,6 +16,7 @@ namespace app
 		int aiLevel = 3, aiTime = 0, aiColor = 1;	// the last game against the computer: 1..8; no clock, 5+3, 15+10; white, either, black
 		int seekTime = 0;	// the last game against a person: 10+0, 10+5, 15+10, 30+0
 		bool seekRated = false;
+		int puzzleLevel = 2, puzzleTheme = 0;	// the puzzles solved last: 0..4, from very easy on; 0..11, app.h's kinds
 	};
 	class Store
 	{

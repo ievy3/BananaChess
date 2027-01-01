@@ -284,4 +284,33 @@ Find the best move for Black	Busca la mejor jugada de las negras
 Played {1} times	Jugado {1} veces
 Solved at the first try	Resuelto a la primera
 Wrong tries: {1}	Intentos fallidos: {1}
-Solve it again	Otra vez
+Find the best move	Busca la mejor jugada
+All kinds	De todo
+Mate in 1	Mate en 1
+Mate in 2	Mate en 2
+Mate in 3	Mate en 3
+Fork	Ataque doble
+Pin	Clavada
+Skewer	Enfilada
+Discovered attack	Descubierta
+Sacrifice	Sacrificio
+Opening	Apertura
+Middlegame	Medio juego
+Endgame	Final
+Very easy	Muy fácil
+Easy	Fácil
+Normal	Normal
+Hard	Difícil
+Very hard	Muy difícil
+Find the best moves in positions from real games on Lichess.	Busca las mejores jugadas en posiciones de partidas reales de Lichess.
+You need no account for it, and your puzzle rating on Lichess stays as it is.	No necesitas cuenta, y tu puntuación de ejercicios en Lichess no cambia.
+How hard	Dificultad
+What kind	Tema
+Once more	Repetir
+Next	Siguiente
+Show the solution	Ver la solución
+Hint	Pista
+Y  Hint	Y  Pista
+The solution	La solución
+Move the piece on {1}	Mueve la pieza de {1}
+Solved alone: {1} of {2}	Resueltos sin ayuda: {1} de {2}

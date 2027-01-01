@@ -31,6 +31,11 @@ def moves():
     for i, (fen, lm) in enumerate(GAME): yield {'t': 'fen', 'd': {'fen': fen, 'lm': lm, 'wc': 75 - i, 'bc': 24 - i}}
 
 SEEK = {'open': [], 'made': [], 'withdrawn': 0, 'twice': 0}
+BATCHES = []
+def another(i):    # (by turns a long one, one for White and one for Black, both mates; ?puzzle=same: the same ones again)
+    if MODE.get('puzzle') != 'same': i = count['made']; count['made'] += 1
+    pgn, ply, line = (PUZZLE['game']['pgn'], 9, PUZZLE['puzzle']['solution']) if i % 3 == 0 else ('e4 e5 Bc4 Nc6 Qh5 Nf6', 5, ['h5f7']) if i % 3 == 1 else ('f3 e5 g4', 2, ['d8h4'])
+    return {'game': {'pgn': pgn}, 'puzzle': {'id': f'next{i}', 'rating': 1000 + i, 'plays': 9, 'solution': line, 'themes': [], 'initialPly': ply}}
 class Game:
     """One against the computer. There are no rules here: both sides play a line that's known before (/set?line=...), and any other move is
     refused. MODE: think (s before the computer moves), move=<faults for the coming move requests, one each, with dots between them>,
@@ -274,6 +279,13 @@ class H(http.server.BaseHTTPRequestHandler):
             if 'slow' in MODE: time.sleep(float(MODE['slow']))
             how = MODE.get('puzzle', '')
             return self.answer(int(how), '{"error":"on purpose"}') if how.isdigit() else self.answer(200, '{"game":{},"puzzle":{}}' if how else json.dumps(PUZZLE))
+        if w[:3] == ['api', 'puzzle', 'batch']:
+            count['batch'] += 1; count['puzzle with a token'] += 'Authorization' in self.headers; BATCHES.append(self.path)
+            if 'slow' in MODE: time.sleep(float(MODE['slow']))
+            how = MODE.get('puzzle', '')
+            if how.isdigit(): return self.answer(int(how), '{"error":"on purpose"}')
+            return self.answer(200, '{"puzzles":[{}]}' if how == 'odd' else json.dumps({'puzzles': [another(i) for i in range(int(q['nb']))]}))
+        if u.path == '/batches': return self.answer(200, json.dumps(BATCHES))
         if u.path == '/oauth':
             if q.get('response_type') != 'code' or q.get('scope') != 'board:play' or q.get('code_challenge_method') != 'S256' or not q.get('state'): return self.answer(400, 'bad request', 'text/html')
             if 'oauth' in MODE: r = {'error': MODE['oauth'], 'error_description': 'on purpose', 'state': q['state']}
