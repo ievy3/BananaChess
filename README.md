@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/ievy3/BananaChess/releases/latest"><img src="https://img.shields.io/github/v/release/ievy3/BananaChess?label=release&amp;labelColor=14553f&amp;color=facc3c" alt="Latest release"></a>
+  <a href="https://github.com/ievy3/BananaChess/releases"><img src="https://img.shields.io/github/downloads/ievy3/BananaChess/total?label=downloads&amp;labelColor=14553f&amp;color=facc3c" alt="Downloads from GitHub"></a>
   <a href="https://github.com/Bananalinux/BananaLinux"><img src="https://img.shields.io/badge/BananaOS-0.8.3-facc3c?labelColor=14553f" alt="Tested with BananaOS 0.8.3"></a>
   <a href="#tested-on"><img src="https://img.shields.io/badge/for-RG%20DS%20%C2%B7%20RG%20DS%20Plus-facc3c?labelColor=14553f" alt="For the RG DS and the RG DS Plus"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-facc3c?labelColor=14553f" alt="License: GPL 3.0 or later"></a>
