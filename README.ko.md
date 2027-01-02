@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/ievy3/BananaChess/releases/latest"><img src="https://img.shields.io/github/v/release/ievy3/BananaChess?label=release&amp;labelColor=14553f&amp;color=facc3c" alt="최신 릴리스"></a>
+  <a href="https://github.com/ievy3/BananaChess/releases"><img src="https://img.shields.io/github/downloads/ievy3/BananaChess/total?label=downloads&amp;labelColor=14553f&amp;color=facc3c" alt="GitHub 다운로드 수"></a>
   <a href="https://github.com/Bananalinux/BananaLinux"><img src="https://img.shields.io/badge/BananaOS-0.8.3-facc3c?labelColor=14553f" alt="BananaOS 0.8.3에서 시험"></a>
   <a href="#시험한-기기"><img src="https://img.shields.io/badge/for-RG%20DS%20%C2%B7%20RG%20DS%20Plus-facc3c?labelColor=14553f" alt="RG DS와 RG DS Plus용"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-facc3c?labelColor=14553f" alt="라이선스: GPL 3.0 또는 그 이후 버전"></a>
